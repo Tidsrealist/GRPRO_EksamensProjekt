@@ -8,15 +8,7 @@ import java.util.Random;
 import java.util.Set;
 
 public class Person implements Actor {
-    boolean hasDog = false;
-    Person(boolean hasDog){
-        if(this.hasDog){
-            this.hasDog = hasDog;
-            Dog dog = new Dog();
-        } else{
-            this.hasDog = false;
-        }
-    }
+
     @Override
     public void act(World world){
         Set<Location> neighbours = world.getEmptySurroundingTiles();
