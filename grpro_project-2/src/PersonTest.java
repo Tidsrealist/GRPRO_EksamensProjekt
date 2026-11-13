@@ -4,12 +4,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Assertions;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-import java.util.Set;
-
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 public class PersonTest {
     World w;
@@ -37,22 +31,29 @@ public class PersonTest {
     }
 
     @Test
-    public void isEmptyTiles(){
-        Person p = new Person();
+    public void personDoesNotMoveWhenNoEmptyTilesExist() {
+
+        Person p1 = new Person(); // personen vi tester
         Person p2 = new Person();
-        Location l = new Location(0,0);
-        Location l2 = new Location(1,0);
+        Person p3 = new Person();
+        Person p4 = new Person();
+
+        Location l1 = new Location(0, 0);
+        Location l2 = new Location(0, 1);
+        Location l3 = new Location(1, 0);
+        Location l4 = new Location(1, 1);
+
         w.setDay();
-        w.setCurrentLocation(l);
-        w.setCurrentLocation(l2);
-        w.setTile(l,p);
-        w.setTile(l2,p2);
 
-        p.act(w);
+        w.setTile(l1, p1);
+        w.setTile(l2, p2);
+        w.setTile(l3, p3);
+        w.setTile(l4, p4);
 
-        Location lp1 = w.getLocation(p);
-        Location lp2 = w.getLocation(p2);
+        w.setCurrentLocation(l1);
 
-        Assertions.assertNotEquals(lp1,lp2);
+        p1.act(w);
+
+        Assertions.assertEquals(l1, w.getLocation(p1));
     }
 }

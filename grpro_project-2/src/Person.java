@@ -12,6 +12,9 @@ public class Person implements Actor {
     @Override
     public void act(World world){
         Set<Location> neighbours = world.getEmptySurroundingTiles();
+        if(neighbours.isEmpty()){
+            return;
+        }
         List<Location> list = new ArrayList<>(neighbours);
         Random random = new Random();
         Location l = list.get(random.nextInt(list.size()));
