@@ -39,7 +39,7 @@ public class Main {
 
         p.show(); //viser selve simulationen
         for (int i = 0; i<200;i++){
-            p.simulate();
+            p.simulate(); // p står for er et objekt af klassen Program
         } //kører 200 runder, altså kaldes 'act' 200 gange for alle placerede aktører
     }
 }
