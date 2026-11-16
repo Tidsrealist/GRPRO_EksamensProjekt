@@ -80,6 +80,20 @@ public class Simulator {
                 ((Actor)o).act(world);
             }
         }
+
+        Map<Object, Location> grassEntities = world.getEntities();
+        for (Object o : grassEntities.keySet()) {
+
+            if (o instanceof Grass) {
+
+                // Check that the grass still exists and is on the map
+                if (!world.contains(o)) continue;
+                if (!world.isOnTile(o)) continue;
+
+                // Spread grass
+                ((Grass) o).spread(world);
+            }
+        }
         entities = null; // to avoid memory leak
         System.gc(); // force garbage collection to reduce leak
         // Here removed painting cycle (i.e., canvas.paintImage()) as I believe it was unecessary.
