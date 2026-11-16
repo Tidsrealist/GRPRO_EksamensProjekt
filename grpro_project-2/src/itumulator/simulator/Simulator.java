@@ -79,12 +79,6 @@ public class Simulator {
                 if(world.isOnTile(o)) l = world.getLocation(o);
                 world.setCurrentLocation(l);
                 ((Actor)o).act(world);
-            } else if(o instanceof NonBlocking){
-                if(!world.contains(0)) continue;
-                Location l = null;
-                if(world.isOnTile(o)) l = world.getLocation(o);
-                world.setCurrentLocation(l);
-                ((NonBlocking)o).spread(world);
             }
         }
         entities = null; // to avoid memory leak

@@ -41,6 +41,7 @@ public class Main {
         p.simulate();
         p.show(); //viser selve simulationen
     }
+
     public static void spawnGrassRandomly(int size, int amount, World world){
         Random r = new Random();
         for (int i=0; i<amount; i++){
