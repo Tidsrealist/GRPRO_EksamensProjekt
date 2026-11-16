@@ -1,3 +1,4 @@
+import itumulator.simulator.Person;
 import itumulator.world.Location;
 import itumulator.world.World;
 import org.junit.jupiter.api.BeforeEach;

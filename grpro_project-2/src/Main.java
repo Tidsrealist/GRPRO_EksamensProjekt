@@ -1,7 +1,6 @@
 import java.awt.Color;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.sql.SQLOutput;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -9,6 +8,7 @@ import java.util.Scanner;
 
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
+import itumulator.simulator.Grass;
 import itumulator.world.Location;
 import itumulator.world.World;
 
@@ -38,8 +38,8 @@ public class Main {
 
         p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green));
         spawnGrassRandomly(size,ammount,world);
-        p.simulate();
         p.show(); //viser selve simulationen
+        p.simulate();
     }
 
     public static void spawnGrassRandomly(int size, int amount, World world){
@@ -47,15 +47,15 @@ public class Main {
         for (int i=0; i<amount; i++){
             int x = r.nextInt(size);
             int y = r.nextInt(size);
-            Location l = new Location(x,y);
+            Location l = new Location(x,y); //Sætter location til tilfældig x og y værdi
 
-            while(!world.isTileEmpty(l)){
+            if(world.containsNonBlocking(l)){ //Hvis den location allerede har en non blocking tile, findes ny tifældige x og y værdier.
                 x = r.nextInt(size);
                 y = r.nextInt(size);
 
                 l = new Location(x,y);
             }
-            world.setTile(l, new Grass());
+            world.setTile(l, new Grass()); //Sætter den nye
         }
     }
 }

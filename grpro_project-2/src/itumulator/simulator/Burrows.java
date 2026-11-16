@@ -1,3 +1,5 @@
+package itumulator.simulator;
+
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 

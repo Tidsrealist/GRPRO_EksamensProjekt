@@ -82,9 +82,13 @@ As you can see, this class does nothing more than print "I ain't doinâ€™ nothinâ
 Now we can go back to where we instantiated our program and add a **person** (again remember to import relevant classes):
 
 ```java
+import itumulator.simulator.Person;
+
 Person person = new Person();
 Location place = new Location(0, 1);
-world.setTile(place, person);
+world.
+
+setTile(place, person);
 ```
 
 Before running our simulation, we want to set up how our **Person** looks. There are several options here, and we recommend investigating the class **DisplayInformation** and interface **DynamicDisplayInformationProvider**, which can be used in various ways to control how objects are displayed. You can refer to section 4 if you want more information.
@@ -92,8 +96,12 @@ Before running our simulation, we want to set up how our **Person** looks. There
 If we want our persons to use a red color, for example, we could register it like this in the program:
 
 ```java
+import itumulator.simulator.Person;
+
 DisplayInformation di = new DisplayInformation(Color.red);
-p.setDisplayInformation(Person.class, di);
+p.
+
+setDisplayInformation(Person .class, di);
 ```
 
 Here we use the standard library **awt** to generate a color. Naturally, colors can also be specified in other ways (search here for *awt.Color*). Additionally, **DisplayInformation** also supports images among other things. The first parameter for the method *setDisplayInformation* may seem obscure; it's just meant to indicate that this visual setting applies to all instances of class **Person**.
@@ -153,14 +161,20 @@ for(int i = 0; i < amount; i++){
 We declare how many we'd like to add (as variable) and create a new instance of class **Random** because during each iteration of our loop we'll do as follows: Add at some random spot (random x and y coordinates):
 
 ```java
+import itumulator.simulator.Person;
+
 int amount = 10;
 Random r = new Random();
-for(int i = 0; i < amount; i++){
-    int x = r.nextInt(size);
-    int y = r.nextInt(size);
-    Location l = new Location(x,y);
-    w.setTile(l, new Person());
-}
+for(
+int i = 0;
+i<amount;i++){
+int x = r.nextInt(size);
+int y = r.nextInt(size);
+Location l = new Location(x, y);
+    w.
+
+setTile(l, new Person());
+        }
 ```
 
 So far so good! However, we're encountering an issue when trying to run our program because it's possible we'll try adding a person where one already exists! In such cases, **World** raises an exception since that's not allowed.
@@ -168,21 +182,34 @@ So far so good! However, we're encountering an issue when trying to run our prog
 Thus we'll need to check if there's space at our intended location before adding a person there; if not available we'll try some new random coordinates until we find an open spot:
 
 ```java
-for(int i = 0; i < amount; i++){
-    int x = r.nextInt(size);
-    int y = r.nextInt(size);
-    Location l = new Location(x,y);
-    
-    // As long as space isn't empty we'll attempt another random spot:
-    while(!w.isTileEmpty(l)) {
-        x = r.nextInt(size);
-        y = r.nextInt(size);
-        l = new Location(x,y);
+import itumulator.simulator.Person;for(int i = 0;
+i<amount;i++){
+int x = r.nextInt(size);
+int y = r.nextInt(size);
+Location l = new Location(x, y);
+
+// As long as space isn't empty we'll attempt another random spot:
+    while(!w.
+
+isTileEmpty(l)){
+x =r.
+
+nextInt(size);
+
+y =r.
+
+nextInt(size);
+
+l =new
+
+Location(x, y);
     }
-    
-    // And then we can use it:
-    world.setTile(l, new Person());
-}
+
+            // And then we can use it:
+            world.
+
+setTile(l, new Person());
+        }
 ```
 
 [Bonus question: What would happen if we "forgot" to increase size from 3 while amount was still set at 10?]
@@ -213,24 +240,26 @@ public class PersonTest {
 Now we're ready for our actual test! Name them such that it's clear what they assess:
 
 ```java
+import itumulator.simulator.Person;
+
 @Test
-public void personMovesDuringDay(){
+public void personMovesDuringDay() {
     Person p = new Person(); // The person we're using for testing.
-    Location l = new Location(0,0); // The location we're using.
-    
+    Location l = new Location(0, 0); // The location we're using.
+
     w.setDay(); // Ensure it's day since that's our test case.
     w.setCurrentLocation(l); // Pretend we've reached this object.
-    w.setTile(l,p); // Place person at location l.
-    
+    w.setTile(l, p); // Place person at location l.
+
     p.act(w); // Execute 'act' method.
-    
+
     // Now let's make our checks; there are various options available:
-    
+
     Location n = w.getLocation(p); // We'll need location...
-    
+
     assertNull(w.getTile(l)); // Expecting person has moved...
     assertNotNull(n); // Thus ensuring new location exists.
-    assertNotEquals(l,n); // And old/new locations aren't same.
+    assertNotEquals(l, n); // And old/new locations aren't same.
 }
 ```
 

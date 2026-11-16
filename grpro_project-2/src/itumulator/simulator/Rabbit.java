@@ -1,4 +1,5 @@
-import itumulator.simulator.Actor;
+package itumulator.simulator;
+
 import itumulator.world.World;
 
 public class Rabbit implements Actor {
