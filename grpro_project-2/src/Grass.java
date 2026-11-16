@@ -18,7 +18,9 @@ public class Grass implements NonBlocking {
         List<Location> list = new ArrayList<>(neighbours);
         Random random = new Random();
         Location l = list.get(random.nextInt(list.size()));
-        world.setTile(l,this);
+        if(world.isTileEmpty(l)){
+            world.setTile(l,this);
+        }
     }
 
 }
