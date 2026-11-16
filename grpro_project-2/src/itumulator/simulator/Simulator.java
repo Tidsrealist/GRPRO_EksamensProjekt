@@ -7,7 +7,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import itumulator.display.Canvas;
 import itumulator.display.Frame;
 import itumulator.world.Location;
-import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
 /**
