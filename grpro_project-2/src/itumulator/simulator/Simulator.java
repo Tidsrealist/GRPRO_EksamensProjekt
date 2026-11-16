@@ -7,6 +7,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import itumulator.display.Canvas;
 import itumulator.display.Frame;
 import itumulator.world.Location;
+import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
 /**
@@ -78,6 +79,12 @@ public class Simulator {
                 if(world.isOnTile(o)) l = world.getLocation(o);
                 world.setCurrentLocation(l);
                 ((Actor)o).act(world);
+            } else if(o instanceof NonBlocking){
+                if(!world.contains(0)) continue;
+                Location l = null;
+                if(world.isOnTile(o)) l = world.getLocation(o);
+                world.setCurrentLocation(l);
+                ((NonBlocking)o).spread(world);
             }
         }
         entities = null; // to avoid memory leak

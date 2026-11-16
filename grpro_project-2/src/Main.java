@@ -1,5 +1,11 @@
 import java.awt.Color;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.sql.SQLOutput;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
+import java.util.Scanner;
 
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
@@ -7,21 +13,35 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 public class Main {
+    static int delay = 1000; // forsinkelsen mellem hver skridt af simulationen (i ms)
+    static int display_size = 800; // skærm opløsningen (i px)
+
     public static void main(String[] args) {
-        int size = 15; // størrelsen af vores 'map' (dette er altid kvadratisk)
-        int delay = 1000; // forsinkelsen mellem hver skridt af simulationen (i ms)
-        int display_size = 800; // skærm opløsningen (i px)
-        Program p = new Program(size, display_size,delay); // opret et nyt program
+        t1_1a();
+    }
+    public static void t1_1a(){
+        List<String> inputs = new ArrayList<>();
+        File myObj = new File("t1-1a.txt"); // Specify the filename
+        try (Scanner myReader = new Scanner(myObj)){
+            while(myReader.hasNext()){
+                inputs.add(myReader.nextLine());
+            }
+        } catch (FileNotFoundException e){
+            System.out.println("An error occurred.");
+        }
+        int size = Integer.parseInt(inputs.get(0));
+        String type = inputs.get(1);
+        System.out.println(inputs);
+        int ammount = Integer.parseInt(type.substring(6));
+        Program p = new Program(size, display_size, delay); // opret et nyt program
         World world = p.getWorld();// "hiv" verdenen ud, som er der hvor vi skal tilføje ting!
 
-        Person person = new Person();
-        Location place = new Location(0,1);
-        world.setTile(place, person);
-
-        DisplayInformation di = new DisplayInformation(Color.red);
-        p.setDisplayInformation(Person.class, di);
-
-        int amount = 10;
+        p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green));
+        spawnGrassRandomly(size,ammount,world);
+        p.simulate();
+        p.show(); //viser selve simulationen
+    }
+    public static void spawnGrassRandomly(int size, int amount, World world){
         Random r = new Random();
         for (int i=0; i<amount; i++){
             int x = r.nextInt(size);
@@ -34,12 +54,7 @@ public class Main {
 
                 l = new Location(x,y);
             }
-            world.setTile(l, new Person());
+            world.setTile(l, new Grass());
         }
-
-        p.show(); //viser selve simulationen
-        for (int i = 0; i<200;i++){
-            p.simulate(); // p står for er et objekt af klassen Program
-        } //kører 200 runder, altså kaldes 'act' 200 gange for alle placerede aktører
     }
 }
