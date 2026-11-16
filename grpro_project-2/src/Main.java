@@ -9,6 +9,7 @@ import java.util.Scanner;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
 import itumulator.simulator.Grass;
+import itumulator.simulator.Rabbit;
 import itumulator.world.Location;
 import itumulator.world.World;
 
@@ -32,12 +33,30 @@ public class Main {
         int size = Integer.parseInt(inputs.get(0));
         String type = inputs.get(1);
         System.out.println(inputs);
-        int ammount = Integer.parseInt(type.substring(6));
+        int amount = Integer.parseInt(type.substring(6));
         Program p = new Program(size, display_size, delay); // opret et nyt program
         World world = p.getWorld();// "hiv" verdenen ud, som er der hvor vi skal tilføje ting!
 
+        p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.red, "rabbit-small"));
+        Random rabran = new Random();
+        for(int i = 0; i < 6; i++) {
+            int xx = rabran.nextInt(size);
+            int yy = rabran.nextInt(size);
+            Location lo = new Location(xx, yy);
+            if(!world.isTileEmpty(lo)){
+                xx = rabran.nextInt(size);
+                yy = rabran.nextInt(size);
+
+                lo = new Location(xx,yy);
+            }
+
+            world.setTile(lo, new Rabbit());
+        }
+
+
+
         p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green));
-        spawnGrassRandomly(size,ammount,world);
+        spawnGrassRandomly(size,amount,world);
         p.show(); //viser selve simulationen
         p.simulate();
     }

@@ -1,8 +1,5 @@
 package itumulator.simulator;
 
-import itumulator.executable.Program;
-import itumulator.simulator.Actor;
-import itumulator.simulator.Simulator;
 import itumulator.world.Location;
 import itumulator.world.World;
 
@@ -13,14 +10,21 @@ import java.util.Set;
 
 public class Rabbit implements Actor {
     int age;
+    int hunger;
 
-    Rabbit() {
-        age = 0;
+    public Rabbit() {
+        this.age = 0;
+        this.hunger = 100;
     }
 
     @Override
     public void act(World world){
+        this.starvationCheck(world);
         this.age++;
+        this.hunger = this.hunger - 10;
+
+        this.eat(world);
+
         if(this.age > 100) {return;}
         if(this.age > 20) {
             Random energy = new Random(100/age);
@@ -39,5 +43,21 @@ public class Rabbit implements Actor {
         world.move(this,l);
 
 
+    }
+
+    public void eat(World world) {
+        Location l = world.getLocation(this);
+
+        if(world.containsNonBlocking(l)) { //If rabbit's current location has grass, it will be deleted.
+            world.delete(world.getNonBlocking(world.getLocation(this)));
+            this.hunger = this.hunger + 20;
+        }
+
+    }
+
+    public void starvationCheck(World world) {
+        if(hunger == 0) {
+            world.delete(this);
+        }
     }
 }
