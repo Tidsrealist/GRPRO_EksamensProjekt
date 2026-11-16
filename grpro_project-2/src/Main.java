@@ -21,7 +21,7 @@ public class Main {
     }
     public static void t1_1a(){
         List<String> inputs = new ArrayList<>();
-        File myObj = new File("C:\\Users\\mathi\\OneDrive - ITU\\UNI\\Grundlæggende programmering (Autumn 2026)\\EksamensProjekt\\GRPRO_EksamensProjekt\\grpro_project-2\\resources\\data\\week-1\\t1-1a.txt"); // Specify the filename
+        File myObj = new File("resources\\data\\week-1\\t1-1a.txt"); // Specify the filename
         try (Scanner myReader = new Scanner(myObj)){
             while(myReader.hasNext()){
                 inputs.add(myReader.nextLine());

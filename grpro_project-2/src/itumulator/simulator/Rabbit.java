@@ -1,3 +1,5 @@
+package itumulator.simulator;
+
 import itumulator.executable.Program;
 import itumulator.simulator.Actor;
 import itumulator.simulator.Simulator;
