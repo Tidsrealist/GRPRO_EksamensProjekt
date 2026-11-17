@@ -11,6 +11,8 @@ import java.util.Set;
 public class Rabbit implements Actor {
     int age;
     int hunger;
+    Burrow preferredBurrow;
+    boolean inBurrow;
 
     public Rabbit() {
         this.age = 0;
@@ -18,45 +20,57 @@ public class Rabbit implements Actor {
     }
 
     @Override
-    public void act(World world){
-        this.starvationCheck(world);
-        this.age++;
-        this.hunger = this.hunger - 10;
-
-        this.eat(world);
-
-        if(this.age > 100) {return;}
-        if(this.age > 20) {
-            Random energy = new Random(100/age);
-            if(energy.nextInt() == 1) {
-                return;
+    public void act(World world) {
+        if(world.isDay()) {
+            if(inBurrow) {
+                world.setCurrentLocation(preferredBurrow.getLocation(world));
+                world.setTile(preferredBurrow.getLocation(world), this);
             }
         }
+        if(world.isNight()) {
+            if(!inBurrow) {
+                this.findBurrow(world);
+            }
+        } else {
+            this.starvationCheck(world);
+            this.age++;
+            this.hunger = this.hunger - 10;
 
-        Set<Location> neighbours = world.getEmptySurroundingTiles();
-        if (neighbours.isEmpty()) {
-            return;
-        }
-        if(hunger < 50) {
-            for (Location l : neighbours) {
-                if (world.containsNonBlocking(l)) {
-                    world.move(this, l);
+            this.eat(world);
+
+            if (this.age > 100) {
+                return;
+            }
+            if (this.age > 20) {
+                Random energy = new Random(100 / age);
+                if (energy.nextInt() == 1) {
                     return;
                 }
             }
+
+            Set<Location> neighbours = world.getEmptySurroundingTiles();
+            if (neighbours.isEmpty()) {
+                return;
+            }
+            if (hunger < 50) {
+                for (Location l : neighbours) {
+                    if (world.containsNonBlocking(l)) { //If a rabbit's hunger falls below 50, it will prioritize nearby grass over empty tiles
+                        world.move(this, l);
+                        return;
+                    }
+                }
+            }
+            List<Location> list = new ArrayList<>(neighbours);
+            Random random = new Random();
+            Location l = list.get(random.nextInt(list.size()));
+            world.move(this, l);
         }
-        List<Location> list = new ArrayList<>(neighbours);
-        Random random = new Random();
-        Location l = list.get(random.nextInt(list.size()));
-        world.move(this,l);
-
-
     }
 
     public void eat(World world) {
         Location l = world.getLocation(this);
 
-        if(world.containsNonBlocking(l)) { //If rabbit's current location has grass, it will be deleted.
+        if (world.containsNonBlocking(l)) { //If rabbit's current location has grass, it will be deleted.
             world.delete(world.getNonBlocking(world.getLocation(this)));
             this.hunger = this.hunger + 20;
         }
@@ -64,8 +78,32 @@ public class Rabbit implements Actor {
     }
 
     public void starvationCheck(World world) {
-        if(hunger == 0) {
+        if (hunger == 0) {
             world.delete(this);
         }
+    }
+
+    public void findBurrow(World world) {
+
+        if (world.isNight()) {
+            Location l = world.getLocation(this);
+            if (preferredBurrow != null) {
+                world.move(this, preferredBurrow.getLocation(world));
+                world.remove(this);
+                inBurrow = true;
+            } else {
+                if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted.
+                    world.delete(world.getNonBlocking(world.getLocation(this)));
+                }
+                this.preferredBurrow = new Burrow();
+                world.setTile(l, this.preferredBurrow);
+                world.remove(this);
+                inBurrow = true;
+            }
+        }
+    }
+
+    public boolean inBurrow() {
+        return inBurrow();
     }
 }
