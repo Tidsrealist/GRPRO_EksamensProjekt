@@ -22,7 +22,7 @@ public class Main {
 
 
     static void main(String[] args) {
-        String filePath = "resources\\data\\week-1\\t1-2cde.txt";
+        String filePath = "resources\\data\\week-1\\t1-3a.txt";
         fileHandler(filePath);
     }
 
@@ -86,7 +86,7 @@ public class Main {
                     }
                 }
             } else {
-                while (!world.isTileEmpty(l)) {
+                while (!world.isTileEmpty(l)) { //Tjekker tiles for blocking objects, indtil den finder en uden
                     if (!world.isTileEmpty(l)) {
                         x = random.nextInt(size);
                         y = random.nextInt(size);
@@ -98,7 +98,11 @@ public class Main {
 
             try {
                 Object obj = clazz.getDeclaredConstructor().newInstance();
+                if(obj instanceof Rabbit) {
+                    ((Rabbit) obj).assignFirstBurrow(world);
+                }
                 world.setTile(l, obj);
+
             } catch (Exception e) {
                 e.printStackTrace();
             }

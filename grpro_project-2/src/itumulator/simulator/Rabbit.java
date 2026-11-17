@@ -3,10 +3,7 @@ package itumulator.simulator;
 import itumulator.world.Location;
 import itumulator.world.World;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-import java.util.Set;
+import java.util.*;
 
 public class Rabbit implements Actor {
     int age;
@@ -17,6 +14,7 @@ public class Rabbit implements Actor {
     public Rabbit() {
         this.age = 0;
         this.hunger = 100;
+        this.inBurrow = false;
     }
 
     @Override
@@ -24,12 +22,16 @@ public class Rabbit implements Actor {
         if(world.isDay()) {
             if(inBurrow) {
                 world.setTile(preferredBurrow.getLocation(world), this);
-                this.inBurrow = false;
+                this.setInBurrow(false);
             }
         }
         if(world.isNight()) {
             if(!inBurrow) {
                 this.findBurrow(world);
+            } else {
+                if(preferredBurrow.getInhabitantAmount() > 1) {
+                    preferredBurrow.procreate(world);
+                }
             }
         } else {
             world.setCurrentLocation(world.getLocation(this));
@@ -91,6 +93,18 @@ public class Rabbit implements Actor {
         }
     }
 
+    public void assignBurrow(Burrow burrow) {
+        if(burrow == null) {
+            return;
+        }
+        this.preferredBurrow = (Burrow) burrow;
+        ((Burrow) burrow).addInhabitant(this);
+    }
+
+    public Burrow getPreferredBurrow() {
+        return preferredBurrow;
+    }
+
     public void findBurrow(World world) {
 
         if (world.isNight()) {
@@ -98,7 +112,7 @@ public class Rabbit implements Actor {
             if (preferredBurrow != null) {
                 world.move(this, preferredBurrow.getLocation(world));
                 world.remove(this);
-                this.inBurrow = true;
+                this.setInBurrow(true);
             } else {
                 if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted.
                     world.delete(world.getNonBlocking(world.getLocation(this)));
@@ -106,8 +120,26 @@ public class Rabbit implements Actor {
                 this.preferredBurrow = new Burrow();
                 world.setTile(l, this.preferredBurrow);
                 world.remove(this);
-                this.inBurrow = true;
+                this.setInBurrow(true);
             }
         }
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void assignFirstBurrow(World world) {
+        if(world.getEntities().keySet().stream() //Checks if any burrows have been spawned.
+                .anyMatch(Burrow.class::isInstance)) {
+
+            Burrow burrow = (Burrow) world.getEntities().keySet().stream().filter(Burrow.class::isInstance).findFirst().orElse(null);
+            if(burrow != null && burrow.getInhabitantAmount() < 2) {
+                this.assignBurrow(burrow);
+            }
+        }
+    }
+    public void setInBurrow(boolean b) {
+        this.inBurrow = b;
     }
 }
