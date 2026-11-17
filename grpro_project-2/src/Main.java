@@ -13,125 +13,95 @@ import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
 public class Main {
-    static int delay = 350; // forsinkelsen mellem hver skridt af simulationen (i ms)
-    static int display_size = 800; // skærm opløsningen (i px)
+    protected static int delay = 350; // forsinkelsen mellem hver skridt af simulationen (i ms)
+    protected static int display_size = 800; // skærm opløsningen (i px)
     static Random r = new Random();
+    static Map<Class<?>, Integer> objectAmountMap = new HashMap<>();
 
+    protected static int size;
 
 
     static void main(String[] args) {
-        //t1_1a();
-        //t1_1c();
-        t1_2cde();
+        String filePath = "resources\\data\\week-1\\t1-2cde.txt";
+        fileHandler(filePath);
     }
-    public static void t1_1a(){
 
-        List<String> inputs = new ArrayList<>();
-        File myObj = new File("resources\\data\\week-1\\t1-1a.txt"); // Specify the filename
-        try (Scanner myReader = new Scanner(myObj)){
+    public static void fileHandler(String filePath){
+        File myFile = new File(filePath);
+        try (Scanner myReader = new Scanner(myFile)){
+            size = myReader.nextInt();
             while(myReader.hasNext()){
-                inputs.add(myReader.next());
+                String object = myReader.next();
+                String capitalizedObjectString = object.substring(0,1).toUpperCase() + object.substring(1);
+                String className = "itumulator.simulator." + capitalizedObjectString;
+                Class<?> clazz = Class.forName(className);
+                String regex = "\\s+|-";
+                
+                String amountString = myReader.next();
+                if(amountString.contains("-")){
+                    String[] rangeArray = amountString.split(regex);
+                    int range = r.nextInt(Integer.parseInt(rangeArray[0]),Integer.parseInt(rangeArray[1]));
+                    objectAmountMap.put(clazz,range);
+                } else {
+                    objectAmountMap.put(clazz,Integer.parseInt(amountString));
+                }
             }
         } catch (FileNotFoundException e){
             System.out.println("An error occurred.");
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
         }
-        int size = Integer.parseInt(inputs.getFirst());
-
-        Program p = new Program(size, display_size, delay); // opret et nyt program
-        World world = p.getWorld();// "hiv" verdenen ud, som er der hvor vi skal tilføje ting!
-        p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green));
-        p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.red, "rabbit-small"));
-
-        //String type = inputs.get(1);
-
-        int amount = Integer.parseInt(inputs.get(2));
-        if(Objects.equals(inputs.get(1), "grass")){
-            spawnGrassRandomly(size,amount,world);
-        }
-
-        p.show(); //viser selve simulationen
-        p.simulate();
+        worldSetup(size);
     }
-    public static void t1_1c() {
-        List<String> inputs = new ArrayList<>();
-        File myObj = new File("resources\\data\\week-1\\t1-1c.txt"); // Specify the filename
-        try (Scanner myReader = new Scanner(myObj)) {
-            while (myReader.hasNext()) {
-                inputs.add(myReader.next());
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("An error occurred.");
-        }
-        int size = Integer.parseInt(inputs.get(0));
 
+    public static void worldSetup(int size){
         Program p = new Program(size, display_size, delay); // opret et nyt program
         World world = p.getWorld();// "hiv" verdenen ud, som er der hvor vi skal tilføje ting!
         p.setDisplayInformation(Grass.class, new DisplayInformation(Color.red, "grass"));
         p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.red, "rabbit-small"));
         p.setDisplayInformation(Burrow.class, new DisplayInformation(Color.red, "hole-small"));
 
-        String boundFull = inputs.get(2);
-        String[] bound = boundFull.split("\\s+|-");
-
-        int grassAmount = r.nextInt(Integer.parseInt(bound[0]), Integer.parseInt(bound[1]));
-        int rabbitAmount = Integer.parseInt(inputs.get(4));
-        if (Objects.equals(inputs.get(1), "grass")) {
-            spawnGrassRandomly(size, grassAmount, world);
+        for(Class<?> clazz : objectAmountMap.keySet()){
+            spawnEntities(size,objectAmountMap.get(clazz),world,clazz);
         }
-
-        if (Objects.equals(inputs.get(3), "rabbit")) {
-            spawnRabbitsRandomly(size, rabbitAmount, world);
-        }
-
         p.show(); //viser selve simulationen
         p.simulate();
     }
 
-    public static void t1_2cde(){
-        File myObj = new File("resources\\data\\week-1\\t1-2cde.txt"); // Specify the filename
-        try (Scanner myReader = new Scanner(myObj)) {
-            while (myReader.hasNext()) {
-                if(myReader.hasNextInt()){
-                    System.out.println(myReader.nextInt());
-                }else{
-                    String inputString = myReader.next();
-                    String regex = "\\s+|-";
-                    String[] stringArray = inputString.split(regex);
-                    System.out.println(Arrays.toString(stringArray));
-                }
-            }
-        } catch (FileNotFoundException e) {
-            System.out.println("An error occurred.");
-        }
-    }
 
-    public static void spawnEntities(int size, int amount, World world, Object object) {
+    public static void spawnEntities(int size, int amount, World world, Class<?> clazz) {
         Random random = new Random();
-        for(int i = 0; i < amount; i++) {
+        for (int i = 0; i < amount; i++) {
             int x = random.nextInt(size);
             int y = random.nextInt(size);
-            Location l = new Location(x,y);
+            Location l = new Location(x, y);
 
-            if(object instanceof NonBlocking) {
-                while(world.containsNonBlocking(l)) {
-                    if(world.containsNonBlocking(l)){ //Hvis den location allerede har en non blocking tile, findes ny tifældige x og y værdier.
+            if (NonBlocking.class.isAssignableFrom(clazz)) {
+                while (world.containsNonBlocking(l)) {
+                    if (world.containsNonBlocking(l)) { //Hvis den location allerede har en non blocking tile, findes ny tifældige x og y værdier.
                         x = r.nextInt(size);
                         y = r.nextInt(size);
 
-                        l = new Location(x,y);
+                        l = new Location(x, y);
                     }
                 }
             } else {
-                while(!world.isTileEmpty(l)) {
-                    if(!world.isTileEmpty(l)){
+                while (!world.isTileEmpty(l)) {
+                    if (!world.isTileEmpty(l)) {
                         x = random.nextInt(size);
                         y = random.nextInt(size);
 
-                        l = new Location(x,y);
+                        l = new Location(x, y);
                     }
                 }
             }
-            world.setTile(l, object);
+
+            try {
+                Object obj = clazz.getDeclaredConstructor().newInstance();
+                world.setTile(l, obj);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
     }
 }
