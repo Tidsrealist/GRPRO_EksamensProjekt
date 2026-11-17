@@ -1,7 +1,10 @@
 import java.awt.Color;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.Scanner;
 
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
@@ -13,79 +16,53 @@ import itumulator.world.World;
 public class Main {
     static int delay = 1000; // forsinkelsen mellem hver skridt af simulationen (i ms)
     static int display_size = 800; // skærm opløsningen (i px)
-    static Random r = new Random();
-
-
 
     public static void main(String[] args) {
-        //t1_1a();
-        t1_1c();
+        t1_1a();
     }
     public static void t1_1a(){
-
         List<String> inputs = new ArrayList<>();
         File myObj = new File("resources\\data\\week-1\\t1-1a.txt"); // Specify the filename
         try (Scanner myReader = new Scanner(myObj)){
             while(myReader.hasNext()){
-                inputs.add(myReader.next());
+                inputs.add(myReader.nextLine());
             }
         } catch (FileNotFoundException e){
             System.out.println("An error occurred.");
         }
         int size = Integer.parseInt(inputs.get(0));
-
-        Program p = new Program(size, display_size, delay); // opret et nyt program
-        World world = p.getWorld();// "hiv" verdenen ud, som er der hvor vi skal tilføje ting!
-        p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green));
-        p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.red, "rabbit-small"));
-
-        //String type = inputs.get(1);
-
-        int amount = Integer.parseInt(inputs.get(2));
-        if(Objects.equals(inputs.get(1), "grass")){
-            spawnGrassRandomly(size,amount,world);
-        }
-
-        p.show(); //viser selve simulationen
-        p.simulate();
-    }
-    public static void t1_1c(){
-
-        List<String> inputs = new ArrayList<>();
-        File myObj = new File("resources\\data\\week-1\\t1-1c.txt"); // Specify the filename
-        try (Scanner myReader = new Scanner(myObj)){
-            while(myReader.hasNext()){
-                inputs.add(myReader.next());
-            }
-        } catch (FileNotFoundException e){
-            System.out.println("An error occurred.");
-        }
-        int size = Integer.parseInt(inputs.get(0));
-
-        Program p = new Program(size, display_size, delay); // opret et nyt program
-        World world = p.getWorld();// "hiv" verdenen ud, som er der hvor vi skal tilføje ting!
-        p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green));
-        p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.red, "rabbit-small"));
-
+        String type = inputs.get(1);
         System.out.println(inputs);
+        int amount = Integer.parseInt(type.substring(6));
+        Program p = new Program(size, display_size, delay); // opret et nyt program
+        World world = p.getWorld();// "hiv" verdenen ud, som er der hvor vi skal tilføje ting!
 
-        String boundFull = inputs.get(2);
-        String[] bound = boundFull.split("\\s+|-");
-        System.out.println(Arrays.toString(bound));
+        p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.red, "rabbit-small"));
+        Random rabran = new Random();
+        for(int i = 0; i < 6; i++) {
+            int xx = rabran.nextInt(size);
+            int yy = rabran.nextInt(size);
+            Location lo = new Location(xx, yy);
+            if(!world.isTileEmpty(lo)){
+                xx = rabran.nextInt(size);
+                yy = rabran.nextInt(size);
 
-        int grassAmount = r.nextInt(Integer.parseInt(bound[0]),Integer.parseInt(bound[1]));
-        int rabbitAmount = Integer.parseInt(inputs.get(4));
-        if(Objects.equals(inputs.get(1), "grass")){
-            spawnGrassRandomly(size,grassAmount,world);
+                lo = new Location(xx,yy);
+            }
+
+            world.setTile(lo, new Rabbit());
         }
-        if(Objects.equals(inputs.get(3),"rabbit")){
-            spawnRabbitsRandomly(size,rabbitAmount,world);
-        }
 
+
+
+        p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green, "grass"));
+        spawnGrassRandomly(size,amount,world);
         p.show(); //viser selve simulationen
         p.simulate();
     }
+
     public static void spawnGrassRandomly(int size, int amount, World world){
+        Random r = new Random();
         for (int i=0; i<amount; i++){
             int x = r.nextInt(size);
             int y = r.nextInt(size);
@@ -98,23 +75,6 @@ public class Main {
                 l = new Location(x,y);
             }
             world.setTile(l, new Grass()); //Sætter den nye
-        }
-    }
-
-    public static void spawnRabbitsRandomly(int size, int amount, World world){
-        Random rabran = new Random();
-        for(int i = 0; i < amount; i++) {
-            int xx = rabran.nextInt(size);
-            int yy = rabran.nextInt(size);
-            Location lo = new Location(xx, yy);
-            if(!world.isTileEmpty(lo)){
-                xx = rabran.nextInt(size);
-                yy = rabran.nextInt(size);
-
-                lo = new Location(xx,yy);
-            }
-
-            world.setTile(lo, new Rabbit());
         }
     }
 }

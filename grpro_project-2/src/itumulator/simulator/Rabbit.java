@@ -34,8 +34,16 @@ public class Rabbit implements Actor {
         }
 
         Set<Location> neighbours = world.getEmptySurroundingTiles();
-        if(neighbours.isEmpty()){
+        if (neighbours.isEmpty()) {
             return;
+        }
+        if(hunger < 50) {
+            for (Location l : neighbours) {
+                if (world.containsNonBlocking(l)) {
+                    world.move(this, l);
+                    return;
+                }
+            }
         }
         List<Location> list = new ArrayList<>(neighbours);
         Random random = new Random();
