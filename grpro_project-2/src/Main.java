@@ -19,7 +19,8 @@ public class Main {
 
     static void main(String[] args) {
         //t1_1a();
-        t1_1c();
+        //t1_1c();
+        t1_2cde();
     }
     public static void t1_1a(){
 
@@ -74,6 +75,7 @@ public class Main {
         if (Objects.equals(inputs.get(1), "grass")) {
             spawnGrassRandomly(size, grassAmount, world);
         }
+
         if (Objects.equals(inputs.get(3), "rabbit")) {
             spawnRabbitsRandomly(size, rabbitAmount, world);
         }
@@ -81,6 +83,25 @@ public class Main {
         p.show(); //viser selve simulationen
         p.simulate();
     }
+
+    public static void t1_2cde(){
+        File myObj = new File("resources\\data\\week-1\\t1-2cde.txt"); // Specify the filename
+        try (Scanner myReader = new Scanner(myObj)) {
+            while (myReader.hasNext()) {
+                if(myReader.hasNextInt()){
+                    System.out.println(myReader.nextInt());
+                }else{
+                    String inputString = myReader.next();
+                    String regex = "\\s+|-";
+                    String[] stringArray = inputString.split(regex);
+                    System.out.println(Arrays.toString(stringArray));
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("An error occurred.");
+        }
+    }
+
     public static void spawnGrassRandomly(int size, int amount, World world){
         for (int i=0; i<amount; i++){
             int x = r.nextInt(size);
