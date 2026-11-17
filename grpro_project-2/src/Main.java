@@ -22,8 +22,12 @@ public class Main {
 
 
     static void main(String[] args) {
-        String filePath = "resources\\data\\week-1\\t1-2cde.txt";
-        fileHandler(filePath);
+        String week = "week-1"; //Indtast uge navn
+        String fileName = "t1-2cde"; //Indtast fil navn
+
+        String filePath = "resources\\data\\"+week+"\\"+fileName+".txt";
+
+        fileHandler(filePath); //kører fil
     }
 
     public static void fileHandler(String filePath){
@@ -32,9 +36,12 @@ public class Main {
             size = myReader.nextInt();
             while(myReader.hasNext()){
                 String object = myReader.next();
+
                 String capitalizedObjectString = object.substring(0,1).toUpperCase() + object.substring(1);
+
                 String className = "itumulator.simulator." + capitalizedObjectString;
                 Class<?> clazz = Class.forName(className);
+
                 String regex = "\\s+|-";
                 
                 String amountString = myReader.next();
@@ -65,7 +72,6 @@ public class Main {
             spawnEntities(size,objectAmountMap.get(clazz),world,clazz);
         }
         p.show(); //viser selve simulationen
-        p.simulate();
     }
 
 

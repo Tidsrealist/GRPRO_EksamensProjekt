@@ -74,7 +74,7 @@ public class Rabbit implements Actor {
     public void eat(World world) {
         Location l = world.getLocation(this);
 
-        if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted.
+        if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted. and hunger will go up
             world.delete(world.getNonBlocking(world.getLocation(this)));
             this.hunger = this.hunger + 20;
         }
