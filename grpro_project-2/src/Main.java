@@ -110,12 +110,15 @@ public class Main {
             int y = r.nextInt(size);
             Location l = new Location(x,y); //Sætter location til tilfældig x og y værdi
 
-            if(world.containsNonBlocking(l)){ //Hvis den location allerede har en non blocking tile, findes ny tifældige x og y værdier.
-                x = r.nextInt(size);
-                y = r.nextInt(size);
+            while(world.containsNonBlocking(l)) {
+                if(world.containsNonBlocking(l)){ //Hvis den location allerede har en non blocking tile, findes ny tifældige x og y værdier.
+                    x = r.nextInt(size);
+                    y = r.nextInt(size);
 
-                l = new Location(x,y);
+                    l = new Location(x,y);
+                }
             }
+
             world.setTile(l, new Grass()); //Sætter den nye
         }
     }
@@ -126,13 +129,14 @@ public class Main {
             int xx = rabran.nextInt(size);
             int yy = rabran.nextInt(size);
             Location lo = new Location(xx, yy);
-            if(!world.isTileEmpty(lo)){
-                xx = rabran.nextInt(size);
-                yy = rabran.nextInt(size);
+            while(!world.isTileEmpty(lo)) {
+                if(!world.isTileEmpty(lo)){
+                    xx = rabran.nextInt(size);
+                    yy = rabran.nextInt(size);
 
-                lo = new Location(xx,yy);
+                    lo = new Location(xx,yy);
+                }
             }
-
             world.setTile(lo, new Rabbit());
         }
     }
