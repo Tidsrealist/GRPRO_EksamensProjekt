@@ -18,9 +18,10 @@ public class Main {
 
 
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         //t1_1a();
         t1_1c();
+        //t1_2cde();
     }
     public static void t1_1a(){
 
@@ -33,7 +34,7 @@ public class Main {
         } catch (FileNotFoundException e){
             System.out.println("An error occurred.");
         }
-        int size = Integer.parseInt(inputs.get(0));
+        int size = Integer.parseInt(inputs.getFirst());
 
         Program p = new Program(size, display_size, delay); // opret et nyt program
         World world = p.getWorld();// "hiv" verdenen ud, som er der hvor vi skal tilføje ting!
@@ -50,43 +51,59 @@ public class Main {
         p.show(); //viser selve simulationen
         p.simulate();
     }
-    public static void t1_1c(){
-
+    public static void t1_1c() {
         List<String> inputs = new ArrayList<>();
         File myObj = new File("resources\\data\\week-1\\t1-1c.txt"); // Specify the filename
-        try (Scanner myReader = new Scanner(myObj)){
-            while(myReader.hasNext()){
+        try (Scanner myReader = new Scanner(myObj)) {
+            while (myReader.hasNext()) {
                 inputs.add(myReader.next());
             }
-        } catch (FileNotFoundException e){
+        } catch (FileNotFoundException e) {
             System.out.println("An error occurred.");
         }
         int size = Integer.parseInt(inputs.get(0));
 
         Program p = new Program(size, display_size, delay); // opret et nyt program
         World world = p.getWorld();// "hiv" verdenen ud, som er der hvor vi skal tilføje ting!
-        p.setDisplayInformation(Grass.class, new DisplayInformation(Color.red,"grass"));
+        p.setDisplayInformation(Grass.class, new DisplayInformation(Color.red, "grass"));
         p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.red, "rabbit-small"));
         p.setDisplayInformation(Burrow.class, new DisplayInformation(Color.red, "hole-small"));
 
-        System.out.println(inputs);
-
         String boundFull = inputs.get(2);
         String[] bound = boundFull.split("\\s+|-");
-        System.out.println(Arrays.toString(bound));
 
-        int grassAmount = r.nextInt(Integer.parseInt(bound[0]),Integer.parseInt(bound[1]));
+        int grassAmount = r.nextInt(Integer.parseInt(bound[0]), Integer.parseInt(bound[1]));
         int rabbitAmount = Integer.parseInt(inputs.get(4));
-        if(Objects.equals(inputs.get(1), "grass")){
-            spawnGrassRandomly(size,grassAmount,world);
+        if (Objects.equals(inputs.get(1), "grass")) {
+            spawnGrassRandomly(size, grassAmount, world);
         }
-        if(Objects.equals(inputs.get(3),"rabbit")){
-            spawnRabbitsRandomly(size,rabbitAmount,world);
+
+        if (Objects.equals(inputs.get(3), "rabbit")) {
+            spawnRabbitsRandomly(size, rabbitAmount, world);
         }
 
         p.show(); //viser selve simulationen
         p.simulate();
     }
+
+    public static void t1_2cde(){
+        File myObj = new File("resources\\data\\week-1\\t1-2cde.txt"); // Specify the filename
+        try (Scanner myReader = new Scanner(myObj)) {
+            while (myReader.hasNext()) {
+                if(myReader.hasNextInt()){
+                    System.out.println(myReader.nextInt());
+                }else{
+                    String inputString = myReader.next();
+                    String regex = "\\s+|-";
+                    String[] stringArray = inputString.split(regex);
+                    System.out.println(Arrays.toString(stringArray));
+                }
+            }
+        } catch (FileNotFoundException e) {
+            System.out.println("An error occurred.");
+        }
+    }
+
     public static void spawnGrassRandomly(int size, int amount, World world){
         for (int i=0; i<amount; i++){
             int x = r.nextInt(size);
