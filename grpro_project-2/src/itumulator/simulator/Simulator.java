@@ -94,7 +94,7 @@ public class Simulator {
 
                 // Grass has a 10% chance to spread every tick.
                 Random random = new Random();
-                if(random.nextInt(1,10) == 2) ((Grass) o).spread(world);
+                if(random.nextInt(1,20) == 2) ((Grass) o).spread(world);
             }
         }
         entities = null; // to avoid memory leak

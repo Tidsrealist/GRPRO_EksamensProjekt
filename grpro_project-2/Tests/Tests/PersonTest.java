@@ -1,3 +1,5 @@
+package Tests;
+
 import itumulator.simulator.Person;
 import itumulator.world.Location;
 import itumulator.world.World;

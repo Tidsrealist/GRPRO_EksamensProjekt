@@ -12,7 +12,7 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 public class Main {
-    static int delay = 1000; // forsinkelsen mellem hver skridt af simulationen (i ms)
+    static int delay = 350; // forsinkelsen mellem hver skridt af simulationen (i ms)
     static int display_size = 800; // skærm opløsningen (i px)
     static Random r = new Random();
 
@@ -20,8 +20,8 @@ public class Main {
 
     static void main(String[] args) {
         //t1_1a();
-        t1_1c();
-        //t1_2cde();
+        //t1_1c();
+        t1_2cde();
     }
     public static void t1_1a(){
 
