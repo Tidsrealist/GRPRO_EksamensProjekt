@@ -20,8 +20,8 @@ public class Main {
 
     static void main(String[] args) {
         //t1_1a();
-        //t1_1c();
-        t1_2cde();
+        t1_1c();
+        //t1_2cde();
     }
     public static void t1_1a(){
 

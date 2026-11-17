@@ -90,6 +90,7 @@ public class Simulator {
                 // Check that the grass still exists and is on the map
                 if (!world.contains(o)) continue;
                 if (!world.isOnTile(o)) continue;
+                if (!world.isDay()) continue;;
 
                 // Grass has a 10% chance to spread every tick.
                 Random random = new Random();
