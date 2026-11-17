@@ -55,7 +55,7 @@ public class Main {
 
 
 
-        p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green));
+        p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green, "grass"));
         spawnGrassRandomly(size,amount,world);
         p.show(); //viser selve simulationen
         p.simulate();
