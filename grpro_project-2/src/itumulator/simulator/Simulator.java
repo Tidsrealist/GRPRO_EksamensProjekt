@@ -91,7 +91,7 @@ public class Simulator {
                 if (!world.contains(o)) continue;
                 if (!world.isOnTile(o)) continue;
 
-                // Spread grass
+                // Grass has a 10% chance to spread every tick.
                 Random random = new Random();
                 if(random.nextInt(1,10) == 2) ((Grass) o).spread(world);
             }
