@@ -1,5 +1,6 @@
 package itumulator.simulator;
 import java.util.Map;
+import java.util.Random;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -91,7 +92,8 @@ public class Simulator {
                 if (!world.isOnTile(o)) continue;
 
                 // Spread grass
-                ((Grass) o).spread(world);
+                Random random = new Random();
+                if(random.nextInt(1,10) == 2) ((Grass) o).spread(world);
             }
         }
         entities = null; // to avoid memory leak
