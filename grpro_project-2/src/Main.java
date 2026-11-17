@@ -5,6 +5,7 @@ import java.util.*;
 
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
+import itumulator.simulator.Burrow;
 import itumulator.simulator.Grass;
 import itumulator.simulator.Rabbit;
 import itumulator.world.Location;
@@ -66,6 +67,7 @@ public class Main {
         World world = p.getWorld();// "hiv" verdenen ud, som er der hvor vi skal tilføje ting!
         p.setDisplayInformation(Grass.class, new DisplayInformation(Color.red, "grass"));
         p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.red, "rabbit-small"));
+        p.setDisplayInformation(Burrow.class, new DisplayInformation(Color.red, "hole"));
 
         String boundFull = inputs.get(2);
         String[] bound = boundFull.split("\\s+|-");
