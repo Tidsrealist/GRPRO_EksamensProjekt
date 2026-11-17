@@ -23,9 +23,8 @@ public class Rabbit implements Actor {
     public void act(World world) {
         if(world.isDay()) {
             if(inBurrow) {
-                world.setCurrentLocation(preferredBurrow.getLocation(world));
                 world.setTile(preferredBurrow.getLocation(world), this);
-                inBurrow = false;
+                this.inBurrow = false;
             }
         }
         if(world.isNight()) {
@@ -33,7 +32,11 @@ public class Rabbit implements Actor {
                 this.findBurrow(world);
             }
         } else {
-            this.starvationCheck(world);
+            world.setCurrentLocation(world.getLocation(this));
+            if(hunger == 0) {
+                this.starvation(world);
+                return;
+            }
             this.age++;
             this.hunger = this.hunger - 10;
 
@@ -72,6 +75,7 @@ public class Rabbit implements Actor {
     }
 
     public void eat(World world) {
+        world.setCurrentLocation(world.getLocation(this));
         Location l = world.getLocation(this);
 
         if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted.
@@ -81,7 +85,7 @@ public class Rabbit implements Actor {
 
     }
 
-    public void starvationCheck(World world) {
+    public void starvation(World world) {
         if (hunger == 0) {
             world.delete(this);
         }
@@ -94,7 +98,7 @@ public class Rabbit implements Actor {
             if (preferredBurrow != null) {
                 world.move(this, preferredBurrow.getLocation(world));
                 world.remove(this);
-                inBurrow = true;
+                this.inBurrow = true;
             } else {
                 if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted.
                     world.delete(world.getNonBlocking(world.getLocation(this)));
@@ -102,7 +106,7 @@ public class Rabbit implements Actor {
                 this.preferredBurrow = new Burrow();
                 world.setTile(l, this.preferredBurrow);
                 world.remove(this);
-                inBurrow = true;
+                this.inBurrow = true;
             }
         }
     }
