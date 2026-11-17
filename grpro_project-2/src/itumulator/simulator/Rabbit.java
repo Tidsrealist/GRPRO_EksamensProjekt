@@ -25,6 +25,7 @@ public class Rabbit implements Actor {
             if(inBurrow) {
                 world.setCurrentLocation(preferredBurrow.getLocation(world));
                 world.setTile(preferredBurrow.getLocation(world), this);
+                inBurrow = false;
             }
         }
         if(world.isNight()) {
@@ -70,7 +71,7 @@ public class Rabbit implements Actor {
     public void eat(World world) {
         Location l = world.getLocation(this);
 
-        if (world.containsNonBlocking(l)) { //If rabbit's current location has grass, it will be deleted.
+        if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted.
             world.delete(world.getNonBlocking(world.getLocation(this)));
             this.hunger = this.hunger + 20;
         }

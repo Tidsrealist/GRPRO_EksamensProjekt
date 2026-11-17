@@ -67,7 +67,7 @@ public class Main {
         World world = p.getWorld();// "hiv" verdenen ud, som er der hvor vi skal tilføje ting!
         p.setDisplayInformation(Grass.class, new DisplayInformation(Color.red, "grass"));
         p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.red, "rabbit-small"));
-        p.setDisplayInformation(Burrow.class, new DisplayInformation(Color.red, "hole"));
+        p.setDisplayInformation(Burrow.class, new DisplayInformation(Color.red, "hole-small"));
 
         String boundFull = inputs.get(2);
         String[] bound = boundFull.split("\\s+|-");
