@@ -47,6 +47,9 @@ public class Rabbit implements Actor {
                 if (energy.nextInt() == 1) {
                     return;
                 }
+                if(this.age > 50) {
+                    world.delete(this);
+                }
             }
 
             Set<Location> neighbours = world.getEmptySurroundingTiles();
@@ -102,9 +105,5 @@ public class Rabbit implements Actor {
                 inBurrow = true;
             }
         }
-    }
-
-    public boolean inBurrow() {
-        return inBurrow();
     }
 }

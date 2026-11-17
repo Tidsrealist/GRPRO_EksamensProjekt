@@ -9,6 +9,7 @@ import itumulator.simulator.Burrow;
 import itumulator.simulator.Grass;
 import itumulator.simulator.Rabbit;
 import itumulator.world.Location;
+import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
 public class Main {
@@ -104,36 +105,33 @@ public class Main {
         }
     }
 
-    public static void spawnGrassRandomly(int size, int amount, World world){
-        for (int i=0; i<amount; i++){
-            int x = r.nextInt(size);
-            int y = r.nextInt(size);
-            Location l = new Location(x,y); //Sætter location til tilfældig x og y værdi
-
-            if(world.containsNonBlocking(l)){ //Hvis den location allerede har en non blocking tile, findes ny tifældige x og y værdier.
-                x = r.nextInt(size);
-                y = r.nextInt(size);
-
-                l = new Location(x,y);
-            }
-            world.setTile(l, new Grass()); //Sætter den nye
-        }
-    }
-
-    public static void spawnRabbitsRandomly(int size, int amount, World world){
-        Random rabran = new Random();
+    public static void spawnEntities(int size, int amount, World world, Object object) {
+        Random random = new Random();
         for(int i = 0; i < amount; i++) {
-            int xx = rabran.nextInt(size);
-            int yy = rabran.nextInt(size);
-            Location lo = new Location(xx, yy);
-            if(!world.isTileEmpty(lo)){
-                xx = rabran.nextInt(size);
-                yy = rabran.nextInt(size);
+            int x = random.nextInt(size);
+            int y = random.nextInt(size);
+            Location l = new Location(x,y);
 
-                lo = new Location(xx,yy);
+            if(object instanceof NonBlocking) {
+                while(world.containsNonBlocking(l)) {
+                    if(world.containsNonBlocking(l)){ //Hvis den location allerede har en non blocking tile, findes ny tifældige x og y værdier.
+                        x = r.nextInt(size);
+                        y = r.nextInt(size);
+
+                        l = new Location(x,y);
+                    }
+                }
+            } else {
+                while(!world.isTileEmpty(l)) {
+                    if(!world.isTileEmpty(l)){
+                        x = random.nextInt(size);
+                        y = random.nextInt(size);
+
+                        l = new Location(x,y);
+                    }
+                }
             }
-
-            world.setTile(lo, new Rabbit());
+            world.setTile(l, object);
         }
     }
 }
