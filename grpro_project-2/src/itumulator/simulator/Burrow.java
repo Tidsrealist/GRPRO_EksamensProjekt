@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
+import static java.lang.Math.random;
+
 public class Burrow implements NonBlocking {
 int inhabitantAmount;
 ArrayList<Rabbit> inhabitants = new ArrayList<>();
@@ -36,11 +38,14 @@ ArrayList<Rabbit> inhabitants = new ArrayList<>();
     }
 
     public void procreate(World world) {
-        new Rabbit().assignBurrow(this);
-        for (Rabbit rabbit : inhabitants) {
-            if (rabbit.getAge() == 0) {
-                rabbit.assignFirstBurrow(world);
-                rabbit.setInBurrow(true);
+        Random random = new Random();
+        for (int i = 0; i < random.nextInt(2, 5); i++) {
+            new Rabbit().assignBurrow(this);
+            for (Rabbit rabbit : inhabitants) {
+                if (rabbit.getAge() == 0) {
+                    rabbit.assignFirstBurrow(world);
+                    rabbit.setInBurrow(true);
+                }
             }
         }
     }

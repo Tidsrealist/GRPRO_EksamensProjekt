@@ -21,7 +21,7 @@ public class Rabbit implements Actor {
     public void act(World world) {
         if(world.isDay()) {
             if(inBurrow) {
-                world.setTile(preferredBurrow.getLocation(world), this);
+                world.setTile(this.preferredBurrow.getLocation(world), this);
                 this.setInBurrow(false);
             }
         }
@@ -118,7 +118,7 @@ public class Rabbit implements Actor {
                     world.delete(world.getNonBlocking(world.getLocation(this)));
                 }
                 this.preferredBurrow = new Burrow();
-                world.move(this, world.getLocation(this.preferredBurrow));
+                world.setTile(world.getLocation(this), this.preferredBurrow);
                 world.remove(this);
                 this.setInBurrow(true);
             }
