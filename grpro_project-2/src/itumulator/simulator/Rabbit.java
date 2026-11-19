@@ -118,7 +118,7 @@ public class Rabbit implements Actor {
                     world.delete(world.getNonBlocking(world.getLocation(this)));
                 }
                 this.preferredBurrow = new Burrow();
-                world.setTile(l, this.preferredBurrow);
+                world.move(this, world.getLocation(this.preferredBurrow));
                 world.remove(this);
                 this.setInBurrow(true);
             }
