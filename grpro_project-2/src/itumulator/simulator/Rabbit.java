@@ -60,16 +60,18 @@ public class Rabbit implements Actor {
                 }
             }
 
-            Set<Location> souroundingTiles = world.getSurroundingTiles(5);
-            if (souroundingTiles.isEmpty()) {
+            Set<Location> surroundingTiles = world.getSurroundingTiles(5);
+            if (surroundingTiles.isEmpty()) {
                 return;
             }
             if (hunger < 50) {
                 System.out.println("Jeg er sulten");
-                for (Location l : souroundingTiles) {
+                for (Location l : surroundingTiles) {
                     if (world.getNonBlocking(l) instanceof Grass) { //If a rabbit's hunger falls below 50, it will prioritize nearby grass over empty tiles
-                        world.move(this, l);
-                        return;
+                        if(world.isTileEmpty(l)) {
+                            world.move(this, l);
+                            return;
+                        }
                     }
                 }
             }
