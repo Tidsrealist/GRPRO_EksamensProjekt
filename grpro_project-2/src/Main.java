@@ -22,7 +22,7 @@ public class Main {
 
 
     static void main(String[] args) {
-        String filePath = "resources\\data\\week-1\\t1-3a.txt";
+        String filePath = "resources\\data\\week-1\\t1-2cde.txt";
         fileHandler(filePath);
     }
 

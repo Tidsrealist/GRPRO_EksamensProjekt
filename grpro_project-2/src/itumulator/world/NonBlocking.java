@@ -6,4 +6,5 @@ package itumulator.world;
  */
 public interface NonBlocking {
     void spread(World world);
+    Location getLocation(World world);
 }
