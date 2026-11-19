@@ -30,7 +30,9 @@ public class Rabbit implements Actor {
                 this.findBurrow(world);
             } else {
                 if(preferredBurrow.getInhabitantAmount() > 1) {
-                    preferredBurrow.procreate(world);
+                    if(world.getCurrentTime() == 11) {
+                        preferredBurrow.procreate(world);
+                    }
                 }
             }
         } else {
