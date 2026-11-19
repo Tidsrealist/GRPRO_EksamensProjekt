@@ -37,4 +37,9 @@ public class Grass implements NonBlocking {
         world.setTile(l, new Grass());
     }
 
+    @Override
+    public Location getLocation(World world){
+        return world.getLocation(this);
+    }
+
 }

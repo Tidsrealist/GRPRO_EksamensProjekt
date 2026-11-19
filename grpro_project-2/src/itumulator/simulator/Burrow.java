@@ -9,7 +9,6 @@ import java.util.*;
 import static java.lang.Math.random;
 
 public class Burrow implements NonBlocking {
-int inhabitantAmount;
 ArrayList<Rabbit> inhabitants = new ArrayList<>();
 
     public Burrow() {
@@ -21,17 +20,17 @@ ArrayList<Rabbit> inhabitants = new ArrayList<>();
 
     }
 
+    @Override
     public Location getLocation(World world) {
         return world.getLocation(this);
     }
 
     public void addInhabitant(Rabbit rabbit) {
-        inhabitantAmount++;
         inhabitants.add(rabbit);
     }
 
     public int getInhabitantAmount() {
-        return inhabitantAmount;
+        return inhabitants.size();
     }
 
     public void procreate(World world) {

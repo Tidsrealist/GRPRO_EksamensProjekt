@@ -9,6 +9,7 @@ public class Rabbit implements Actor {
     int age;
     int hunger;
     Burrow preferredBurrow;
+    Grass grass;
     boolean inBurrow;
 
     public Rabbit() {
@@ -59,19 +60,20 @@ public class Rabbit implements Actor {
                 }
             }
 
-            Set<Location> neighbours = world.getEmptySurroundingTiles();
-            if (neighbours.isEmpty()) {
+            Set<Location> souroundingTiles = world.getSurroundingTiles(5);
+            if (souroundingTiles.isEmpty()) {
                 return;
             }
             if (hunger < 50) {
-                for (Location l : neighbours) {
+                System.out.println("Jeg er sulten");
+                for (Location l : souroundingTiles) {
                     if (world.getNonBlocking(l) instanceof Grass) { //If a rabbit's hunger falls below 50, it will prioritize nearby grass over empty tiles
                         world.move(this, l);
                         return;
                     }
                 }
             }
-            List<Location> list = new ArrayList<>(neighbours);
+            List<Location> list = new ArrayList<>(world.getEmptySurroundingTiles());
             Random random = new Random();
             Location l = list.get(random.nextInt(list.size()));
             world.move(this, l);
