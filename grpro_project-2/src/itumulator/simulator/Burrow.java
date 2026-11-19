@@ -38,10 +38,13 @@ ArrayList<Rabbit> inhabitants = new ArrayList<>();
         for (int i = 0; i < random.nextInt(1, 3); i++) {
             new Rabbit().assignBurrow(this);
         }
+        HashMap entities = (HashMap) world.getEntities();
         List<Rabbit> toRemove = new ArrayList<>();
             for (Rabbit rabbit : inhabitants) {
                 if (rabbit.getAge() == 0) {
-                    world.add(rabbit);
+                    if(!entities.containsKey(rabbit)) {
+                        world.add(rabbit);
+                    }
                     rabbit.assignFirstBurrow(world);
                     rabbit.setInBurrow(true);
                     toRemove.add(rabbit);

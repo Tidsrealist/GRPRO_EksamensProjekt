@@ -51,12 +51,13 @@ public class Rabbit implements Actor {
                 return;
             }
             if (this.age > 20) {
-                Random energy = new Random(100 / age);
-                if (energy.nextInt() == 1) {
+                Random energy = new Random();
+                if (energy.nextInt(100 / age) == 1) {
                     return;
                 }
                 if(this.age > 50) {
                     world.delete(this);
+                    return;
                 }
             }
 
@@ -147,4 +148,13 @@ public class Rabbit implements Actor {
     public void setInBurrow(boolean b) {
         this.inBurrow = b;
     }
+
+    public int getHunger() {
+        return hunger;
+    }
+
+    public void setHunger(int hunger) {
+        this.hunger = hunger;
+    }
+
 }
