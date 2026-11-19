@@ -33,7 +33,7 @@ public class Main {
     public static void fileHandler(String filePath){
         File myFile = new File(filePath);
         try (Scanner myReader = new Scanner(myFile)){
-            size = myReader.nextInt();
+            size = myReader.nextInt(); //The first int in the file is always the size of the world.
             while(myReader.hasNext()){
                 String object = myReader.next();
 
@@ -73,7 +73,6 @@ public class Main {
         }
         p.show(); //viser selve simulationen
     }
-
 
     public static void spawnEntities(int size, int amount, World world, Class<?> clazz) {
         Random random = new Random();
