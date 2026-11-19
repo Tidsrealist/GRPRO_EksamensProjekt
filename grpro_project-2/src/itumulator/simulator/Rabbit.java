@@ -82,7 +82,6 @@ public class Rabbit implements Actor {
             world.delete(world.getNonBlocking(world.getLocation(this)));
             this.hunger = this.hunger + 20;
         }
-
     }
 
     public void starvation(World world) {
