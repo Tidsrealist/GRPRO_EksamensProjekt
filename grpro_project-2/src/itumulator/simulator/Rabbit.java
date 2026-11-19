@@ -63,7 +63,7 @@ public class Rabbit implements Actor {
             }
             if (hunger < 50) {
                 for (Location l : neighbours) {
-                    if (world.containsNonBlocking(l)) { //If a rabbit's hunger falls below 50, it will prioritize nearby grass over empty tiles
+                    if (world.getNonBlocking(l) instanceof Grass) { //If a rabbit's hunger falls below 50, it will prioritize nearby grass over empty tiles
                         world.move(this, l);
                         return;
                     }
