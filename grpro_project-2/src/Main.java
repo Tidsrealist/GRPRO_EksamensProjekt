@@ -5,6 +5,7 @@ import java.util.*;
 
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
+import itumulator.simulator.Bear;
 import itumulator.simulator.Burrow;
 import itumulator.simulator.Grass;
 import itumulator.simulator.Rabbit;
@@ -16,20 +17,52 @@ public class Main {
     protected static int delay = 350; // forsinkelsen mellem hver skridt af simulationen (i ms)
     protected static int display_size = 800; // skærm opløsningen (i px)
     static Random r = new Random();
+
     static Map<Class<?>, Integer> objectAmountMap = new HashMap<>();
 
     protected static int size;
 
 
     static void main(String[] args) {
-        String week = "week-1"; //Indtast uge navn
-        String fileName = "t1-2cde"; //Indtast fil navn
+        String week = "week-2"; //Indtast uge navn
+        String fileName = "t2-5a"; //Indtast fil navn
 
         String filePath = "resources\\data\\"+week+"\\"+fileName+".txt";
 
         fileHandler(filePath); //kører fil
     }
 
+    public static void fileHandler(String filePath) {
+        List<String[]> inputs = new ArrayList<>();
+        File myFile = new File(filePath);
+        try (Scanner myReader = new Scanner(myFile)){
+            size = myReader.nextInt();
+            myReader.nextLine();  // consume the leftover newline
+
+            while (myReader.hasNextLine()) {
+                String[] test2 = myReader.nextLine().split("\\s+");
+                System.out.println(Arrays.toString(test2));
+                inputs.add(test2);
+            }
+        } catch (FileNotFoundException e){
+            System.out.println("An error occurred.");
+        }
+        for(String[] i : inputs){
+            if(i[0].equals("bear") && i.length == 3){
+                System.out.println(i[2]);
+                String[] territoriumCords = i[2].split("\\s+|,");
+                for(int j = 0; j<=Integer.parseInt(i[1]); j++){
+                    new Bear(Integer.parseInt(territoriumCords[0]),Integer.parseInt(territoriumCords[1]));
+                }
+            } else if (i[0].equals("bear")) {
+                System.out.println("(0,0)");
+                for(int j = 0; j<=Integer.parseInt(i[1]); j++){
+                    new Bear();
+                }
+            }
+        }
+    }
+    /*
     public static void fileHandler(String filePath){
         File myFile = new File(filePath);
         try (Scanner myReader = new Scanner(myFile)){
@@ -59,7 +92,7 @@ public class Main {
             throw new RuntimeException(e);
         }
         worldSetup(size);
-    }
+    }*/
 
     public static void worldSetup(int size){
         Program p = new Program(size, display_size, delay); // opret et nyt program
