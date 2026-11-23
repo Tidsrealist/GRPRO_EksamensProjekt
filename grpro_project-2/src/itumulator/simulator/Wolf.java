@@ -22,12 +22,11 @@ public class Wolf extends Animal{
     /* Checks if nearest packmate is within 3 tiles.
     If so, it will find a location that still keeps nearest packmate within 3 tiles, and moves there.*/
 
-    private void moveTowardPack(World world, Location here) {
+    private void moveTowardPack(World world) {
         world.setCurrentLocation(world.getLocation(this));
-        Location nearestPackMate = nearestPackmate(world, here);
+        Location nearestPackMate = nearestPackmate(world);
         Set<Location> neighbours = world.getEmptySurroundingTiles();
-        Set<Location> TrackNearestPackmate = world.getSurroundingTiles(3);
-        if(nearestPackMate == !null && TrackNearestPackmate.contains(nearestPackMate)){
+        if(nearestPackMate != null){
             if(neighbours.isEmpty()) {
                 return;
             }
@@ -50,10 +49,22 @@ public class Wolf extends Animal{
             world.move(this, l);
         }
     }
-    private Location nearestPackmate(World world, Location here) {
-        //
-        Location packMateLocation = null;
-        return packMateLocation;
+    //Lets wolves find nearestPackmate, up to a radius of 3 tiles, by checking further and further out.
+    private Location nearestPackmate(World world) {
+        world.setCurrentLocation(world.getLocation(this));
+        for(int i = 1; i < 4; i++) {
+            Set<Location> Checker = world.getSurroundingTiles(i);
+            if (Checker.stream().anyMatch(Wolf.class::isInstance)) {
+                for (Location l : Checker) {
+                    if(world.getTile(l) instanceof Wolf) {
+                        return l;
+                    }
+
+                }
+            }
+        }
+
+        return null;
     }
 
     private Wolf findRivalWolf(World world, Location here) {
