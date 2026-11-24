@@ -3,38 +3,34 @@ package itumulator.simulator;
 import itumulator.world.Location;
 import itumulator.world.World;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.Set;
 
-public class Rabbit implements Actor {
+public class Rabbit extends Animal implements Actor {
     int age;
     int hunger;
     Burrow preferredBurrow;
-    Grass grass;
     boolean inBurrow;
 
     public Rabbit() {
+        super(100);
         this.age = 0;
         this.hunger = 100;
-        this.inBurrow = false;
     }
 
     @Override
     public void act(World world) {
         if(world.isDay()) {
             if(inBurrow) {
-                world.setTile(this.preferredBurrow.getLocation(world), this);
-                this.setInBurrow(false);
+                world.setTile(preferredBurrow.getLocation(world), this);
+                this.inBurrow = false;
             }
         }
         if(world.isNight()) {
             if(!inBurrow) {
                 this.findBurrow(world);
-            } else {
-                if(preferredBurrow.getInhabitantAmount() > 1) {
-                    if(world.getCurrentTime() == 11) {
-                        preferredBurrow.procreate(world);
-                    }
-                }
             }
         } else {
             world.setCurrentLocation(world.getLocation(this));
@@ -51,8 +47,8 @@ public class Rabbit implements Actor {
                 return;
             }
             if (this.age > 20) {
-                Random energy = new Random();
-                if (energy.nextInt(100 / age) == 1) {
+                Random energy = new Random(100 / age);
+                if (energy.nextInt() == 1) {
                     return;
                 }
                 if(this.age > 50) {
@@ -61,26 +57,33 @@ public class Rabbit implements Actor {
                 }
             }
 
-            Set<Location> surroundingTiles = world.getSurroundingTiles(5);
-            if (surroundingTiles.isEmpty()) {
+            Set<Location> neighbours = world.getEmptySurroundingTiles();
+            if (neighbours.isEmpty()) {
                 return;
             }
             if (hunger < 50) {
-                System.out.println("Jeg er sulten");
-                for (Location l : surroundingTiles) {
+                for (Location l : neighbours) {
                     if (world.getNonBlocking(l) instanceof Grass) { //If a rabbit's hunger falls below 50, it will prioritize nearby grass over empty tiles
-                        if(world.isTileEmpty(l)) {
-                            world.move(this, l);
-                            return;
-                        }
+                        world.move(this, l);
+                        return;
                     }
                 }
             }
-            List<Location> list = new ArrayList<>(world.getEmptySurroundingTiles());
+            List<Location> list = new ArrayList<>(neighbours);
             Random random = new Random();
             Location l = list.get(random.nextInt(list.size()));
             world.move(this, l);
         }
+    }
+
+    @Override
+    protected void doAct(World world) {
+
+    }
+
+    @Override
+    protected int energyCostPerStep() {
+        return 0;
     }
 
     public void eat(World world) {
@@ -99,18 +102,6 @@ public class Rabbit implements Actor {
         }
     }
 
-    public void assignBurrow(Burrow burrow) {
-        if(burrow == null) {
-            return;
-        }
-        this.preferredBurrow = (Burrow) burrow;
-        ((Burrow) burrow).addInhabitant(this);
-    }
-
-    public Burrow getPreferredBurrow() {
-        return preferredBurrow;
-    }
-
     public void findBurrow(World world) {
 
         if (world.isNight()) {
@@ -118,43 +109,24 @@ public class Rabbit implements Actor {
             if (preferredBurrow != null) {
                 world.move(this, preferredBurrow.getLocation(world));
                 world.remove(this);
-                this.setInBurrow(true);
+                this.inBurrow = true;
             } else {
                 if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted.
                     world.delete(world.getNonBlocking(world.getLocation(this)));
                 }
                 this.preferredBurrow = new Burrow();
-                world.setTile(world.getLocation(this), this.preferredBurrow);
+                world.setTile(l, this.preferredBurrow);
                 world.remove(this);
-                this.setInBurrow(true);
+                this.inBurrow = true;
             }
         }
     }
 
-    public int getAge() {
-        return age;
+    public void die() {
+
     }
 
-    public void assignFirstBurrow(World world) {
-        if(world.getEntities().keySet().stream() //Checks if any burrows have been spawned.
-                .anyMatch(Burrow.class::isInstance)) {
+    public void doAct() {
 
-            Burrow burrow = (Burrow) world.getEntities().keySet().stream().filter(Burrow.class::isInstance).findFirst().orElse(null);
-            if(burrow != null && burrow.getInhabitantAmount() < 2) {
-                this.assignBurrow(burrow);
-            }
-        }
     }
-    public void setInBurrow(boolean b) {
-        this.inBurrow = b;
-    }
-
-    public int getHunger() {
-        return hunger;
-    }
-
-    public void setHunger(int hunger) {
-        this.hunger = hunger;
-    }
-
 }
