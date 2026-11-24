@@ -5,10 +5,7 @@ import java.util.*;
 
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
-import itumulator.simulator.Bear;
-import itumulator.simulator.Burrow;
-import itumulator.simulator.Grass;
-import itumulator.simulator.Rabbit;
+import itumulator.simulator.*;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
@@ -100,6 +97,7 @@ public class Main {
         p.setDisplayInformation(Grass.class, new DisplayInformation(Color.red, "grass"));
         p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.red, "rabbit-small"));
         p.setDisplayInformation(Burrow.class, new DisplayInformation(Color.red, "hole-small"));
+        p.setDisplayInformation(Blood.class, new DisplayInformation(Color.red));
 
         for(Class<?> clazz : objectAmountMap.keySet()){
             spawnEntities(size,objectAmountMap.get(clazz),world,clazz);

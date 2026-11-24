@@ -24,9 +24,9 @@ public class Wolf extends Animal{
 
     private void moveTowardPack(World world) {
         world.setCurrentLocation(world.getLocation(this));
-        Location nearestPackMate = nearestPackmate(world);
-        Set<Location> neighbours = world.getEmptySurroundingTiles();
-        if(nearestPackMate != null){
+            Location nearestPackMate = nearestPackmate(world);
+            Set<Location> neighbours = world.getEmptySurroundingTiles();
+            if(nearestPackMate != null){
             if(neighbours.isEmpty()) {
                 return;
             }
@@ -78,7 +78,16 @@ public class Wolf extends Animal{
     }
 
     private void fight(World world, Wolf rival){
+        if(world.getNonBlocking(world.getLocation(this)) != null) {
+            world.delete(world.getNonBlocking(world.getLocation(this)));
+        }
+        if(world.getNonBlocking(world.getLocation(rival)) != null) {
+            world.delete(world.getNonBlocking(world.getLocation(rival)));
+        }
+        world.setTile(world.getLocation(this), new Blood());
+        world.setTile(world.getLocation(rival), new Blood());
 
+        rival.die(world);
     }
 
     private void hunt(World world) {
@@ -87,7 +96,7 @@ public class Wolf extends Animal{
         world.move(this, l);
         Rabbit prey = (Rabbit) world.getTile(l);
         prey.die();
-        super.energy = 100;
+        energy = 100;
     }
 
     private Location findNearestPrey(World world) {
@@ -99,7 +108,6 @@ public class Wolf extends Animal{
                     if(world.getTile(l) instanceof Rabbit) {
                         return l;
                     }
-
                 }
             }
         }
@@ -117,15 +125,17 @@ public class Wolf extends Animal{
             fight(world, rival);
         }
 
-        //hunt if hungry method here
+        if(energy < 50) { //Hunts if hungry
+            this.hunt(world);
+        }
 
-        //
         moveTowardPack(world);
     }
 
     @Override
     protected int energyCostPerStep() {
-        return 1;
+        Random random = new Random();
+        return random.nextInt(4,8);
     }
 
     //maybe use a method from Movement class?
