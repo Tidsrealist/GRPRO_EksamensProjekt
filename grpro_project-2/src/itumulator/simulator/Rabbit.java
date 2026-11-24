@@ -8,13 +8,14 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-public class Rabbit implements Actor {
+public class Rabbit extends Animal implements Actor {
     int age;
     int hunger;
     Burrow preferredBurrow;
     boolean inBurrow;
 
     public Rabbit() {
+        super(100);
         this.age = 0;
         this.hunger = 100;
     }
@@ -109,5 +110,13 @@ public class Rabbit implements Actor {
                 this.inBurrow = true;
             }
         }
+    }
+
+    public void die() {
+
+    }
+
+    public void doAct() {
+
     }
 }

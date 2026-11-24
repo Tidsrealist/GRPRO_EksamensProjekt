@@ -66,9 +66,9 @@ public class Wolf extends Animal{
 
         return null;
     }
-
-    private Wolf findRivalWolf(World world, Location here) {
-        for (Location l : world.getSurroundingTiles(here)) {
+    //If a wolf from a different pack is within a tile's distance, this will call the fight() method.
+    private Wolf findRivalWolf(World world) {
+        for (Location l : world.getSurroundingTiles(world.getLocation(this))) {
             Object other = world.getTile(l);
             if (other instanceof Wolf w && !pack.isMember(w)) {
                 return w;
@@ -81,11 +81,38 @@ public class Wolf extends Animal{
 
     }
 
+    private void hunt(World world) {
+        world.setCurrentLocation(world.getLocation(this));
+        Location l = this.findNearestPrey(world);
+        world.move(this, l);
+        Rabbit prey = (Rabbit) world.getTile(l);
+        prey.die();
+        super.energy = 100;
+    }
+
+    private Location findNearestPrey(World world) {
+        world.setCurrentLocation(world.getLocation(this));
+        for(int i = 1; i < 4; i++) {
+            Set<Location> Checker = world.getSurroundingTiles(i);
+            if (Checker.stream().anyMatch(Rabbit.class::isInstance)) {
+                for (Location l : Checker) {
+                    if(world.getTile(l) instanceof Rabbit) {
+                        return l;
+                    }
+
+                }
+            }
+        }
+
+        return null;
+
+    }
+
     @Override
     protected void doAct(World world) {
-        Location here = world.getLocation(this);
+        world.setCurrentLocation(world.getLocation(this));
 
-        Wolf rival = findRivalWolf(world, here);
+        Wolf rival = findRivalWolf(world);
         if (rival != null) {
             fight(world, rival);
         }
@@ -93,7 +120,7 @@ public class Wolf extends Animal{
         //hunt if hungry method here
 
         //
-        moveTowardPack(world, here);
+        moveTowardPack(world);
     }
 
     @Override
