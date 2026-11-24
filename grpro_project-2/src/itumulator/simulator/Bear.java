@@ -1,20 +1,18 @@
 package itumulator.simulator;
 
+import itumulator.world.Location;
 import itumulator.world.World;
 
 public class Bear extends Animal {
-    int territoryX;
-    int territoryY;
+    Location territory;
 
     public Bear(){
         super(100);
-        this.territoryX = 0;
-        this.territoryY = 0;
+        this.territory = new Location(0,0);
     }
-    public Bear(int x, int y){
+    public Bear(Location location){
         super(100);
-        this.territoryX = x;
-        this.territoryY = y;
+        this.territory = location;
     }
 
 

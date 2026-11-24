@@ -1,6 +1,7 @@
-package itumulator.world;
+package itumulator.world.IO;
 
 import itumulator.simulator.*;
+import itumulator.world.Location;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -26,21 +27,19 @@ public class InputParser {
             return;
         }
 
+        List<SpawnRequest> spawns = new ArrayList<>();
         for (String[] tokens : inputs) { //we split the inputs into tokens
             String type = tokens[0].toLowerCase(); //the first token/index of the input line is the object type
             int count = parseAmount(tokens[1]); // the second is the amount of objects we need to add. //run it through the parseAmount method.
 
-            int[] coords = null;
+            Location coords = null;
             if (tokens.length > 2) { //if a line contains more than 2 elemetns (objecType and amount), then that means there is a bear that has coordinates.
                 coords = parseCoords(String.join("", Arrays.copyOfRange(tokens, 2, tokens.length)));
             }
 
             switch (type) {
                 case "bear" -> {
-                    for (int j = 0; j < count; j++) {
-                        if (coords != null) new Bear(coords[0], coords[1]);
-                        else new Bear();
-                    }
+                    spawns.add(new SpawnRequest(type,count,coords));
                 }
                 case "wolf" -> {
                     Pack pack = new Pack();            // all wolves on one line share a pack
@@ -65,8 +64,10 @@ public class InputParser {
     }
 
     //Handles coordinates of the bears territory
-    private static int[] parseCoords(String s) {
+    private static Location parseCoords(String s) {
         String[] parts = s.replaceAll("[()\\s]", "").split(",");
-        return new int[]{ Integer.parseInt(parts[0]), Integer.parseInt(parts[1]) };
+        int x = Integer.parseInt(parts[0]);
+        int y = Integer.parseInt(parts[1]);
+        return new Location(x,y);
     }
 }
