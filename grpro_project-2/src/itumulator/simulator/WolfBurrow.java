@@ -1,5 +1,6 @@
 package itumulator.simulator;
 
+import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
@@ -16,8 +17,8 @@ Pack pack;
     }
 
     @Override
-    public void spread(World world) {
-
+    public Location getLocation(World world) {
+        return null;
     }
 
     public Pack getPack() {

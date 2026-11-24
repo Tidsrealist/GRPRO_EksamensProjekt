@@ -17,6 +17,7 @@ public abstract class Animal implements Actor {
         energy -= energyCostPerStep();
         doAct(world);
     }
+
     protected abstract void doAct(World world);
     protected abstract int energyCostPerStep();
 

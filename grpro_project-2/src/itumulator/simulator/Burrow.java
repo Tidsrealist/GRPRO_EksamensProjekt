@@ -16,11 +16,6 @@ ArrayList<Rabbit> inhabitants = new ArrayList<>();
     }
 
     @Override
-    public void spread(World world) {
-
-    }
-
-    @Override
     public Location getLocation(World world) {
         return world.getLocation(this);
     }

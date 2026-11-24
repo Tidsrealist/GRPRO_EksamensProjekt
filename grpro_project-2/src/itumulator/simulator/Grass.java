@@ -14,7 +14,6 @@ public class Grass implements NonBlocking {
         world.setCurrentLocation(world.getLocation(this)); // Find græssets nuværende position
 
         Set<Location> neighbours = world.getEmptySurroundingTiles(); // Find de tomme nabofelter
-
         List<Location> availableTiles = new ArrayList<>(); // Lav en liste med lokationer, der ikke allerede har græs
 
         for (Location l : neighbours) { //tilføjer alle de lokationer som ikke har græs eller anden nonblocking tile såsom kaninhuller
