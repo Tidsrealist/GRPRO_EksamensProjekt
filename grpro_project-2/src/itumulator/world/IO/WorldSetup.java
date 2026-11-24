@@ -21,6 +21,8 @@ public class WorldSetup {
         program.setDisplayInformation(Bear.class, new DisplayInformation(Color.red, "bear.png"));
         program.setDisplayInformation(Wolf.class, new DisplayInformation(Color.red, "wolf"));
         program.setDisplayInformation(BerryBush.class, new DisplayInformation(Color.blue, "bush-berries.png"));
+        program.setDisplayInformation(Blood.class, new DisplayInformation(Color.red));
+        program.setDisplayInformation(WolfBurrow.class, new DisplayInformation(Color.red, "hole"));
         return program;
     }
 
@@ -30,10 +32,17 @@ public class WorldSetup {
         return world;
     }
 
-    private List<Location> findFreeLocation(World world, String type){
-        List<Location> freeLocationsSet = new ArrayList<>();
+    private List<Location> findFreeLocation(World world){
+        List<Location> freeLocations = new ArrayList<>();
+        int size = world.getSize();
 
-        return freeLocationsSet;
+        for(int x = 0; x < size; x++) {
+            for(int y = 0; y < size; y++) {
+                Location location = new Location(x,y);
+                freeLocations.add(location);
+            }
+        }
+        return freeLocations;
     }
 
     private void place(World world){
