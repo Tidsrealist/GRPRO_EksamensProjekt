@@ -1,0 +1,30 @@
+package itumulator.simulator;
+
+import itumulator.world.NonBlocking;
+import itumulator.world.World;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public class WolfBurrow implements NonBlocking {
+protected Set<Wolf> inhabitants = new HashSet<>();
+Pack pack;
+
+    public WolfBurrow(Pack pack) {
+       this.pack = pack;
+       inhabitants.addAll(pack.getMembers());
+    }
+
+    @Override
+    public void spread(World world) {
+
+    }
+
+    public Pack getPack() {
+        return pack;
+    }
+
+    public Set<Wolf> getInhabitants() {
+        return inhabitants;
+    }
+}

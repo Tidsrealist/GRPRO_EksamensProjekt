@@ -10,6 +10,7 @@ import java.util.Set;
 
 public class Wolf extends Animal{
     final Pack pack;
+    boolean inBurrow;
 
     public Wolf(Pack pack) {
         super(100);
@@ -17,6 +18,8 @@ public class Wolf extends Animal{
         this.pack = pack;
 
         pack.join(this);
+
+        this.inBurrow = false;
     }
 
     /* Checks if nearest packmate is within 3 tiles.
@@ -24,9 +27,9 @@ public class Wolf extends Animal{
 
     private void moveTowardPack(World world) {
         world.setCurrentLocation(world.getLocation(this));
-        Location nearestPackMate = nearestPackmate(world);
-        Set<Location> neighbours = world.getEmptySurroundingTiles();
-        if(nearestPackMate != null){
+            Location nearestPackMate = nearestPackmate(world);
+            Set<Location> neighbours = world.getEmptySurroundingTiles();
+            if(nearestPackMate != null){
             if(neighbours.isEmpty()) {
                 return;
             }
@@ -66,7 +69,7 @@ public class Wolf extends Animal{
 
         return null;
     }
-    //If a wolf from a different pack is within a tile's distance, this will call the fight() method.
+    //If a wolf from a different pack is within a tile's distance, this will return it.
     private Wolf findRivalWolf(World world) {
         for (Location l : world.getSurroundingTiles(world.getLocation(this))) {
             Object other = world.getTile(l);
@@ -78,7 +81,16 @@ public class Wolf extends Animal{
     }
 
     private void fight(World world, Wolf rival){
+        if(world.getNonBlocking(world.getLocation(this)) != null) {
+            world.delete(world.getNonBlocking(world.getLocation(this)));
+        }
+        if(world.getNonBlocking(world.getLocation(rival)) != null) {
+            world.delete(world.getNonBlocking(world.getLocation(rival)));
+        }
+        world.setTile(world.getLocation(this), new Blood());
+        world.setTile(world.getLocation(rival), new Blood());
 
+        rival.die(world);
     }
 
     private void hunt(World world) {
@@ -86,8 +98,12 @@ public class Wolf extends Animal{
         Location l = this.findNearestPrey(world);
         world.move(this, l);
         Rabbit prey = (Rabbit) world.getTile(l);
+        if(world.getNonBlocking(world.getLocation(prey)) != null) {
+            world.delete(world.getNonBlocking(world.getLocation(prey)));
+        }
+        world.setTile(world.getLocation(prey), new Blood());
         prey.die();
-        super.energy = 100;
+        energy = 100;
     }
 
     private Location findNearestPrey(World world) {
@@ -99,7 +115,6 @@ public class Wolf extends Animal{
                     if(world.getTile(l) instanceof Rabbit) {
                         return l;
                     }
-
                 }
             }
         }
@@ -112,20 +127,50 @@ public class Wolf extends Animal{
     protected void doAct(World world) {
         world.setCurrentLocation(world.getLocation(this));
 
-        Wolf rival = findRivalWolf(world);
-        if (rival != null) {
-            fight(world, rival);
+        if(world.isDay()) {
+            if(inBurrow) {
+                world.setTile(world.getLocation(pack.getPackBurrow()), this);
+                this.inBurrow = false;
+            }
         }
+        if(world.isNight()) {
+            if(!inBurrow) {
+                this.findBurrow(world);
+            }
+        } else {
+            Wolf rival = findRivalWolf(world);
+            if (rival != null) {
+                fight(world, rival);
+            }
 
-        //hunt if hungry method here
+            if (energy < 50) { //Hunts if hungry
+                this.hunt(world);
+            }
 
-        //
-        moveTowardPack(world);
+            moveTowardPack(world);
+        }
     }
 
     @Override
     protected int energyCostPerStep() {
-        return 1;
+        Random random = new Random();
+        return random.nextInt(4,8);
+    }
+
+    public void findBurrow(World world) {
+        if(pack.getPackBurrow() != null) {
+            world.move(this, world.getLocation(pack.getPackBurrow()));
+            world.remove(this);
+            this.inBurrow = true;
+        } else {
+            if(world.getNonBlocking(world.getLocation(this)) != null) {
+                world.delete(world.getNonBlocking(world.getLocation(this)));
+            }
+            pack.assignPackBurrow(new WolfBurrow(pack));
+            world.setTile(world.getLocation(this), pack.getPackBurrow());
+            world.remove(this);
+            this.inBurrow = true;
+        }
     }
 
     //maybe use a method from Movement class?
