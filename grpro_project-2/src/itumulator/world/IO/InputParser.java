@@ -10,44 +10,43 @@ import java.util.*;
 
 public class InputParser {
     private static final Random rand = new Random();
-    protected static int size;
 
-    public static void fileHandler(String filePath) {
-        List<String[]> inputs = new ArrayList<>();
+    public static WorldInfo fileHandler(String filePath) throws FileNotFoundException {
+        List<SpawnRequest> spawns = new ArrayList<>(); // local, so every call starts fresh
+
         try (Scanner reader = new Scanner(new File(filePath))) {
-            size = reader.nextInt(); //the first int of the file is the size of the world.
-            reader.nextLine(); //think of as a garbage remover. Because nextInt and nextLine are different things, it ensures we dont add an empty string to our inputs array
+            int size = reader.nextInt(); // first int of the file is the world size
+            reader.nextLine();           // consume the rest of the first line
+
             while (reader.hasNextLine()) {
                 String line = reader.nextLine().trim();
-                if (line.isEmpty()) continue;
-                inputs.add(line.split("\\s+"));
+                if (line.isEmpty()) continue; // skip blank lines
+
+                SpawnRequest req = parseLine(line);
+                if (req != null) spawns.add(req);
             }
-        } catch (FileNotFoundException e) {
-            System.out.println(e.getMessage() + ": "+filePath);
-            return;
+            return new WorldInfo(size, spawns);
+        }
+    }
+
+    // One line in -> one SpawnRequest out (or null if the type is unknown)
+    private static SpawnRequest parseLine(String line) {
+        String[] tokens = line.split("\\s+");
+        String type = tokens[0].toLowerCase();
+        int count = parseAmount(tokens[1]);
+
+        Location coords = null;
+        if (tokens.length > 2) {
+            coords = parseCoords(String.join("", Arrays.copyOfRange(tokens, 2, tokens.length)));
         }
 
-        List<SpawnRequest> spawns = new ArrayList<>();
-        for (String[] tokens : inputs) { //we split the inputs into tokens
-            String type = tokens[0].toLowerCase(); //the first token/index of the input line is the object type
-            int count = parseAmount(tokens[1]); // the second is the amount of objects we need to add. //run it through the parseAmount method.
-
-            Location coords = null;
-            if (tokens.length > 2) { //if a line contains more than 2 elemetns (objecType and amount), then that means there is a bear that has coordinates.
-                coords = parseCoords(String.join("", Arrays.copyOfRange(tokens, 2, tokens.length)));
+        switch (type) {
+            case "bear", "wolf", "rabbit", "grass" -> {
+                return new SpawnRequest(type, count, coords);
             }
-
-            switch (type) {
-                case "bear" -> {
-                    spawns.add(new SpawnRequest(type,count,coords));
-                }
-                case "wolf" -> {
-                    Pack pack = new Pack();            // all wolves on one line share a pack
-                    for (int j = 0; j < count; j++) new Wolf(pack);
-                }
-                case "rabbit" -> { for (int j = 0; j < count; j++) new Rabbit(); }
-                case "grass"  -> { for (int j = 0; j < count; j++) new Grass(); }
-                default -> System.out.println("Unknown type: " + type);
+            default -> {
+                System.out.println("Unknown type: " + type);
+                return null;
             }
         }
     }

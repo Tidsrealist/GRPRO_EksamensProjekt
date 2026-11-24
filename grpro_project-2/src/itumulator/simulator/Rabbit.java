@@ -76,6 +76,16 @@ public class Rabbit extends Animal implements Actor {
         }
     }
 
+    @Override
+    protected void doAct(World world) {
+
+    }
+
+    @Override
+    protected int energyCostPerStep() {
+        return 0;
+    }
+
     public void eat(World world) {
         world.setCurrentLocation(world.getLocation(this));
         Location l = world.getLocation(this);
