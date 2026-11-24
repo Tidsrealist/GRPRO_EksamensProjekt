@@ -5,9 +5,18 @@ import java.util.Set;
 
 public class Pack{
     protected Set<Wolf> members = new HashSet<>();
+    protected WolfBurrow packBurrow;
 
     public void join(Wolf wolf){
         members.add(wolf);
+    }
+
+    public void assignPackBurrow(WolfBurrow burrow) {
+        packBurrow = burrow;
+    }
+
+    public WolfBurrow getPackBurrow() {
+        return packBurrow;
     }
 
     public void remove(Wolf wolf){

@@ -98,6 +98,7 @@ public class Main {
         p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.red, "rabbit-small"));
         p.setDisplayInformation(Burrow.class, new DisplayInformation(Color.red, "hole-small"));
         p.setDisplayInformation(Blood.class, new DisplayInformation(Color.red));
+        p.setDisplayInformation(WolfBurrow.class, new DisplayInformation(Color.red, "hole"));
 
         for(Class<?> clazz : objectAmountMap.keySet()){
             spawnEntities(size,objectAmountMap.get(clazz),world,clazz);
