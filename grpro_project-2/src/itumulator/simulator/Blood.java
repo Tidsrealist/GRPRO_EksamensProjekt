@@ -1,5 +1,6 @@
 package itumulator.simulator;
 
+import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
@@ -10,11 +11,15 @@ int time;
         time = 0;
     }
 
-    @Override
-    public void spread(World world) {
+    public void removeSelf (World world) {
         time++;
         if(time > 0) {
             world.delete(this);
         }
+    }
+
+    @Override
+    public Location getLocation(World world) {
+        return null;
     }
 }

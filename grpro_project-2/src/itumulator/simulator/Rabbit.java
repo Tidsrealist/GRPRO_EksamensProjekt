@@ -154,6 +154,14 @@ public class Rabbit extends Animal implements Actor {
         burrow.addInhabitant(this);
     }
 
+    public int getHunger() {
+        return hunger;
+    }
+
+    public void setHunger(int hunger) {
+        this.hunger = hunger;
+    }
+
     public void die() {
 
     }
