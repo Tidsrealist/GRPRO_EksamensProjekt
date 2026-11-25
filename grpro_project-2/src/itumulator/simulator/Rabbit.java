@@ -31,6 +31,12 @@ public class Rabbit extends Animal implements Actor {
         if(world.isNight()) {
             if(!inBurrow) {
                 this.findBurrow(world);
+            } else {
+                if(preferredBurrow.getInhabitantAmount() > 1) {
+                    if(world.getCurrentTime() == 11) {
+                        preferredBurrow.procreate(world);
+                    }
+                }
             }
         } else {
             world.setCurrentLocation(world.getLocation(this));
@@ -120,6 +126,32 @@ public class Rabbit extends Animal implements Actor {
                 this.inBurrow = true;
             }
         }
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void assignFirstBurrow(World world) {
+        if(world.getEntities().keySet().stream() //Checks if any burrows have been spawned.
+                .anyMatch(Burrow.class::isInstance)) {
+
+            Burrow burrow = (Burrow) world.getEntities().keySet().stream().filter(Burrow.class::isInstance).findFirst().orElse(null);
+            if(burrow != null && burrow.getInhabitantAmount() < 2) {
+                this.assignBurrow(burrow);
+            }
+        }
+    }
+    public void setInBurrow(boolean b) {
+        this.inBurrow = b;
+    }
+
+    public void assignBurrow(Burrow burrow) {
+        if(burrow == null) {
+            return;
+        }
+        this.preferredBurrow = burrow;
+        burrow.addInhabitant(this);
     }
 
     public void die() {
