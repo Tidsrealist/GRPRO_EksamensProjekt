@@ -51,6 +51,7 @@ public class Bear extends Animal {
         }
 
         if (energy < 100 && hunt(world)) return;
+        if (energy<=0) die(world);
         if (moveToBerry(world)) return;
         move(world);
     }
