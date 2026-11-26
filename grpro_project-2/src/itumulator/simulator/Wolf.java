@@ -165,13 +165,13 @@ public class Wolf extends Animal {
         this.inBurrow = true;
     }
 
-    // Sætter ulven på et tomt felt ved hulen, så hulen selv ikke bliver overskrevet.
+    // Places the wolf on an empty tile surrounding the burrow, so the burrow doesn't get overwritten.
     private void leaveBurrow(World world) {
         Location burrowLocation = world.getLocation(pack.getPackBurrow());
         world.setCurrentLocation(burrowLocation);
         Set<Location> free = world.getEmptySurroundingTiles();
         if (free.isEmpty()) {
-            return; // ingen plads, prøv igen næste tick
+            return; //If there isn't any empty places, try again next tick
         }
         Location exit = new ArrayList<>(free).get(random.nextInt(free.size()));
         world.setTile(exit, this);
