@@ -61,7 +61,7 @@ public class InputParser {
         }
 
         switch (type) {
-            case "bear", "wolf", "rabbit", "grass" -> {
+            case "bear", "wolf", "rabbit", "grass", "carcass", "cordyceps" -> {
                 return new SpawnRequest(type, subType, count, coords);
             }
             default -> {

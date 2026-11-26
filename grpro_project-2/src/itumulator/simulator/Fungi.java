@@ -1,4 +1,4 @@
 package itumulator.simulator;
 
-public class cordyceps {
+public class Fungi {
 }
