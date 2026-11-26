@@ -18,7 +18,6 @@ public class Bear extends Animal {
 
     @Override
     public void act(World world) {
-
         doAct(world);
     }
 
@@ -37,28 +36,23 @@ public class Bear extends Animal {
 
     @Override
     protected void doAct(World world) {
-        if(world.isNight()) {
-            if(!isAsleep) {
-                this.goToSleep(world);
-            }
-        } else if(world.getCurrentTime() > 0 && world.getCurrentTime() < 11) {
-            isAsleep = false;
-            if (territory == null) {
-                this.territory = world.getLocation(this);
-            }
+        if (isAsleep) return;   // asleep: replaced by SleepingBear
 
-            if (energy < 100) {
-                hunt(world);
-                return;
+        if (world.isNight()) {
+            if (!isAsleep) {
+                goToSleep(world);
             }
-
-            if (berriesNearby(world)) {
-                moveToBerry(world);
-                return;
-            }
-
-            move(world);
+            return;
         }
+
+        isAsleep = false;
+        if (territory == null) {
+            territory = world.getLocation(this);
+        }
+
+        if (energy < 100 && hunt(world)) return;
+        if (moveToBerry(world)) return;
+        move(world);
     }
 
     protected void move(World world) {
@@ -79,55 +73,47 @@ public class Bear extends Animal {
 
     }
 
-    private void hunt(World world) {
+    private boolean hunt(World world) {
         world.setCurrentLocation(world.getLocation(this));
-        Location l = this.findNearestPrey(world);
-        world.move(this, l);
-        Animal prey = (Animal) world.getTile(l);
-        if(world.getNonBlocking(world.getLocation(prey)) != null) {
-            world.delete(world.getNonBlocking(world.getLocation(prey)));
-        }
-        world.setTile(world.getLocation(prey), new Blood());
+        Location preyLoc = findNearestPrey(world);
+        if (preyLoc == null) return false;
+
+        Animal prey = (Animal) world.getTile(preyLoc);
+
+        // Remove the prey first so the tile is free for the bear.
         prey.die(world);
-        energy = 100;
+
+        world.move(this, preyLoc);
+
+        // Only one non-blocking object per tile, so clear it before placing blood
+        if (world.getNonBlocking(preyLoc) != null) {
+            world.delete(world.getNonBlocking(preyLoc));
+        }
+        world.setTile(preyLoc, new Blood());
+
+        energy += 100;
+        return true;
     }
 
     private Location findNearestPrey(World world) {
         world.setCurrentLocation(world.getLocation(this));
-        for(int i = 1; i < 4; i++) {
-            Set<Location> Checker = world.getSurroundingTiles(i);
-            if (Checker.stream().anyMatch(Rabbit.class::isInstance) || Checker.stream().anyMatch(Wolf.class::isInstance)) {
-                for (Location l : Checker) {
-                    if(world.getTile(l) instanceof Rabbit || world.getTile(l) instanceof Wolf) {
-                        return l;
-                    }
+        for (int i = 1; i <= 3; i++) {
+            for (Location l : world.getSurroundingTiles(i)) {
+                Object tile = world.getTile(l);
+                if (tile instanceof Rabbit || tile instanceof Wolf) {
+                    return l;
                 }
             }
         }
-
         return null;
-
     }
 
-    private void moveToBerry(World world) {
+    private boolean moveToBerry(World world) {
         world.setCurrentLocation(world.getLocation(this));
-        BerryBush b = null;
-        Set<Location> Checker = world.getSurroundingTiles();
-        for (Location l : Checker) {
-            if(world.getNonBlocking(l) instanceof BerryBush) {
-               world.move(this,l);
-               b = (BerryBush) world.getNonBlocking(l);
-               break;
-            }
-        }
-        b.eaten(world);
-    }
-
-    private boolean berriesNearby(World world) {
-        world.setCurrentLocation(world.getLocation(this));
-        Set<Location> Checker = world.getSurroundingTiles();
-        for(Location l : Checker) {
-            if(world.getNonBlocking(l) instanceof BerryBush) {
+        for (Location l : world.getSurroundingTiles()) {
+            if (world.getNonBlocking(l) instanceof BerryBush bush && world.getTile(l) == null) {
+                world.move(this, l);
+                bush.eaten(world);
                 return true;
             }
         }
@@ -142,5 +128,6 @@ public class Bear extends Animal {
 
     @Override
     protected void die(World world) {
+        super.die(world);
     }
 }

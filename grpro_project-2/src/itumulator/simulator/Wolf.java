@@ -159,7 +159,7 @@ public class Wolf extends Animal {
 
         world.move(this, l);
         world.setTile(l, new Blood());
-        energy = 100;
+        energy += 100;
         return true;
     }
 

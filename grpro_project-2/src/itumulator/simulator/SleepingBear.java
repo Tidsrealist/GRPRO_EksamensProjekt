@@ -26,11 +26,11 @@ public class SleepingBear extends Animal {
     }
 
     public void dayCheck(World world) {
-        if(world.isDay()) {
+        if (world.isDay()) {
             Location l = world.getLocation(this);
-            world.remove(this);
-            world.setTile(l, original);
             world.delete(this);
+            world.setTile(l, original);
+            original.isAsleep = false;   // the bear is on the map again, so it may act
         }
     }
 }

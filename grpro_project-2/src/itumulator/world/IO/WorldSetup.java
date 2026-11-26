@@ -4,6 +4,7 @@ import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
 import itumulator.simulator.*;
 import itumulator.world.Location;
+import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
 import java.awt.*;
@@ -45,6 +46,7 @@ public class WorldSetup {
                     case "bear"   -> new Bear(req.getLocation());
                     case "rabbit" -> new Rabbit();
                     case "grass"  -> new Grass();
+                    case "berry"  -> new BerryBush();
                     case "carcass" -> new Carcass(withFungi);
                     default       -> null;
                 };
@@ -53,28 +55,33 @@ public class WorldSetup {
         }
     }
 
-    private List<Location> findFreeLocations(World world) {
-        List<Location> freeLocations = new ArrayList<>();
-        int size = world.getSize();
 
-        for (int x = 0; x < size; x++) {
-            for (int y = 0; y < size; y++) {
-                Location location = new Location(x, y);
-                if (world.isTileEmpty(location)) {
-                    freeLocations.add(location);
-                }
-            }
+    private boolean canPlace(World world, Object obj, Location loc) {
+        if (obj instanceof NonBlocking) {
+            return !world.containsNonBlocking(loc);   // only one non-blocking per tile
         }
-        return freeLocations;
+        return world.isTileEmpty(loc);                // animals etc.
     }
 
-    private void place(World world, Object obj, Location preferred) {
-        Location loc = null;
+    private List<Location> findFreeLocations(World world, Object obj) {
+        List<Location> free = new ArrayList<>();
+        int size = world.getSize();
+        for (int x = 0; x < size; x++) {
+            for (int y = 0; y < size; y++) {
+                Location l = new Location(x, y);
+                if (canPlace(world, obj, l)) free.add(l);
+            }
+        }
+        return free;
+    }
 
-        if (preferred != null && world.isTileEmpty(preferred)) {
+
+    private void place(World world, Object obj, Location preferred) {
+        Location loc;
+        if (preferred != null && canPlace(world, obj, preferred)) {
             loc = preferred;
         } else {
-            List<Location> free = findFreeLocations(world);
+            List<Location> free = findFreeLocations(world, obj);
             if (free.isEmpty()) {
                 System.out.println("No free tile for " + obj.getClass().getSimpleName());
                 return;
