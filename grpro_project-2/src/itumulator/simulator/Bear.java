@@ -3,10 +3,7 @@ package itumulator.simulator;
 import itumulator.world.Location;
 import itumulator.world.World;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-import java.util.Set;
+import java.util.*;
 
 public class Bear extends Animal {
     Location territory;
@@ -22,13 +19,12 @@ public class Bear extends Animal {
 
     @Override
     public void act(World world) {
-
     }
 
     @Override
     protected void doAct(World world) {
         Location startTerritory = new Location(0,0);
-        if(this.territory == startTerritory) {
+        if(Objects.equals(this.territory, startTerritory)) {
             this.territory = world.getLocation(this);
         }
 

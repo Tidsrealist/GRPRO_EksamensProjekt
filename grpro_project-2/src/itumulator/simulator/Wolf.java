@@ -46,8 +46,7 @@ public class Wolf extends Animal {
             return;
         }
 
-        if (energy < hungerThreshold) {
-            hunt(world);
+        if (energy < hungerThreshold && hunt(world)) {
             return;
         }
 
@@ -69,6 +68,10 @@ public class Wolf extends Animal {
         }
 
         Location nearestPackMate = nearestPackmate(world);
+
+        System.out.println(this + " neighbours=" + neighbours.size()
+                + " packmate=" + nearestPackMate
+                + " energy=" + energy + " inBurrow=" + inBurrow);
 
         if (nearestPackMate == null) {
             List<Location> list = new ArrayList<>(neighbours);
@@ -122,11 +125,11 @@ public class Wolf extends Animal {
         rival.die(world);
     }
 
-    private void hunt(World world) {
+    private boolean hunt(World world) {
         world.setCurrentLocation(world.getLocation(this));
         Location l = findNearestPrey(world);
         if (l == null) {
-            return; // If no rabbits are nearby return null
+            return false; // If no rabbits are nearby return null
         }
 
         Rabbit prey = (Rabbit) world.getTile(l);
@@ -139,6 +142,7 @@ public class Wolf extends Animal {
         world.move(this, l);
         world.setTile(l, new Blood());
         energy = 100;
+        return true;
     }
 
     private Location findNearestPrey(World world) {
