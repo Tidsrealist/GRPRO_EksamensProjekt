@@ -1,5 +1,6 @@
 25
 bear 1 (12,15)
+wolf 2
 grass 10-15
 rabbit 5-7
 bear 2

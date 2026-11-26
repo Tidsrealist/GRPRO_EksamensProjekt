@@ -8,175 +8,184 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-public class Wolf extends Animal{
+public class Wolf extends Animal {
+    private static final int packRadius = 3;
+    private static final int hungerThreshold = 50;
+
     final Pack pack;
     boolean inBurrow;
+    private final Random random = new Random();
 
     public Wolf(Pack pack) {
         super(100);
-
         this.pack = pack;
-
         pack.join(this);
-
         this.inBurrow = false;
     }
 
-    /* Checks if nearest packmate is within 3 tiles.
-    If so, it will find a location that still keeps nearest packmate within 3 tiles, and moves there.*/
+    @Override
+    protected void doAct(World world) {
+        // En ulv i hulen er fjernet fra verden, så getLocation(this) må ikke kaldes før den er ude.
+        if (inBurrow) {
+            if (world.isDay()) {
+                leaveBurrow(world);
+            }
+            return;
+        }
 
+        world.setCurrentLocation(world.getLocation(this));
+
+        if (world.isNight()) {
+            findBurrow(world);
+            return;
+        }
+
+        Wolf rival = findRivalWolf(world);
+        if (rival != null) {
+            fight(world, rival);
+        }
+
+        if (energy < hungerThreshold) {
+            hunt(world);
+        }
+
+        moveTowardPack(world);
+    }
+
+    @Override
+    protected int energyCostPerStep() {
+        return random.nextInt(4, 8);
+    }
+
+    // Moves the wolf to an empty tile as long its withing packRadius
+    // If there isn't any members of its pack, then its moves randomly
     private void moveTowardPack(World world) {
         world.setCurrentLocation(world.getLocation(this));
-            Location nearestPackMate = nearestPackmate(world);
-            Set<Location> neighbours = world.getEmptySurroundingTiles();
-            if(nearestPackMate != null){
-            if(neighbours.isEmpty()) {
+        Set<Location> neighbours = world.getEmptySurroundingTiles();
+        if (neighbours.isEmpty()) {
+            return;
+        }
+
+        Location nearestPackMate = nearestPackmate(world);
+
+        if (nearestPackMate == null) {
+            List<Location> list = new ArrayList<>(neighbours);
+            world.move(this, list.get(random.nextInt(list.size())));
+            return;
+        }
+
+        for (Location l : neighbours) {
+            world.setCurrentLocation(l);
+            if (world.getSurroundingTiles(packRadius).contains(nearestPackMate)) {
+                world.move(this, l);
                 return;
             }
-            List<Location> list = new ArrayList<>(neighbours);
-            for(Location l : neighbours) {
-                world.setCurrentLocation(l);
-                Set<Location> checkIfClose = world.getSurroundingTiles(3);
-                if(checkIfClose.contains(nearestPackMate) && world.isTileEmpty(l)) {
-                    world.move(this, l);
-                    break;
-                }
-            }
-        } else {
-            if (neighbours.isEmpty()) {
-                return;
-            }
-            List<Location> list = new ArrayList<>(neighbours);
-            Random random = new Random();
-            Location l = list.get(random.nextInt(list.size()));
-            world.move(this, l);
         }
     }
-    //Lets wolves find nearestPackmate, up to a radius of 3 tiles, by checking further and further out.
+
+    // Finds the nearest member of its own pack, within packRadius.
     private Location nearestPackmate(World world) {
         world.setCurrentLocation(world.getLocation(this));
-        for(int i = 1; i < 4; i++) {
-            Set<Location> Checker = world.getSurroundingTiles(i);
-            if (Checker.stream().anyMatch(Wolf.class::isInstance)) {
-                for (Location l : Checker) {
-                    if(world.getTile(l) instanceof Wolf) {
-                        return l;
-                    }
-
+        for (int i = 1; i <= packRadius; i++) {
+            for (Location l : world.getSurroundingTiles(i)) {
+                if (world.getTile(l) instanceof Wolf w && w != this && pack.isMember(w)) {
+                    return l;
                 }
             }
         }
-
         return null;
     }
-    //If a wolf from a different pack is within a tile's distance, this will return it.
+
+    // Returnerer en ulv fra en anden flok, hvis den står på et nabofelt.
     private Wolf findRivalWolf(World world) {
-        for (Location l : world.getSurroundingTiles(world.getLocation(this))) {
-            Object other = world.getTile(l);
-            if (other instanceof Wolf w && !pack.isMember(w)) {
+        world.setCurrentLocation(world.getLocation(this));
+        for (Location l : world.getSurroundingTiles(1)) {
+            if (world.getTile(l) instanceof Wolf w && !pack.isMember(w)) {
                 return w;
             }
         }
         return null;
     }
 
-    private void fight(World world, Wolf rival){
-        if(world.getNonBlocking(world.getLocation(this)) != null) {
-            world.delete(world.getNonBlocking(world.getLocation(this)));
-        }
-        if(world.getNonBlocking(world.getLocation(rival)) != null) {
-            world.delete(world.getNonBlocking(world.getLocation(rival)));
-        }
-        world.setTile(world.getLocation(this), new Blood());
-        world.setTile(world.getLocation(rival), new Blood());
+    private void fight(World world, Wolf rival) {
+        Location myLocation = world.getLocation(this);
+        Location rivalLocation = world.getLocation(rival);
+
+        deleteNonBlocking(world, myLocation);
+        deleteNonBlocking(world, rivalLocation);
+
+        world.setTile(myLocation, new Blood());
+        world.setTile(rivalLocation, new Blood());
 
         rival.die(world);
     }
 
     private void hunt(World world) {
         world.setCurrentLocation(world.getLocation(this));
-        Location l = this.findNearestPrey(world);
-        world.move(this, l);
-        Rabbit prey = (Rabbit) world.getTile(l);
-        if(world.getNonBlocking(world.getLocation(prey)) != null) {
-            world.delete(world.getNonBlocking(world.getLocation(prey)));
+        Location l = findNearestPrey(world);
+        if (l == null) {
+            return; // If no rabbits are nearby return null
         }
-        world.setTile(world.getLocation(prey), new Blood());
+
+        Rabbit prey = (Rabbit) world.getTile(l);
+
+        //The rabbit get removed before the wolf moves to the tile
+        deleteNonBlocking(world, l);
         prey.die();
+        world.delete(prey);
+
+        world.move(this, l);
+        world.setTile(l, new Blood());
         energy = 100;
     }
 
     private Location findNearestPrey(World world) {
         world.setCurrentLocation(world.getLocation(this));
-        for(int i = 1; i < 4; i++) {
-            Set<Location> Checker = world.getSurroundingTiles(i);
-            if (Checker.stream().anyMatch(Rabbit.class::isInstance)) {
-                for (Location l : Checker) {
-                    if(world.getTile(l) instanceof Rabbit) {
-                        return l;
-                    }
+        for (int i = 1; i <= packRadius; i++) {
+            for (Location l : world.getSurroundingTiles(i)) {
+                if (world.getTile(l) instanceof Rabbit) {
+                    return l;
                 }
             }
         }
-
         return null;
-
-    }
-
-    @Override
-    protected void doAct(World world) {
-        world.setCurrentLocation(world.getLocation(this));
-
-        if(world.isDay()) {
-            if(inBurrow) {
-                world.setTile(world.getLocation(pack.getPackBurrow()), this);
-                this.inBurrow = false;
-            }
-        }
-        if(world.isNight()) {
-            if(!inBurrow) {
-                this.findBurrow(world);
-            }
-        } else {
-            Wolf rival = findRivalWolf(world);
-            if (rival != null) {
-                fight(world, rival);
-                return;
-            }
-
-            if (energy < 50) { //Hunts if hungry
-                this.hunt(world);
-                return;
-            }
-
-            moveTowardPack(world);
-        }
-    }
-
-    @Override
-    protected int energyCostPerStep() {
-        Random random = new Random();
-        return random.nextInt(4,8);
     }
 
     public void findBurrow(World world) {
-        if(pack.getPackBurrow() != null) {
+        Location here = world.getLocation(this);
+
+        if (pack.getPackBurrow() != null) {
             world.move(this, world.getLocation(pack.getPackBurrow()));
-            world.remove(this);
-            this.inBurrow = true;
         } else {
-            if(world.getNonBlocking(world.getLocation(this)) != null) {
-                world.delete(world.getNonBlocking(world.getLocation(this)));
-            }
+            deleteNonBlocking(world, here);
             pack.assignPackBurrow(new WolfBurrow(pack));
-            world.setTile(world.getLocation(this), pack.getPackBurrow());
-            world.remove(this);
-            this.inBurrow = true;
+            world.setTile(here, pack.getPackBurrow());
+        }
+        world.remove(this);
+        this.inBurrow = true;
+    }
+
+    // Sætter ulven på et tomt felt ved hulen, så hulen selv ikke bliver overskrevet.
+    private void leaveBurrow(World world) {
+        Location burrowLocation = world.getLocation(pack.getPackBurrow());
+        world.setCurrentLocation(burrowLocation);
+        Set<Location> free = world.getEmptySurroundingTiles();
+        if (free.isEmpty()) {
+            return; // ingen plads, prøv igen næste tick
+        }
+        Location exit = new ArrayList<>(free).get(random.nextInt(free.size()));
+        world.setTile(exit, this);
+        this.inBurrow = false;
+    }
+
+    private void deleteNonBlocking(World world, Location l) {
+        Object nonBlocking = world.getNonBlocking(l);
+        if (nonBlocking != null) {
+            world.delete(nonBlocking);
         }
     }
 
-    //maybe use a method from Movement class?
-
+    @Override
     public void die(World world) {
         pack.remove(this);
         super.die(world);

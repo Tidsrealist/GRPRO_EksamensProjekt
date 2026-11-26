@@ -10,10 +10,9 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import java.util.Set;
 
 public class WorldSetup {
-    private final Random rand = new Random();
+  private final Random rand = new Random();
 
     public Program programInit(int size, int displaySize, int delay){ //Program initializer
         Program program = new Program(size, displaySize,delay);
@@ -24,36 +23,45 @@ public class WorldSetup {
         program.setDisplayInformation(Wolf.class, new DisplayInformation(Color.red, "wolf"));
         program.setDisplayInformation(BerryBush.class, new DisplayInformation(Color.blue, "bush-berries"));
         program.setDisplayInformation(Bush.class, new DisplayInformation(Color.blue, "bush"));
-
+        program.setDisplayInformation(WolfBurrow.class, new DisplayInformation(Color.blue, "hole"));
+        program.setDisplayInformation(CarcassSmall.class, new DisplayInformation(Color.gray, "carcass-small"));
+        program.setDisplayInformation(Carcass.class, new DisplayInformation(Color.gray, "carcass"));
+        program.setDisplayInformation(Fungi.class, new DisplayInformation(Color.gray, "fungi-small"));
         return program;
     }
 
-    public World worldBuilder(World world, WorldInfo info) {
-        for (SpawnRequest req : info.spawns()) {
-            Pack pack = req.type().equals("wolf") ? new Pack() : null; // one pack per input line
+    public void worldBuilder(World world, WorldInfo info) {
+        for (SpawnRequest req : info.getSpawns()) {
+            Pack pack = req.getType().equals("wolf") ? new Pack() : null; // one pack per input line
+            boolean withFungi = "fungi".equals(req.getSubType());
 
-            for (int i = 0; i < req.amount(); i++) {
-                Object obj = switch (req.type()) {
-                    case "wolf"   -> new Wolf(pack);
-                    case "bear"   -> new Bear(req.location());
+            for (int i = 0; i < req.getAmount(); i++) {
+                Object obj = switch (req.getType()) {
+                    case "wolf"   -> {
+                        assert pack != null;
+                        yield new Wolf(pack);
+                    }
+                    case "bear"   -> new Bear(req.getLocation());
                     case "rabbit" -> new Rabbit();
                     case "grass"  -> new Grass();
+                    case "carcass" -> new Carcass(withFungi);
                     default       -> null;
                 };
-                if (obj != null) place(world, obj, req.location());
+                if (obj != null) place(world, obj, req.getLocation());
             }
         }
-        return world;
     }
 
-    private List<Location> findFreeLocation(World world){
+    private List<Location> findFreeLocations(World world) {
         List<Location> freeLocations = new ArrayList<>();
         int size = world.getSize();
 
-        for(int x = 0; x < size; x++) {
-            for(int y = 0; y < size; y++) {
-                Location location = new Location(x,y);
-                freeLocations.add(location);
+        for (int x = 0; x < size; x++) {
+            for (int y = 0; y < size; y++) {
+                Location location = new Location(x, y);
+                if (world.isTileEmpty(location)) {
+                    freeLocations.add(location);
+                }
             }
         }
         return freeLocations;
@@ -65,7 +73,7 @@ public class WorldSetup {
         if (preferred != null && world.isTileEmpty(preferred)) {
             loc = preferred;
         } else {
-            List<Location> free = findFreeLocation(world);
+            List<Location> free = findFreeLocations(world);
             if (free.isEmpty()) {
                 System.out.println("No free tile for " + obj.getClass().getSimpleName());
                 return;
