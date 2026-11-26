@@ -14,7 +14,7 @@ public class Main {
             WorldInfo info = InputParser.fileHandler("resources/data/week-2/t2-5a.txt");
 
             WorldSetup setup = new WorldSetup();
-            Program program = setup.programInit(info.getSize(), 800, 75);
+            Program program = setup.programInit(info.getSize(), 800, 500);
             World world = program.getWorld();
 
             setup.worldBuilder(world, info);   // creates and places everything

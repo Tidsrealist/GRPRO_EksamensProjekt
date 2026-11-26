@@ -23,7 +23,7 @@ public class WorldSetup {
         program.setDisplayInformation(Wolf.class, new DisplayInformation(Color.red, "wolf"));
         program.setDisplayInformation(BerryBush.class, new DisplayInformation(Color.blue, "bush-berries"));
         program.setDisplayInformation(Bush.class, new DisplayInformation(Color.blue, "bush"));
-
+        program.setDisplayInformation(WolfBurrow.class, new DisplayInformation(Color.blue, "hole"));
         program.setDisplayInformation(CarcassSmall.class, new DisplayInformation(Color.gray, "carcass-small"));
         program.setDisplayInformation(Carcass.class, new DisplayInformation(Color.gray, "carcass"));
         program.setDisplayInformation(Fungi.class, new DisplayInformation(Color.gray, "fungi-small"));
