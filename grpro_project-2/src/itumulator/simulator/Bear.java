@@ -9,6 +9,7 @@ import java.util.Set;
 
 public class Bear extends Animal {
     Location territory;
+    boolean isAsleep;
 
     public Bear(Location location){
         super(100);
@@ -30,14 +31,18 @@ public class Bear extends Animal {
         world.remove(this);
         SleepingBear sb = new SleepingBear(this);
         world.setTile(l, sb);
+        isAsleep = true;
+
     }
 
     @Override
     protected void doAct(World world) {
         if(world.isNight()) {
-            this.goToSleep(world);
-        } else if(world.isDay()) {
-
+            if(!isAsleep) {
+                this.goToSleep(world);
+            }
+        } else if(world.getCurrentTime() > 0 && world.getCurrentTime() < 11) {
+            isAsleep = false;
             if (territory == null) {
                 this.territory = world.getLocation(this);
             }
