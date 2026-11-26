@@ -12,7 +12,7 @@ public class Bear extends Animal {
     boolean isAsleep;
 
     public Bear(Location location){
-        super(100);
+        super(200);
         this.territory = location;
     }
 
@@ -47,7 +47,7 @@ public class Bear extends Animal {
                 this.territory = world.getLocation(this);
             }
 
-            if (energy < 50) {
+            if (energy < 100) {
                 hunt(world);
                 return;
             }
@@ -136,7 +136,8 @@ public class Bear extends Animal {
 
     @Override
     protected int energyCostPerStep() {
-        return 1;
+        Random random = new Random();
+        return random.nextInt(2, 6);
     }
 
     @Override
