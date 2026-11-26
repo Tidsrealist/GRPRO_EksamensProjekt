@@ -33,16 +33,36 @@ public class InputParser {
     private static SpawnRequest parseLine(String line) {
         String[] tokens = line.split("\\s+");
         String type = tokens[0].toLowerCase();
-        int count = parseAmount(tokens[1]);
+
+        // Finds the first token that look like an amount or range
+        int amountIdx = -1;
+        for (int i = 1; i < tokens.length; i++) {
+            if (tokens[i].matches("\\d+(-\\d+)?")) {
+                amountIdx = i;
+                break;
+            }
+        }
+        if (amountIdx == -1) {
+            System.out.println("No amount in line: " + line);
+            return null;
+        }
+
+        // Anything between the type and amount is a subType (fungi, rabbit, wolf ...)
+        String subType = null;
+        if (amountIdx > 1) {
+            subType = String.join(" ", Arrays.copyOfRange(tokens, 1, amountIdx)).toLowerCase();
+        }
+
+        int count = parseAmount(tokens[amountIdx]);
 
         Location coords = null;
-        if (tokens.length > 2) {
-            coords = parseCoords(String.join("", Arrays.copyOfRange(tokens, 2, tokens.length)));
+        if (tokens.length > amountIdx + 1) {
+            coords = parseCoords(String.join("", Arrays.copyOfRange(tokens, amountIdx + 1, tokens.length)));
         }
 
         switch (type) {
             case "bear", "wolf", "rabbit", "grass" -> {
-                return new SpawnRequest(type, count, coords);
+                return new SpawnRequest(type, subType, count, coords);
             }
             default -> {
                 System.out.println("Unknown type: " + type);

@@ -83,7 +83,7 @@ public class Rabbit extends Animal implements Actor {
 
     @Override
     protected int energyCostPerStep() {
-        return 0;
+        return 2;
     }
 
     public void eat(World world) {
@@ -103,7 +103,6 @@ public class Rabbit extends Animal implements Actor {
     }
 
     public void findBurrow(World world) {
-
         if (world.isNight()) {
             Location l = world.getLocation(this);
             if (preferredBurrow != null) {

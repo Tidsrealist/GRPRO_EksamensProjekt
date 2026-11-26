@@ -2,6 +2,10 @@ package itumulator.world.IO;
 
 import itumulator.world.Location;
 
-public record SpawnRequest(String type, int amount, Location location){
+public class SpawnRequest{
+
+    SpawnRequest(String type, String subtype, int amount, Location location){
+
+    }
 
 }
