@@ -3,14 +3,16 @@ package itumulator.simulator;
 import itumulator.world.Location;
 import itumulator.world.World;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.Set;
 
 public class Bear extends Animal {
     Location territory;
 
     public Bear(){
         super(100);
-        this.territory = new Location(0,0);
     }
     public Bear(Location location){
         super(100);
@@ -19,12 +21,16 @@ public class Bear extends Animal {
 
     @Override
     public void act(World world) {
+        doAct(world);
+    }
+
+    public Location getTerritoryCenter() {
+        return territory;
     }
 
     @Override
     protected void doAct(World world) {
-        Location startTerritory = new Location(0,0);
-        if(Objects.equals(this.territory, startTerritory)) {
+        if(territory == null) {
             this.territory = world.getLocation(this);
         }
 
@@ -44,7 +50,8 @@ public class Bear extends Animal {
     protected void move(World world) {
         world.setCurrentLocation(world.getLocation(this));
         Set<Location> neighbours = world.getEmptySurroundingTiles();
-        Set<Location> territory = world.getSurroundingTiles(this.territory, 4);
+        world.setCurrentLocation(getTerritoryCenter());
+        Set<Location> territory = world.getSurroundingTiles(4);
         if(neighbours.isEmpty()) {return;}
         Random random = new Random();
         ArrayList<Location> list = new ArrayList<>();
