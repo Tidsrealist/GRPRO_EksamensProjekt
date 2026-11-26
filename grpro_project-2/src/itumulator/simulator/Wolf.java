@@ -24,8 +24,21 @@ public class Wolf extends Animal {
     }
 
     @Override
+    public void act(World world){
+        //If the wolf is inside a burrow then we just go to the doAct method, where it keeps on looping until its day
+        // and then leaves.
+        // this ensures that the wolf energi doesn't go down when it is sleeping, and in result dies when it exits the burrow
+        if (inBurrow){
+            doAct(world);
+            return;
+        }
+        super.act(world);
+    }
+
+    @Override
     protected void doAct(World world) {
-        // En ulv i hulen er fjernet fra verden, så getLocation(this) må ikke kaldes før den er ude.
+        // A wolf inside a burrow isn't in the world so to say,
+        // this means that getLocation(this) shouldn't be called before it has exited
         if (inBurrow) {
             if (world.isDay()) {
                 leaveBurrow(world);
@@ -47,6 +60,11 @@ public class Wolf extends Animal {
         }
 
         if (energy < hungerThreshold && hunt(world)) {
+            return;
+        }
+
+        if(energy<=0){
+            die(world);
             return;
         }
 
