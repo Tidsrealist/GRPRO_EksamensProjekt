@@ -4,16 +4,12 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
 public class Bear extends Animal {
     Location territory;
 
-    public Bear(){
-        super(100);
-    }
     public Bear(Location location){
         super(100);
         this.territory = location;
@@ -21,6 +17,7 @@ public class Bear extends Animal {
 
     @Override
     public void act(World world) {
+
         doAct(world);
     }
 

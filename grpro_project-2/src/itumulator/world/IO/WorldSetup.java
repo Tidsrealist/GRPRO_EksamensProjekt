@@ -27,6 +27,7 @@ public class WorldSetup {
         program.setDisplayInformation(CarcassSmall.class, new DisplayInformation(Color.gray, "carcass-small"));
         program.setDisplayInformation(Carcass.class, new DisplayInformation(Color.gray, "carcass"));
         program.setDisplayInformation(Fungi.class, new DisplayInformation(Color.gray, "fungi-small"));
+        program.setDisplayInformation(SleepingBear.class, new DisplayInformation(Color.blue,"bear-sleeping"));
         return program;
     }
 
