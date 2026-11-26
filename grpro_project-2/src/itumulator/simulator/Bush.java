@@ -1,9 +1,10 @@
 package itumulator.simulator;
 
 import itumulator.world.Location;
+import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
-public class Bush {
+public class Bush implements NonBlocking {
 int timeTillRipe;
 
     public Bush() {
@@ -22,5 +23,10 @@ int timeTillRipe;
             world.setTile(l, b);
             world.delete(this);
         }
+    }
+
+    @Override
+    public Location getLocation(World world) {
+        return world.getLocation(this);
     }
 }

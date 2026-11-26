@@ -214,4 +214,14 @@ public class Wolf extends Animal {
         pack.remove(this);
         super.die(world);
     }
+
+    //Sets the hunger level, primarily for testing purposes.
+    public void setHunger(int energy) {
+        this.energy = energy;
+    }
+
+    //Returns hunger level, for testing purposes.
+    public int getHunger() {
+        return energy;
+    }
 }

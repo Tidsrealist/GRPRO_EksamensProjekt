@@ -112,9 +112,9 @@ public class Bear extends Animal {
     private boolean moveToBerry(World world) {
         world.setCurrentLocation(world.getLocation(this));
         for (Location l : world.getSurroundingTiles()) {
-            if (world.getNonBlocking(l) instanceof BerryBush bush && world.getTile(l) == null) {
+            if (world.getNonBlocking(l) instanceof BerryBush) {
                 world.move(this, l);
-                bush.eaten(world);
+                ((BerryBush) world.getNonBlocking(l)).eaten(world);
                 return true;
             }
         }
@@ -130,5 +130,15 @@ public class Bear extends Animal {
     @Override
     protected void die(World world) {
         super.die(world);
+    }
+
+    //Sets hunger for testing purposes.
+    public void setHunger(int energy) {
+        this.energy = energy;
+    }
+
+    //returns hunger for testing purposes.
+    public int getHunger() {
+        return energy;
     }
 }
