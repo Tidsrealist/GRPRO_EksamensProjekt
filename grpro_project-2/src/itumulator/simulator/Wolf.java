@@ -141,10 +141,12 @@ public class Wolf extends Animal{
             Wolf rival = findRivalWolf(world);
             if (rival != null) {
                 fight(world, rival);
+                return;
             }
 
             if (energy < 50) { //Hunts if hungry
                 this.hunt(world);
+                return;
             }
 
             moveTowardPack(world);
