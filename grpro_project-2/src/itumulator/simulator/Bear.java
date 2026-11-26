@@ -28,23 +28,35 @@ public class Bear extends Animal {
         return territory;
     }
 
+    public void goToSleep(World world) {
+        Location l = world.getLocation(this);
+        world.remove(this);
+        SleepingBear sb = new SleepingBear(this);
+        world.setTile(l, sb);
+    }
+
     @Override
     protected void doAct(World world) {
-        if(territory == null) {
-            this.territory = world.getLocation(this);
-        }
+        if(world.isNight()) {
+            this.goToSleep(world);
+        } else if(world.isDay()) {
 
-        if(energy < 50) {
-            hunt(world);
-            return;
-        }
+            if (territory == null) {
+                this.territory = world.getLocation(this);
+            }
 
-        if(berriesNearby(world)) {
-            moveToBerry(world);
-            return;
-        }
+            if (energy < 50) {
+                hunt(world);
+                return;
+            }
 
-        move(world);
+            if (berriesNearby(world)) {
+                moveToBerry(world);
+                return;
+            }
+
+            move(world);
+        }
     }
 
     protected void move(World world) {
