@@ -31,7 +31,7 @@ public class WorldSetup {
     }
 
     public void worldBuilder(World world, WorldInfo info) {
-        for (SpawnRequest req : info.spawns()) {
+        for (SpawnRequest req : info.getSpawns()) {
             Pack pack = req.getType().equals("wolf") ? new Pack() : null; // one pack per input line
             boolean withFungi = "fungi".equals(req.getSubType());
 
