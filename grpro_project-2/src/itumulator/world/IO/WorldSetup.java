@@ -43,12 +43,12 @@ public class WorldSetup {
                         assert pack != null;
                         yield new Wolf(pack);
                     }
-                    case "bear"   -> new Bear(req.getLocation());
-                    case "rabbit" -> new Rabbit();
-                    case "grass"  -> new Grass();
-                    case "berry"  -> new BerryBush();
+                    case "bear"    -> new Bear(req.getLocation());
+                    case "rabbit"  -> new Rabbit();
+                    case "grass"   -> new Grass();
+                    case "berry"   -> new BerryBush();
                     case "carcass" -> new Carcass(withFungi);
-                    default       -> null;
+                    default        -> null;
                 };
                 if (obj != null) place(world, obj, req.getLocation());
             }
