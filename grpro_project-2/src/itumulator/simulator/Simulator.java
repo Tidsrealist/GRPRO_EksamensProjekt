@@ -82,8 +82,8 @@ public class Simulator {
             }
         }
 
-        Map<Object, Location> grassEntities = world.getEntities();
-        for (Object o : grassEntities.keySet()) {
+        Map<Object, Location> nonBlockingEntities = world.getEntities();
+        for (Object o : nonBlockingEntities.keySet()) {
 
             if (o instanceof Grass) {
 
@@ -95,6 +95,12 @@ public class Simulator {
                 // Grass has a 10% chance to spread every tick.
                 Random random = new Random();
                 if(random.nextInt(1,11) == 2) ((Grass) o).spread(world); // 10% chance that the grass spreads
+            } else if (o instanceof Blood) {
+                ((Blood) o).removeSelf(world);
+            } else if (o instanceof Bush) {
+                Random random = new Random();
+                if(random.nextInt(1, 5) > 2) ((Bush) o).grow();
+                ((Bush) o).regrow(world);
             }
         }
         entities = null; // to avoid memory leak
