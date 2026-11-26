@@ -96,10 +96,10 @@ public class Wolf extends Animal {
         return null;
     }
 
-    // Returnerer en ulv fra en anden flok, hvis den står på et nabofelt.
+    // Returns a wolf of a rival pack, if its in within range of packRadius
     private Wolf findRivalWolf(World world) {
         world.setCurrentLocation(world.getLocation(this));
-        for (Location l : world.getSurroundingTiles(1)) {
+        for (Location l : world.getSurroundingTiles(packRadius)) {
             if (world.getTile(l) instanceof Wolf w && !pack.isMember(w)) {
                 return w;
             }
