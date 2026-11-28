@@ -20,14 +20,14 @@ public class Wolf extends Animal {
         super(100);
         this.pack = pack;
         pack.join(this);
-        this.inBurrow = false;
+        setInBurrow(false);
     }
 
     @Override
     public void act(World world){
         //If the wolf is inside a burrow then we just go to the doAct method, where it keeps on looping until its day
         // and then leaves.
-        // this ensures that the wolf energi doesn't go down when it is sleeping, and in result dies when it exits the burrow
+        // this ensures that the wolf energ doesn't go down when it is sleeping, and in result dies when it exits the burrow
         if (inBurrow){
             doAct(world);
             return;
@@ -40,6 +40,9 @@ public class Wolf extends Animal {
         // A wolf inside a burrow isn't in the world so to say,
         // this means that getLocation(this) shouldn't be called before it has exited
         if (inBurrow) {
+            if(world.getCurrentTime() == 11) {
+                pack.procreate(world);
+            }
             if (world.isDay()) {
                 leaveBurrow(world);
             }
@@ -186,7 +189,7 @@ public class Wolf extends Animal {
             world.setTile(here, pack.getPackBurrow());
         }
         world.remove(this);
-        this.inBurrow = true;
+        setInBurrow(true);
     }
 
     // Places the wolf on an empty tile surrounding the burrow, so the burrow doesn't get overwritten.
@@ -199,7 +202,7 @@ public class Wolf extends Animal {
         }
         Location exit = new ArrayList<>(free).get(random.nextInt(free.size()));
         world.setTile(exit, this);
-        this.inBurrow = false;
+        setInBurrow(false);
     }
 
     private void deleteNonBlocking(World world, Location l) {
@@ -213,6 +216,10 @@ public class Wolf extends Animal {
     public void die(World world) {
         pack.remove(this);
         super.die(world);
+    }
+
+    public void setInBurrow(boolean b) {
+        this.inBurrow = b;
     }
 
     //Sets the hunger level, primarily for testing purposes.

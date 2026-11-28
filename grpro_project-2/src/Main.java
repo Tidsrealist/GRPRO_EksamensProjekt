@@ -11,7 +11,7 @@ public class Main {
 
     static void main(String[] args) {
         String week = "week-2";
-        String txtFile = "t2-6a";
+        String txtFile = "tf2-1";
         try {
             WorldInfo info = InputParser.fileHandler("resources/data/"+week+"/"+txtFile+".txt");
 

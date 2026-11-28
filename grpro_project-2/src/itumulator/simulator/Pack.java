@@ -1,6 +1,9 @@
 package itumulator.simulator;
 
+import itumulator.world.World;
+
 import java.util.HashSet;
+import java.util.Random;
 import java.util.Set;
 
 public class Pack{
@@ -26,6 +29,16 @@ public class Pack{
     //checks if a given wolf is a member of the pack.
     public boolean isMember(Wolf wolf){
         return members.contains(wolf); //List.contains does the same as a for each loop if(w.equals(wolf))
+    }
+
+    public void procreate(World world) {
+        Random random = new Random();
+
+        if(random.nextInt(5) > 3){
+            Wolf w = new Wolf(this);
+            world.add(w);
+            w.setInBurrow(true);
+        }
     }
 
     public Set<Wolf> getMembers(){
