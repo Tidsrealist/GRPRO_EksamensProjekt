@@ -23,7 +23,11 @@ public class Rabbit extends Animal implements Actor {
 
     @Override
     public void act(World world) {
-        doAct(world);
+        if (inBurrow){
+            doAct(world);
+            return;
+        }
+        super.act(world);
     }
 
     @Override
@@ -50,8 +54,6 @@ public class Rabbit extends Animal implements Actor {
                 die(world);
                 return;
             }
-            this.age++;
-            setEnergy(energy - energyCostPerStep());
             this.eat(world);
 
             if (this.age > 100) {

@@ -19,7 +19,10 @@ public class Bear extends Animal {
 
     @Override
     public void act(World world) {
-        doAct(world);
+        if(isAsleep) {
+            doAct(world);
+        }
+        super.act(world);
     }
 
     public Location getTerritoryCenter() {
