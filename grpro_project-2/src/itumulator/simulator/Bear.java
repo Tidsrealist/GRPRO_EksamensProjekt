@@ -86,12 +86,6 @@ public class Bear extends Animal {
 
         world.move(this, preyLoc);
 
-        // Only one non-blocking object per tile, so clear it before placing blood
-        if (world.getNonBlocking(preyLoc) != null) {
-            world.delete(world.getNonBlocking(preyLoc));
-        }
-        world.setTile(preyLoc, new Blood());
-
         energy += 100;
         return true;
     }

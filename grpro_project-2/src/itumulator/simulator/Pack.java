@@ -32,12 +32,14 @@ public class Pack{
     }
 
     public void procreate(World world) {
-        Random random = new Random();
+        if(members.size() > 1) {
+            Random random = new Random();
 
-        if(random.nextInt(5) > 3){
-            Wolf w = new Wolf(this);
-            world.add(w);
-            w.setInBurrow(true);
+            if (random.nextInt(10) > 8) {
+                Wolf w = new Wolf(this);
+                world.add(w);
+                w.setInBurrow(true);
+            }
         }
     }
 

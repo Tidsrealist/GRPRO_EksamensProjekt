@@ -97,6 +97,17 @@ public class Rabbit extends Animal implements Actor {
     public void findBurrow(World world) {
         if (world.isNight()) {
             Location l = world.getLocation(this);
+            if(preferredBurrow == null) {
+                Set<Location> holeSearch = world.getSurroundingTiles(l, 3);
+                for(Location location : holeSearch) {
+                    Object hole = world.getNonBlocking(location);
+                    if (hole instanceof Burrow) {
+                        if(((Burrow) hole).getInhabitantAmount() < 2) {
+                            preferredBurrow = (Burrow) world.getNonBlocking(location);
+                        }
+                    }
+                }
+            }
             if (preferredBurrow != null) {
                 world.move(this, preferredBurrow.getLocation(world));
                 world.remove(this);
