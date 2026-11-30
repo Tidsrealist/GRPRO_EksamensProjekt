@@ -1,5 +1,6 @@
-package itumulator.simulator;
+package itumulator.simulator.Animals;
 
+import itumulator.simulator.forages.BerryBush;
 import itumulator.world.Location;
 import itumulator.world.World;
 

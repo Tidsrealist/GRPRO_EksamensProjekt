@@ -1,5 +1,8 @@
-package itumulator.simulator;
+package itumulator.simulator.Animals;
 
+import itumulator.simulator.Actor;
+import itumulator.simulator.Burrow;
+import itumulator.simulator.forages.Grass;
 import itumulator.world.Location;
 import itumulator.world.World;
 

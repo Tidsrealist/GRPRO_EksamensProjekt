@@ -1,5 +1,6 @@
-package itumulator.simulator;
+package itumulator.simulator.Animals;
 
+import itumulator.simulator.WolfBurrow;
 import itumulator.world.Location;
 import itumulator.world.World;
 
@@ -90,9 +91,6 @@ public class Wolf extends Animal {
 
         Location nearestPackMate = nearestPackmate(world);
 
-        System.out.println(this + " neighbours=" + neighbours.size()
-                + " packmate=" + nearestPackMate
-                + " energy=" + energy + " inBurrow=" + inBurrow);
 
         if (nearestPackMate == null) {
             List<Location> list = new ArrayList<>(neighbours);
@@ -147,18 +145,22 @@ public class Wolf extends Animal {
         world.setCurrentLocation(world.getLocation(this));
         Location l = findNearestPrey(world);
         if (l == null) {
-            return false; // If no rabbits are nearby return null
+            return false; // no rabbits nearby
         }
 
-        Rabbit prey = (Rabbit) world.getTile(l);
+        // Re-check right before acting, in case the rabbit moved or died this tick
+        Object target = world.getTile(l);
+        if (!(target instanceof Rabbit prey)) {
+            return false;
+        }
 
-        //The rabbit get removed before the wolf moves to the tile
-        deleteNonBlocking(world, l);
+        // Remove the rabbit exactly once.
+        // If Rabbit.die(world) already calls world.delete(this), this is all you need.
         prey.die(world);
-        world.delete(prey);
+
 
         world.move(this, l);
-        energy += 100;
+        energy += 50;
         return true;
     }
 

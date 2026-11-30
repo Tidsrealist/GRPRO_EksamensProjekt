@@ -1,18 +1,21 @@
-package itumulator.simulator;
+package itumulator.simulator.forages;
 
+import itumulator.simulator.Actor;
+import itumulator.simulator.Animals.Carcass;
+import itumulator.simulator.Animals.CarcassSmall;
 import itumulator.world.Location;
 import itumulator.world.World;
 
 import java.util.HashSet;
 import java.util.Set;
 
-public class Fungi implements Actor{
+public class Fungi implements Actor {
     Location spawnLoc;
     World world;
     int deathCountdown;
     Carcass carcass;
     Set<Location> spreadable = new HashSet<>();
-    Fungi(Location spawnLoc, World world,int deathCountdown){
+    public Fungi(Location spawnLoc, World world, int deathCountdown){
         this.spawnLoc = spawnLoc;
         world.setTile(spawnLoc,this);
         this.deathCountdown = deathCountdown;

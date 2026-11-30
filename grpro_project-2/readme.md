@@ -82,7 +82,7 @@ As you can see, this class does nothing more than print "I ain't doinâ€™ nothinâ
 Now we can go back to where we instantiated our program and add a **person** (again remember to import relevant classes):
 
 ```java
-import itumulator.simulator.Person;
+
 
 Person person = new Person();
 Location place = new Location(0, 1);
@@ -96,7 +96,7 @@ Before running our simulation, we want to set up how our **Person** looks. There
 If we want our persons to use a red color, for example, we could register it like this in the program:
 
 ```java
-import itumulator.simulator.Person;
+
 
 DisplayInformation di = new DisplayInformation(Color.red);
 p.
@@ -161,7 +161,7 @@ for(int i = 0; i < amount; i++){
 We declare how many we'd like to add (as variable) and create a new instance of class **Random** because during each iteration of our loop we'll do as follows: Add at some random spot (random x and y coordinates):
 
 ```java
-import itumulator.simulator.Person;
+
 
 int amount = 10;
 Random r = new Random();
@@ -182,7 +182,7 @@ So far so good! However, we're encountering an issue when trying to run our prog
 Thus we'll need to check if there's space at our intended location before adding a person there; if not available we'll try some new random coordinates until we find an open spot:
 
 ```java
-import itumulator.simulator.Person;for(int i = 0;
+for(int i = 0;
 i<amount;i++){
 int x = r.nextInt(size);
 int y = r.nextInt(size);
@@ -240,7 +240,7 @@ public class PersonTest {
 Now we're ready for our actual test! Name them such that it's clear what they assess:
 
 ```java
-import itumulator.simulator.Person;
+
 
 @Test
 public void personMovesDuringDay() {

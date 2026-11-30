@@ -1,4 +1,4 @@
-package itumulator.simulator;
+package itumulator.simulator.Animals;
 
 import itumulator.world.Location;
 import itumulator.world.World;

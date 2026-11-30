@@ -1,12 +1,11 @@
 package itumulator.simulator;
 
+import itumulator.simulator.Animals.Rabbit;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
 import java.util.*;
-
-import static java.lang.Math.random;
 
 public class Burrow implements NonBlocking {
 ArrayList<Rabbit> inhabitants = new ArrayList<>();

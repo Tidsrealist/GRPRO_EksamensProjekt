@@ -1,9 +1,11 @@
-package itumulator.simulator;
+package itumulator.simulator.Animals;
 
+import itumulator.simulator.Actor;
+import itumulator.simulator.forages.Fungi;
 import itumulator.world.Location;
 import itumulator.world.World;
 
-public class Carcass implements Actor{
+public class Carcass implements Actor {
     boolean withFungi = false;
     int energy;
     int decay;
