@@ -140,9 +140,6 @@ public class Wolf extends Animal {
         deleteNonBlocking(world, myLocation);
         deleteNonBlocking(world, rivalLocation);
 
-        world.setTile(myLocation, new Blood());
-        world.setTile(rivalLocation, new Blood());
-
         rival.die(world);
     }
 
@@ -161,7 +158,6 @@ public class Wolf extends Animal {
         world.delete(prey);
 
         world.move(this, l);
-        world.setTile(l, new Blood());
         energy += 100;
         return true;
     }
