@@ -8,7 +8,6 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import itumulator.display.Canvas;
 import itumulator.display.Frame;
 import itumulator.simulator.forages.Bush;
-import itumulator.simulator.forages.Grass;
 import itumulator.world.Location;
 import itumulator.world.World;
 

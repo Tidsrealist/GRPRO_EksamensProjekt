@@ -1,6 +1,6 @@
 package Tests;
 
-import itumulator.simulator.forages.Grass;
+import itumulator.simulator.Grass;
 import itumulator.simulator.Animals.Rabbit;
 import itumulator.world.Location;
 import itumulator.world.World;

@@ -1,4 +1,4 @@
-package itumulator.simulator.forages;
+package itumulator.simulator;
 
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
