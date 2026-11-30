@@ -161,8 +161,8 @@ public class Rabbit extends Animal implements Actor {
         this.hunger = hunger;
     }
 
-    public void die() {
-
+    public void die(World world) {
+        super.die(world);
     }
 
     public void doAct() {

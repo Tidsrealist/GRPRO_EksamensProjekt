@@ -2,14 +2,14 @@ package itumulator.simulator;
 
 public class Carcass {
     boolean withFungi = false;
-    int energi;
+    int energy;
 
     public Carcass(boolean withFungi){
         this.withFungi = withFungi;
-        this.energi = 30;
+        this.energy = 30;
     }
 
-    public int getEnergi(){
-        return energi;
+    public int getEnergy(){
+        return energy;
     }
 }

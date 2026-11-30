@@ -157,7 +157,7 @@ public class Wolf extends Animal {
 
         //The rabbit get removed before the wolf moves to the tile
         deleteNonBlocking(world, l);
-        prey.die();
+        prey.die(world);
         world.delete(prey);
 
         world.move(this, l);
