@@ -78,7 +78,7 @@ public class Simulator {
                 Location l = null;
                 if(world.isOnTile(o)) l = world.getLocation(o);
                 world.setCurrentLocation(l);
-                ((Actor)o).act(world);
+                ((Actor)o). act(world);
             }
         }
 
