@@ -4,13 +4,12 @@ import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
-public class BerryBush implements NonBlocking {
+public class BerryBush implements Actor {
 
     public BerryBush() {
 
     }
 
-    @Override
     public Location getLocation(World world) {
         return world.getLocation(this);
     }
@@ -21,5 +20,10 @@ public class BerryBush implements NonBlocking {
         Bush b = new Bush();
         world.setTile(l, b);
         world.delete(this);
+    }
+
+    @Override
+    public void act(World world) {
+
     }
 }

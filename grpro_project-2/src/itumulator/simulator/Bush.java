@@ -4,7 +4,7 @@ import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
-public class Bush implements NonBlocking {
+public class Bush implements Actor {
 int timeTillRipe;
 
     public Bush() {
@@ -16,17 +16,23 @@ int timeTillRipe;
     }
 
     public void regrow(World world) {
-        if(timeTillRipe > 10) {
-            Location l = world.getLocation(this);
-            world.remove(this);
-            BerryBush b = new BerryBush();
-            world.setTile(l, b);
-            world.delete(this);
-        }
+
+        Location l = world.getLocation(this);
+        world.remove(this);
+        BerryBush b = new BerryBush();
+        world.setTile(l, b);
+        world.delete(this);
+    }
+
+    public Location getLocation(World world) {
+        return world.getLocation(this);
     }
 
     @Override
-    public Location getLocation(World world) {
-        return world.getLocation(this);
+    public void act(World world) {
+        grow();
+        if(timeTillRipe > 10) {
+            regrow(world);
+        }
     }
 }

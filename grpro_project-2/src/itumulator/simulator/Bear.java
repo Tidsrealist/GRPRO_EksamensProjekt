@@ -107,7 +107,6 @@ public class Bear extends Animal {
         world.setCurrentLocation(world.getLocation(this));
         for (Location l : world.getSurroundingTiles()) {
             if (world.getNonBlocking(l) instanceof BerryBush) {
-                world.move(this, l);
                 ((BerryBush) world.getNonBlocking(l)).eaten(world);
                 return true;
             }
