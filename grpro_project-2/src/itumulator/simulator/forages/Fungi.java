@@ -23,7 +23,7 @@ public class Fungi implements Actor {
 
     public boolean canSpread(World world) {
         spreadable.clear(); // avoid stale entries from earlier ticks
-        Set<Location> neighbours = world.getSurroundingTiles(3);
+        Set<Location> neighbours = world.getSurroundingTiles(7);
         for (Location l : neighbours) {
             Object tile = world.getTile(l);
             if (tile instanceof Carcass c && !c.getFungiBool()) {
@@ -39,7 +39,7 @@ public class Fungi implements Actor {
                 c.setFungi(true);
             }
         }
-        deathCountdown = 80;
+        deathCountdown = 200;
     }
 
     @Override
