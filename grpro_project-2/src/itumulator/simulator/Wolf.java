@@ -134,6 +134,15 @@ public class Wolf extends Animal {
     }
 
     private void fight(World world, Wolf rival) {
+        Location myLocation = world.getLocation(this);
+        Location rivalLocation = world.getLocation(rival);
+
+        deleteNonBlocking(world, myLocation);
+        deleteNonBlocking(world, rivalLocation);
+
+        world.setTile(myLocation, new Blood());
+        world.setTile(rivalLocation, new Blood());
+
         rival.die(world);
     }
 
@@ -147,9 +156,12 @@ public class Wolf extends Animal {
         Rabbit prey = (Rabbit) world.getTile(l);
 
         //The rabbit get removed before the wolf moves to the tile
+        deleteNonBlocking(world, l);
         prey.die(world);
+        world.delete(prey);
 
         world.move(this, l);
+        world.setTile(l, new Blood());
         energy += 100;
         return true;
     }

@@ -60,6 +60,7 @@ public class Bear extends Animal {
         world.setCurrentLocation(world.getLocation(this));
         Set<Location> neighbours = world.getEmptySurroundingTiles();
         world.setCurrentLocation(getTerritoryCenter());
+
         Set<Location> territory = world.getSurroundingTiles(4);
         if(neighbours.isEmpty()) {return;}
         Random random = new Random();
@@ -71,7 +72,6 @@ public class Bear extends Animal {
         }
         Location newTile = list.get(random.nextInt(list.size()));
         world.move(this, newTile);
-
     }
 
     private boolean hunt(World world) {

@@ -10,13 +10,13 @@ import java.io.FileNotFoundException;
 public class Main {
 
     static void main(String[] args) {
-        String week = "week-2";
-        String txtFile = "tf2-1";
+        String week = "week-3";
+        String txtFile = "t3-2ab";
         try {
             WorldInfo info = InputParser.fileHandler("resources/data/"+week+"/"+txtFile+".txt");
 
             WorldSetup setup = new WorldSetup();
-            Program program = setup.programInit(info.getSize(), 800, 500);
+            Program program = setup.programInit(info.getSize(), 800, 200);
             World world = program.getWorld();
 
             setup.worldBuilder(world, info);   // creates and places everything
