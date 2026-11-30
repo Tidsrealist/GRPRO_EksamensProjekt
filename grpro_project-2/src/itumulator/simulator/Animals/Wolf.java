@@ -155,7 +155,6 @@ public class Wolf extends Animal {
         }
 
         // Remove the rabbit exactly once.
-        // If Rabbit.die(world) already calls world.delete(this), this is all you need.
         prey.die(world);
 
 
