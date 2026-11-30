@@ -10,8 +10,8 @@ import java.io.FileNotFoundException;
 public class Main {
 
     static void main(String[] args) {
-        String week = "week-3";
-        String txtFile = "t3-2ab";
+        String week = "week-2";
+        String txtFile = "t2-6a";
         try {
             WorldInfo info = InputParser.fileHandler("resources/data/"+week+"/"+txtFile+".txt");
 

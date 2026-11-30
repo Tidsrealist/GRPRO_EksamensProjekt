@@ -4,6 +4,8 @@ import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
+import java.util.Random;
+
 public class Bush implements Actor {
 int timeTillRipe;
 
@@ -12,11 +14,13 @@ int timeTillRipe;
     }
 
     public void grow() {
-        timeTillRipe++;
+        Random random = new Random();
+        if(random.nextInt(5) > 2) {
+            timeTillRipe++;
+        }
     }
 
     public void regrow(World world) {
-
         Location l = world.getLocation(this);
         world.remove(this);
         BerryBush b = new BerryBush();
