@@ -54,11 +54,11 @@ public class Bear extends Animal {
             territory = world.getLocation(this);
         }
 
-        if (energy < 100 && hunt(world)) return;
         if (energy<=0) {
             die(world);
             return;
         }
+        if (energy < 100 && hunt(world)) return;
         if (moveToBerry(world)) return;
         move(world);
     }
