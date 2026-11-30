@@ -1,6 +1,10 @@
 package Tests;
 
-import itumulator.simulator.*;
+import itumulator.simulator.Animals.Bear;
+import itumulator.simulator.Animals.Pack;
+import itumulator.simulator.Animals.Rabbit;
+import itumulator.simulator.Animals.Wolf;
+import itumulator.simulator.forages.BerryBush;
 import itumulator.world.World;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;

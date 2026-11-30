@@ -1,5 +1,6 @@
-package itumulator.simulator;
+package itumulator.simulator.Animals;
 
+import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.World;
 
@@ -26,6 +27,14 @@ public abstract class Animal implements Actor {
     }
 
     protected void die(World world){
+        Location l = world.getLocation(this);
         world.delete(this);
+
+        //if this is an intance of a rabbit, make new small carcass, else make normal carcas.
+        if(this instanceof Rabbit){
+            world.setTile(l,new CarcassSmall(false));
+        } else{
+            world.setTile(l,new Carcass(false));
+        }
     }
 }

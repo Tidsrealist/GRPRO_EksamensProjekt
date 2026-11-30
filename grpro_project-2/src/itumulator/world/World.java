@@ -1,5 +1,7 @@
 package itumulator.world;
 
+import itumulator.simulator.Actor;
+
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -17,7 +19,7 @@ import java.util.Set;
  * manipulating this.
  * Furthermore, World can contain objects not currently existing on the map,
  * e.g., when objects are not visible. This is primarily used by the simulator
- * to ensure all {@link itumulator.simulator.Actor} can act without being on the
+ * to ensure all {@link Actor} can act without being on the
  * 'map'.
  */
 public class World {

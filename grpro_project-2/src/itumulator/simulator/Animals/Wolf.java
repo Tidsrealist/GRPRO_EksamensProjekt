@@ -1,12 +1,11 @@
-package itumulator.simulator;
+package itumulator.simulator.Animals;
 
+import itumulator.simulator.burrows.WolfBurrow;
 import itumulator.world.Location;
 import itumulator.world.World;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
-import java.util.Set;
+import java.util.Collections;
+import java.util.*;
 
 public class Wolf extends Animal {
     private static final int packRadius = 3;
@@ -154,13 +153,14 @@ public class Wolf extends Animal {
         }
 
         // Remove the rabbit exactly once.
-        // If Rabbit.die(world) already calls world.delete(this), this is all you need.
         prey.die(world);
 
-        // Only keep this line if die() does NOT delete the rabbit from the world:
-        // world.delete(prey);
-
-        world.move(this, l);
+        world.setCurrentLocation(l);
+        List<Location> freeTiles = new ArrayList<>(world.getEmptySurroundingTiles());
+        if (!freeTiles.isEmpty()) {
+            Location newFreeL = freeTiles.get(new Random().nextInt(freeTiles.size()));
+            world.move(this, newFreeL);
+        }
         energy += 50;
         return true;
     }

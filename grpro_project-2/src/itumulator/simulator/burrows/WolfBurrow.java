@@ -1,5 +1,7 @@
-package itumulator.simulator;
+package itumulator.simulator.burrows;
 
+import itumulator.simulator.Animals.Pack;
+import itumulator.simulator.Animals.Wolf;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;

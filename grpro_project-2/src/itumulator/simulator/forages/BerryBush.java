@@ -1,5 +1,6 @@
-package itumulator.simulator;
+package itumulator.simulator.forages;
 
+import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;

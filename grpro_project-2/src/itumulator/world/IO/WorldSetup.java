@@ -2,7 +2,13 @@ package itumulator.world.IO;
 
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
-import itumulator.simulator.*;
+import itumulator.simulator.Animals.*;
+import itumulator.simulator.burrows.Burrow;
+import itumulator.simulator.burrows.WolfBurrow;
+import itumulator.simulator.forages.BerryBush;
+import itumulator.simulator.forages.Bush;
+import itumulator.simulator.forages.Fungi;
+import itumulator.simulator.forages.Grass;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;

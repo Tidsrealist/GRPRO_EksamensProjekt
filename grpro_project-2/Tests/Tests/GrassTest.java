@@ -1,15 +1,13 @@
 package Tests;
 
-import itumulator.simulator.Burrow;
-import itumulator.simulator.Grass;
-import itumulator.simulator.Rabbit;
+import itumulator.simulator.forages.Grass;
+import itumulator.simulator.Animals.Rabbit;
 import itumulator.world.Location;
 import itumulator.world.World;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.HashMap;
 import java.util.Random;
 import java.util.Set;
 

@@ -1,8 +1,8 @@
 package Tests;
 
-import itumulator.simulator.Pack;
-import itumulator.simulator.Rabbit;
-import itumulator.simulator.Wolf;
+import itumulator.simulator.Animals.Pack;
+import itumulator.simulator.Animals.Rabbit;
+import itumulator.simulator.Animals.Wolf;
 import itumulator.world.Location;
 import itumulator.world.World;
 import org.junit.jupiter.api.Assertions;

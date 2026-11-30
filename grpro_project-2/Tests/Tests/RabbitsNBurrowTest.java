@@ -1,8 +1,8 @@
 package Tests;
 
-import itumulator.simulator.Burrow;
-import itumulator.simulator.Grass;
-import itumulator.simulator.Rabbit;
+import itumulator.simulator.burrows.Burrow;
+import itumulator.simulator.forages.Grass;
+import itumulator.simulator.Animals.Rabbit;
 import itumulator.world.Location;
 import itumulator.world.World;
 import org.junit.jupiter.api.Assertions;

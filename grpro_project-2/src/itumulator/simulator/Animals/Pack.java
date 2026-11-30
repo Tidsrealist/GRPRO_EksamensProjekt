@@ -1,5 +1,6 @@
-package itumulator.simulator;
+package itumulator.simulator.Animals;
 
+import itumulator.simulator.burrows.WolfBurrow;
 import itumulator.world.World;
 
 import java.util.HashSet;
