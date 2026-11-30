@@ -113,6 +113,7 @@ public class Bear extends Animal {
             if (world.getTile(l) instanceof BerryBush) {
                 BerryBush b = (BerryBush) world.getTile(l);
                 b.eaten(world);
+                energy += 20;
                 return true;
             }
         }
