@@ -1,6 +1,6 @@
 package itumulator.simulator.Animals;
 
-import itumulator.simulator.WolfBurrow;
+import itumulator.simulator.burrows.WolfBurrow;
 import itumulator.world.Location;
 import itumulator.world.World;
 
