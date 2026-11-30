@@ -22,69 +22,64 @@ public class Rabbit extends Animal implements Actor {
 
     @Override
     public void act(World world) {
-        if(world.isDay()) {
-            if(inBurrow) {
+        doAct(world);
+    }
+
+    @Override
+    protected void doAct(World world) {
+        if (world.isDay()) {
+            if (inBurrow) {
                 world.setTile(preferredBurrow.getLocation(world), this);
                 this.inBurrow = false;
             }
         }
-        if(world.isNight()) {
-            if(!inBurrow) {
+        if (world.isNight()) {
+            if (!inBurrow) {
                 this.findBurrow(world);
             } else {
-                if(preferredBurrow.getInhabitantAmount() > 1) {
-                    if(world.getCurrentTime() == 11) {
+                if (preferredBurrow.getInhabitantAmount() > 1) {
+                    if (world.getCurrentTime() == 11) {
                         preferredBurrow.procreate(world);
                     }
                 }
             }
         } else {
             world.setCurrentLocation(world.getLocation(this));
-            if(hunger == 0) {
-                this.starvation(world);
+            if (hunger == 0) {
+                die(world);
                 return;
             }
             this.age++;
-            this.hunger = this.hunger - 10;
+            this.hunger = this.hunger - energyCostPerStep();
 
             this.eat(world);
 
             if (this.age > 100) {
+                die(world);
                 return;
-            }
-            if (this.age > 20) {
-                Random energy = new Random(100 / age);
-                if (energy.nextInt() == 1) {
-                    return;
-                }
-                if(this.age > 50) {
-                    world.delete(this);
-                    return;
-                }
             }
 
-            Set<Location> neighbours = world.getEmptySurroundingTiles();
-            if (neighbours.isEmpty()) {
-                return;
-            }
-            if (hunger < 50) {
-                for (Location l : neighbours) {
-                    if (world.getNonBlocking(l) instanceof Grass) { //If a rabbit's hunger falls below 50, it will prioritize nearby grass over empty tiles
-                        world.move(this, l);
-                        return;
-                    }
-                }
-            }
-            List<Location> list = new ArrayList<>(neighbours);
-            Random random = new Random();
-            Location l = list.get(random.nextInt(list.size()));
-            world.move(this, l);
+            move(world);
         }
     }
 
-    @Override
-    protected void doAct(World world) {
-
+    public void move(World world) {
+        Set<Location> neighbours = world.getEmptySurroundingTiles();
+        if (neighbours.isEmpty()) {
+            return;
+        }
+        if (hunger < 50) {
+            for (Location l : neighbours) {
+                if (world.getNonBlocking(l) instanceof Grass) { //If a rabbit's hunger falls below 50, it will prioritize nearby grass over empty tiles
+                    world.move(this, l);
+                    return;
+                }
+            }
+        }
+        List<Location> list = new ArrayList<>(neighbours);
+        Random random = new Random();
+        Location l = list.get(random.nextInt(list.size()));
+        world.move(this, l);
     }
 
     @Override
@@ -99,12 +94,6 @@ public class Rabbit extends Animal implements Actor {
         if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted. and hunger will go up
             world.delete(world.getNonBlocking(world.getLocation(this)));
             this.hunger = this.hunger + 20;
-        }
-    }
-
-    public void starvation(World world) {
-        if (hunger == 0) {
-            world.delete(this);
         }
     }
 
@@ -132,21 +121,22 @@ public class Rabbit extends Animal implements Actor {
     }
 
     public void assignFirstBurrow(World world) {
-        if(world.getEntities().keySet().stream() //Checks if any burrows have been spawned.
+        if (world.getEntities().keySet().stream() //Checks if any burrows have been spawned.
                 .anyMatch(Burrow.class::isInstance)) {
 
             Burrow burrow = (Burrow) world.getEntities().keySet().stream().filter(Burrow.class::isInstance).findFirst().orElse(null);
-            if(burrow != null && burrow.getInhabitantAmount() < 2) {
+            if (burrow != null && burrow.getInhabitantAmount() < 2) {
                 this.assignBurrow(burrow);
             }
         }
     }
+
     public void setInBurrow(boolean b) {
         this.inBurrow = b;
     }
 
     public void assignBurrow(Burrow burrow) {
-        if(burrow == null) {
+        if (burrow == null) {
             return;
         }
         this.preferredBurrow = burrow;
@@ -163,9 +153,5 @@ public class Rabbit extends Animal implements Actor {
 
     public void die(World world) {
         super.die(world);
-    }
-
-    public void doAct() {
-
     }
 }
