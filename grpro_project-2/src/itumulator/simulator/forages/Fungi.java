@@ -22,22 +22,21 @@ public class Fungi implements Actor {
     }
 
     public boolean canSpread(World world) {
+        spreadable.clear(); // avoid stale entries from earlier ticks
         Set<Location> neighbours = world.getSurroundingTiles(3);
-        for(Location l : neighbours){
-            if (world.getTile(l) instanceof Carcass && !carcass.getFungiBool()
-                || world.getTile(l) instanceof CarcassSmall && !carcass.getFungiBool()){
+        for (Location l : neighbours) {
+            Object tile = world.getTile(l);
+            if (tile instanceof Carcass c && !c.getFungiBool()) {
                 spreadable.add(l);
             }
         }
         return !spreadable.isEmpty();
     }
 
-    public void spreadFungi(World world){
-        for (Location l : spreadable){
-            if (world.getTile(l) instanceof Carcass){
-                world.setTile(l,new Carcass(true));
-            } else if(world.getTile(l) instanceof CarcassSmall){
-                world.setTile(l,new CarcassSmall(true));
+    public void spreadFungi(World world) {
+        for (Location l : spreadable) {
+            if (world.getTile(l) instanceof Carcass c) {
+                c.setFungi(true);
             }
         }
         deathCountdown = 80;

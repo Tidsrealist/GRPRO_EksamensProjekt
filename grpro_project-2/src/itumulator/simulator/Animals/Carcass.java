@@ -6,37 +6,33 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 public class Carcass implements Actor {
-    boolean withFungi = false;
+    private boolean fungi;
     int energy;
     int decay;
 
-    public Carcass(boolean withFungi){
-        this.withFungi = withFungi;
+    public Carcass(boolean withFungi) {
+        this.fungi = withFungi;
         this.energy = 30;
         this.decay = 100;
     }
 
-    public int getEnergy(){
-        return energy;
-    }
+    public boolean getFungiBool() { return fungi; }
+    public void setFungi(boolean fungi) { this.fungi = fungi; }
 
-    public int getDecay() {return decay;}
+    public int getEnergy() { return energy; }
+    public int getDecay() { return decay; }
 
-    public boolean getFungiBool(){
-        return withFungi;
-    }
+    protected int getFungiCountdown() { return 100; }
 
     @Override
     public void act(World world) {
-        if(getDecay()<=0){
-            if(getFungiBool()){
-                Location l = world.getLocation(this);
-                world.delete(this);
-                new Fungi(l,world,100);
-            }else{
-                world.delete(this);
+        if (decay <= 0) {
+            Location l = world.getLocation(this); // before deleting
+            world.delete(this);
+            if (fungi) {
+                new Fungi(l, world, getFungiCountdown());
             }
-        } else{
+        } else {
             decay -= 5;
         }
     }
