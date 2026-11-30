@@ -2,7 +2,7 @@ package itumulator.simulator.Animals;
 
 import itumulator.simulator.Actor;
 import itumulator.simulator.burrows.Burrow;
-import itumulator.simulator.Grass;
+import itumulator.simulator.forages.Grass;
 import itumulator.world.Location;
 import itumulator.world.World;
 

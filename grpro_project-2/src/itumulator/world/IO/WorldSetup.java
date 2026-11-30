@@ -8,7 +8,7 @@ import itumulator.simulator.burrows.WolfBurrow;
 import itumulator.simulator.forages.BerryBush;
 import itumulator.simulator.forages.Bush;
 import itumulator.simulator.forages.Fungi;
-import itumulator.simulator.Grass;
+import itumulator.simulator.forages.Grass;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
