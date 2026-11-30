@@ -10,14 +10,12 @@ import java.util.Set;
 
 public class Rabbit extends Animal implements Actor {
     int age;
-    int hunger;
     Burrow preferredBurrow;
     boolean inBurrow;
 
     public Rabbit() {
         super(100);
         this.age = 0;
-        this.hunger = 100;
     }
 
     @Override
@@ -45,13 +43,12 @@ public class Rabbit extends Animal implements Actor {
             }
         } else {
             world.setCurrentLocation(world.getLocation(this));
-            if (hunger == 0) {
+            if (energy == 0) {
                 die(world);
                 return;
             }
             this.age++;
-            this.hunger = this.hunger - energyCostPerStep();
-
+            setEnergy(energy - energyCostPerStep());
             this.eat(world);
 
             if (this.age > 100) {
@@ -68,9 +65,9 @@ public class Rabbit extends Animal implements Actor {
         if (neighbours.isEmpty()) {
             return;
         }
-        if (hunger < 50) {
+        if (energy < 50) {
             for (Location l : neighbours) {
-                if (world.getNonBlocking(l) instanceof Grass) { //If a rabbit's hunger falls below 50, it will prioritize nearby grass over empty tiles
+                if (world.getNonBlocking(l) instanceof Grass) { //If a rabbit's energy falls below 50, it will prioritize nearby grass over empty tiles
                     world.move(this, l);
                     return;
                 }
@@ -93,7 +90,7 @@ public class Rabbit extends Animal implements Actor {
 
         if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted. and hunger will go up
             world.delete(world.getNonBlocking(world.getLocation(this)));
-            this.hunger = this.hunger + 20;
+            setEnergy(energy + 20);
         }
     }
 
@@ -143,12 +140,12 @@ public class Rabbit extends Animal implements Actor {
         burrow.addInhabitant(this);
     }
 
-    public int getHunger() {
-        return hunger;
+    public int getEnergy() {
+        return energy;
     }
 
-    public void setHunger(int hunger) {
-        this.hunger = hunger;
+    public void setEnergy(int energy) {
+        this.energy = energy;
     }
 
     public void die(World world) {

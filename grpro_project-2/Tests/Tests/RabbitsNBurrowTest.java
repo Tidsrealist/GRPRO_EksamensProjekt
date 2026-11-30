@@ -48,7 +48,7 @@ public class RabbitsNBurrowTest {
     @Test
     public void rabbitsEatGrass() {
         Rabbit r = new Rabbit();
-        int startHunger = r.getHunger();
+        int startEnergy = r.getEnergy();
         Grass g = new Grass();
         Location l = new Location(0,0);
         w.setTile(l,r);
@@ -58,7 +58,7 @@ public class RabbitsNBurrowTest {
 
         HashMap entities = (HashMap) w.getEntities();
         Assertions.assertFalse(entities.containsKey(g));
-        Assertions.assertNotEquals(startHunger,r.getHunger());
+        Assertions.assertNotEquals(startEnergy,r.getEnergy());
     }
 
     @Test
@@ -68,7 +68,7 @@ public class RabbitsNBurrowTest {
         w.setTile(l,r);
 
         for(int i = 0; i < 11; i++) {
-            System.out.println(r.getHunger());
+            System.out.println(r.getEnergy());
             r.act(w);
         }
         HashMap entities = (HashMap) w.getEntities();
@@ -84,7 +84,7 @@ public class RabbitsNBurrowTest {
 
         for(int i = 0; i < 51; i++) {
             System.out.println(r.getAge());
-            r.setHunger(100);
+            r.setEnergy(100);
             r.act(w);
         }
 
