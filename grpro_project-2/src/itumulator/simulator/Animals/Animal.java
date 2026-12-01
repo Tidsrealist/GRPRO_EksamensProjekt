@@ -4,6 +4,10 @@ import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.World;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 public abstract class Animal implements Actor {
     protected int energy;
     protected int age;
@@ -24,6 +28,44 @@ public abstract class Animal implements Actor {
 
     protected void moveToward(World world, Location target) {
         world.move(this,target);
+    }
+
+    protected Location findNearestCarcass(World world){
+        world.setCurrentLocation(world.getLocation(this));
+        for (int i = 1; i <= 3; i++) {
+            for (Location l : world.getSurroundingTiles(i)) {
+                Object tile = world.getTile(l);
+                if (tile instanceof Carcass) {
+                    return l;
+                }
+            }
+        }
+        return null;
+    }
+
+    protected void eat(World world){
+        Location nearestCarcass = findNearestCarcass(world);
+        if (nearestCarcass==null) return; //No carcasses nearby
+
+        world.setCurrentLocation(nearestCarcass);
+        List<Location> freeTiles = new ArrayList<>(world.getEmptySurroundingTiles());
+        if (!freeTiles.isEmpty()) {
+            Location newFreeL = freeTiles.get(new Random().nextInt(freeTiles.size()));
+            world.move(this, newFreeL);
+        }
+        Object carcass = world.getTile(nearestCarcass);
+        if(carcass instanceof Carcass c){
+            c.setDecay(c.getDecay());
+            setEnergy(c.getEnergy());
+        }
+    }
+
+    protected int getEnergy(){
+        return energy;
+    }
+
+    protected void setEnergy(int energy){
+        this.energy = getEnergy()+energy;
     }
 
     protected void die(World world){

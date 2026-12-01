@@ -50,7 +50,7 @@ public class Rabbit extends Animal implements Actor {
             }
         } else {
             world.setCurrentLocation(world.getLocation(this));
-            if (energy == 0) {
+            if (super.getEnergy() == 0) {
                 die(world);
                 return;
             }
@@ -70,7 +70,7 @@ public class Rabbit extends Animal implements Actor {
         if (neighbours.isEmpty()) {
             return;
         }
-        if (energy < 50) {
+        if (getEnergy() < 50) {
             for (Location l : neighbours) {
                 if (world.getNonBlocking(l) instanceof Grass) { //If a rabbit's energy falls below 50, it will prioritize nearby grass over empty tiles
                     world.move(this, l);
@@ -95,7 +95,7 @@ public class Rabbit extends Animal implements Actor {
 
         if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted. and hunger will go up
             world.delete(world.getNonBlocking(world.getLocation(this)));
-            setEnergy(energy + 20);
+            super.setEnergy(20);
         }
     }
 
