@@ -45,6 +45,9 @@ public class Fungi implements Actor {
     @Override
     public void act(World world) {
         if(deathCountdown<=0){
+            Location l = spawnLoc;
+            world.remove(this);
+            world.setTile(l, new Grass());
             world.delete(this);
         } else{
             deathCountdown -= 10;
