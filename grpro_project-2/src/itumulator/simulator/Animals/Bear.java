@@ -5,6 +5,7 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
@@ -91,7 +92,12 @@ public class Bear extends Animal {
         // Remove the prey first so the tile is free for the bear.
         prey.die(world);
 
-        world.move(this, preyLoc);
+        world.setCurrentLocation(preyLoc);
+        List<Location> freeTiles = new ArrayList<>(world.getEmptySurroundingTiles());
+        if (!freeTiles.isEmpty()) {
+            Location newFreeL = freeTiles.get(new Random().nextInt(freeTiles.size()));
+            world.move(this, newFreeL);
+        }
 
         energy += 100;
         return true;

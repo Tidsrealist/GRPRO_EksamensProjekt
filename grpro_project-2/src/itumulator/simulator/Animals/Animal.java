@@ -30,7 +30,7 @@ public abstract class Animal implements Actor {
         Location l = world.getLocation(this);
         world.delete(this);
 
-        //if this is an intance of a rabbit, make new small carcass, else make normal carcas.
+        //if this is an intance of a rabbit, make new small carcass, else make normal carcass.
         if(this instanceof Rabbit){
             world.setTile(l,new CarcassSmall(false));
         } else{
