@@ -26,7 +26,7 @@ public class Wolf extends Animal {
     public void act(World world){
         //If the wolf is inside a burrow then we just go to the doAct method, where it keeps on looping until its day
         // and then leaves.
-        // this ensures that the wolf energ doesn't go down when it is sleeping, and in result dies when it exits the burrow
+        // this ensures that the wolf energy doesn't go down when it is sleeping, and in result dies when it exits the burrow
         if (inBurrow){
             doAct(world);
             return;
@@ -195,7 +195,17 @@ public class Wolf extends Animal {
     private void leaveBurrow(World world) {
         Location burrowLocation = world.getLocation(pack.getPackBurrow());
         world.setCurrentLocation(burrowLocation);
-        Set<Location> free = world.getEmptySurroundingTiles();
+        Set <Location> free = new HashSet<>();
+        if(pack.getMembers().size() > world.getEmptySurroundingTiles().size()) {
+            Set<Location> surrounding = world.getSurroundingTiles(2);
+            for(Location l : surrounding) {
+                if(world.isTileEmpty(l)) {
+                    free.add(l);
+                }
+            }
+        } else {
+            free = world.getEmptySurroundingTiles();
+        }
         if (free.isEmpty()) {
             return; //If there isn't any empty places, try again next tick
         }
