@@ -56,7 +56,7 @@ public class Rabbit extends Animal implements Actor {
             }
             this.eat(world);
 
-            if (this.age > 100) {
+            if (super.getAge() > 100) {
                 die(world);
                 return;
             }
@@ -70,7 +70,7 @@ public class Rabbit extends Animal implements Actor {
         if (neighbours.isEmpty()) {
             return;
         }
-        if (getEnergy() < 50) {
+        if (super.getEnergy() < 50) {
             for (Location l : neighbours) {
                 if (world.getNonBlocking(l) instanceof Grass) { //If a rabbit's energy falls below 50, it will prioritize nearby grass over empty tiles
                     world.move(this, l);
