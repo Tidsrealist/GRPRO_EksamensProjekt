@@ -145,6 +145,9 @@ public class Wolf extends Animal {
         if (l == null) {
             return false; // no rabbits nearby
         }
+        if(super.findNearestCarcass(world)!=null){
+            return true;
+        }
 
         // Re-check right before acting, in case the rabbit moved or died this tick
         Object target = world.getTile(l);
