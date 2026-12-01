@@ -16,24 +16,27 @@ public class Carcass implements Actor {
         this.decay = 100;
     }
 
-    public boolean getFungiBool() { return fungi; }
+    public boolean getFungiBool() { return this.fungi; }
     public void setFungi(boolean fungi) { this.fungi = fungi; }
 
-    public int getEnergy() { return energy; }
-    public int getDecay() { return decay; }
+    public int getEnergy() { return this.energy; }
+    public int getDecay() { return this.decay; }
+    public void setDecay(int decay) {
+        this.decay = getDecay()-decay;
+    }
 
     protected int getFungiCountdown() { return 100; }
 
     @Override
     public void act(World world) {
-        if (decay <= 0) {
+        if (getDecay() <= 0) {
             Location l = world.getLocation(this); // before deleting
             world.delete(this);
-            if (fungi) {
+            if (getFungiBool()) {
                 new Fungi(l, world, getFungiCountdown());
             }
         } else {
-            decay -= 5;
+            setDecay(5);
         }
     }
 }

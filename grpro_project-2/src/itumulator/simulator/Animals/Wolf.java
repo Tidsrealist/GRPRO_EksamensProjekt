@@ -61,11 +61,11 @@ public class Wolf extends Animal {
             return;
         }
 
-        if (energy < hungerThreshold && hunt(world)) {
-            return;
+        if (super.getEnergy() < hungerThreshold && hunt(world)) {
+            super.eat(world);
         }
 
-        if(energy<=0){
+        if(super.getEnergy()<=0){
             die(world);
             return;
         }
@@ -161,7 +161,6 @@ public class Wolf extends Animal {
             Location newFreeL = freeTiles.get(new Random().nextInt(freeTiles.size()));
             world.move(this, newFreeL);
         }
-        energy += 50;
         return true;
     }
 
@@ -229,15 +228,5 @@ public class Wolf extends Animal {
 
     public void setInBurrow(boolean b) {
         this.inBurrow = b;
-    }
-
-    //Sets the hunger level, primarily for testing purposes.
-    public void setHunger(int energy) {
-        this.energy = energy;
-    }
-
-    //Returns hunger level, for testing purposes.
-    public int getHunger() {
-        return energy;
     }
 }

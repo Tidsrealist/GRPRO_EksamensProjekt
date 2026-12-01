@@ -55,11 +55,13 @@ public class Bear extends Animal {
             territory = world.getLocation(this);
         }
 
-        if (energy<=0) {
+        if (super.getEnergy()<=0) {
             die(world);
             return;
         }
-        if (energy < 100 && hunt(world)) return;
+        if (super.getEnergy() < 100 && hunt(world)){
+            super.eat(world);
+        };
         if (moveToBerry(world)) return;
         move(world);
     }
@@ -78,8 +80,12 @@ public class Bear extends Animal {
                 list.add(l);
             }
         }
-        Location newTile = list.get(random.nextInt(list.size()));
-        world.move(this, newTile);
+        if (!list.isEmpty()){
+            Location newTile = list.get(random.nextInt(list.size()));
+            world.move(this, newTile);
+        } else{
+            world.move(this,getTerritoryCenter());
+        }
     }
 
     private boolean hunt(World world) {
@@ -98,10 +104,12 @@ public class Bear extends Animal {
             Location newFreeL = freeTiles.get(new Random().nextInt(freeTiles.size()));
             world.move(this, newFreeL);
         }
-
-        energy += 100;
         return true;
     }
+
+
+
+
 
     private Location findNearestPrey(World world) {
         world.setCurrentLocation(world.getLocation(this));
@@ -119,10 +127,9 @@ public class Bear extends Animal {
     private boolean moveToBerry(World world) {
         world.setCurrentLocation(world.getLocation(this));
         for (Location l : world.getSurroundingTiles()) {
-            if (world.getTile(l) instanceof BerryBush) {
-                BerryBush b = (BerryBush) world.getTile(l);
-                b.eaten(world);
-                energy += 20;
+            if (world.getTile(l) instanceof BerryBush bush) {
+                bush.eaten(world);
+                super.increaseEnergy(20);
                 return true;
             }
         }
@@ -140,13 +147,4 @@ public class Bear extends Animal {
         super.die(world);
     }
 
-    //Sets hunger for testing purposes.
-    public void setHunger(int energy) {
-        this.energy = energy;
-    }
-
-    //returns hunger for testing purposes.
-    public int getHunger() {
-        return energy;
-    }
 }

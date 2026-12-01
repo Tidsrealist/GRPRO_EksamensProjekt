@@ -4,26 +4,85 @@ import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.World;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 public abstract class Animal implements Actor {
     protected int energy;
     protected int age;
 
     protected Animal(int startEnergy){
         this.energy = startEnergy;
+        this.age = 0;
     }
 
     @Override
     public void act(World world) {
-        age++;
-        energy -= energyCostPerStep();
+        age();
+        energy = getEnergy()-energyCostPerStep();
         doAct(world);
     }
 
     protected abstract void doAct(World world);
     protected abstract int energyCostPerStep();
 
+    public int getAge(){
+        return this.age;
+    }
+
+    protected void age(){
+        this.age = getAge()+1;
+    }
+
+    protected void setAge(int ageAmount){
+        this.age = ageAmount;
+    }
+
     protected void moveToward(World world, Location target) {
         world.move(this,target);
+    }
+
+    protected Location findNearestCarcass(World world){
+        world.setCurrentLocation(world.getLocation(this));
+        for (int i = 1; i <= 3; i++) {
+            for (Location l : world.getSurroundingTiles(i)) {
+                Object tile = world.getTile(l);
+                if (tile instanceof Carcass) {
+                    return l;
+                }
+            }
+        }
+        return null;
+    }
+
+    protected void eat(World world){
+        Location nearestCarcass = findNearestCarcass(world);
+        if (nearestCarcass==null) return; //No carcasses nearby
+
+        world.setCurrentLocation(nearestCarcass);
+        List<Location> freeTiles = new ArrayList<>(world.getEmptySurroundingTiles());
+        if (!freeTiles.isEmpty()) {
+            Location newFreeL = freeTiles.get(new Random().nextInt(freeTiles.size()));
+            world.move(this, newFreeL);
+        }
+        Object carcass = world.getTile(nearestCarcass);
+        if(carcass instanceof Carcass c){
+            c.setDecay(c.getDecay());
+            increaseEnergy(c.getEnergy());
+        }
+    }
+
+    protected int getEnergy(){
+        return energy;
+    }
+
+    protected void increaseEnergy(int energy){
+        this.energy = getEnergy()+energy;
+    }
+
+    protected void setEnergy(int energy){
+        this.energy = energy;
     }
 
     protected void die(World world){
