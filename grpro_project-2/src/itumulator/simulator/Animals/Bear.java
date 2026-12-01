@@ -92,6 +92,9 @@ public class Bear extends Animal {
         world.setCurrentLocation(world.getLocation(this));
         Location preyLoc = findNearestPrey(world);
         if (preyLoc == null) return false;
+        if(super.findNearestCarcass(world)!=null){
+            return true;
+        }
 
         Animal prey = (Animal) world.getTile(preyLoc);
 
