@@ -31,7 +31,6 @@ public class Rabbit extends Animal implements Actor {
 
     @Override
     protected void doAct(World world) {
-        System.out.println(getAge());
         if (world.isDay()) {
             if (inBurrow) {
                 world.setTile(preferredBurrow.getLocation(world), this);

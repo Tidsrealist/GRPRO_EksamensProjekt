@@ -6,18 +6,18 @@ import itumulator.world.Location;
 import itumulator.world.World;
 
 public class Carcass implements Actor {
-    private boolean fungi;
+    private boolean withFungi;
     int energy;
     int decay;
 
     public Carcass(boolean withFungi) {
-        this.fungi = withFungi;
+        this.withFungi = withFungi;
         this.energy = 30;
         this.decay = 100;
     }
 
-    public boolean getFungiBool() { return this.fungi; }
-    public void setFungi(boolean fungi) { this.fungi = fungi; }
+    public boolean getFungiBool() { return this.withFungi; }
+    public void setFungi(boolean fungi) { this.withFungi = fungi; }
 
     public int getEnergy() { return this.energy; }
     public int getDecay() { return this.decay; }
