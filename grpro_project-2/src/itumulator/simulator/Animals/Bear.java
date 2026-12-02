@@ -12,10 +12,12 @@ import java.util.Set;
 public class Bear extends Animal {
     Location territory;
     boolean isAsleep;
+    boolean eatingTurn;
 
     public Bear(Location location){
         super(200);
         this.territory = location;
+        eatingTurn = false;
     }
 
     @Override
@@ -61,6 +63,7 @@ public class Bear extends Animal {
         }
         if (super.getEnergy() < 100 && hunt(world)){
             super.eat(world);
+            return;
         };
         if (moveToBerry(world)) return;
         move(world);
