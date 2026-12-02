@@ -20,7 +20,7 @@ public abstract class Animal implements Actor {
     @Override
     public void act(World world) {
         age();
-        energy = getEnergy()-energyCostPerStep();
+        this.energy = getEnergy()-energyCostPerStep();
         doAct(world);
     }
 
