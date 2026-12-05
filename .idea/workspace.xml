@@ -1,15 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="dbc814c5-40c4-4bb4-a4d6-58f3cafd8672" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/world/IO/InputSelector.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/GRPRO_EksamensProjekt.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/libraries/lib.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/Main.java" afterDir="false" />
+    <list default="true" id="dbc814c5-40c4-4bb4-a4d6-58f3cafd8672" name="Changes" comment="Made a InputSelector Class, that moves the file selection from Main to its own class, less hard coded">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/Rabbit.class" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/Rabbit.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/Wolf.class" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/Wolf.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Rabbit.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Rabbit.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Wolf.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Wolf.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,61 +45,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.1000089002223546E-118" />
-      <entry key="MS500" value="2.5602315186480276E-24" />
-      <entry key="S2" value="1.2649396617790958E-6" />
-      <entry key="S5" value="0.004373487846305626" />
-      <entry key="S10" value="0.0661323509812378" />
-      <entry key="S30" value="0.40439395406074613" />
-      <entry key="S60" value="0.6359197701445883" />
-      <entry key="M2" value="0.7974457788116934" />
-      <entry key="M5" value="0.9134409248877439" />
-      <entry key="M10" value="0.9557410344270794" />
-      <entry key="M15" value="0.9702719770469831" />
-      <entry key="M30" value="0.9850238459280989" />
-      <entry key="H1" value="0.9924836753962752" />
-      <entry key="H2" value="0.9962347491411224" />
-      <entry key="H4" value="0.9981155990871611" />
-      <entry key="D1" value="0.9996856863019239" />
-      <entry key="W1" value="0.9999550919933976" />
+      <entry key="MS100" value="1.0308638372374488" />
+      <entry key="MS500" value="1.6331456412740093" />
+      <entry key="S2" value="2.445940151956602" />
+      <entry key="S5" value="2.7510166209253306" />
+      <entry key="S10" value="2.8703698885394413" />
+      <entry key="S30" value="2.958143843354566" />
+      <entry key="S60" value="3.2525632733945664" />
+      <entry key="M2" value="5.855449391437235" />
+      <entry key="M5" value="14.721283742919047" />
+      <entry key="M10" value="21.803911797086148" />
+      <entry key="M15" value="25.073094998904775" />
+      <entry key="M30" value="29.027945071636328" />
+      <entry key="H1" value="31.354791682377456" />
+      <entry key="H2" value="32.63201795448279" />
+      <entry key="H4" value="33.30382968805758" />
+      <entry key="D1" value="33.882201571823565" />
+      <entry key="W1" value="33.983127225612854" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0" />
-      <entry key="M2" value="1.0" />
-      <entry key="M5" value="1.0" />
-      <entry key="M10" value="1.0" />
-      <entry key="M15" value="1.0" />
-      <entry key="M30" value="1.0" />
-      <entry key="H1" value="1.0" />
-      <entry key="H2" value="1.0" />
-      <entry key="H4" value="1.0" />
-      <entry key="D1" value="1.0" />
-      <entry key="W1" value="1.0" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="3.1120816491082895E-252" />
+      <entry key="S2" value="1.328197766744498E-63" />
+      <entry key="S5" value="7.068139270806012E-26" />
+      <entry key="S10" value="2.658597237417885E-13" />
+      <entry key="S30" value="6.430096880636906E-5" />
+      <entry key="S60" value="0.008018788487793074" />
+      <entry key="M2" value="0.08954827892806792" />
+      <entry key="M5" value="0.38413433120206086" />
+      <entry key="M10" value="0.6739666273802867" />
+      <entry key="M15" value="0.8726351637198676" />
+      <entry key="M30" value="1.2357788984262361" />
+      <entry key="H1" value="1.5426946539057107" />
+      <entry key="H2" value="1.7479682025507985" />
+      <entry key="H4" value="1.8674407244281084" />
+      <entry key="D1" value="1.9769316744091114" />
+      <entry key="W1" value="1.996679728133153" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.93135677583315E-6" />
-      <entry key="MS500" value="0.07823727866587465" />
-      <entry key="S2" value="0.5288765304848931" />
-      <entry key="S5" value="0.7791282772730116" />
-      <entry key="S10" value="0.9440794101081104" />
-      <entry key="S30" value="1.3577928579351652" />
-      <entry key="S60" value="1.6109481768183966" />
-      <entry key="M2" value="1.7843971533124703" />
-      <entry key="M5" value="1.9080621821642663" />
-      <entry key="M10" value="1.9530228064810662" />
-      <entry key="M15" value="1.9684532300755933" />
-      <entry key="M30" value="1.9841111281666386" />
-      <entry key="H1" value="1.992026471565437" />
-      <entry key="H2" value="1.9960059348681802" />
-      <entry key="H4" value="1.9980011387206897" />
-      <entry key="D1" value="1.9996666021691587" />
-      <entry key="W1" value="1.9999523655072133" />
+      <entry key="MS100" value="1.0092319232660574" />
+      <entry key="MS500" value="1.6240674618676405" />
+      <entry key="S2" value="2.4417692523941605" />
+      <entry key="S5" value="2.749047536494748" />
+      <entry key="S10" value="2.869325842725254" />
+      <entry key="S30" value="2.957842604287956" />
+      <entry key="S60" value="3.2601901516238456" />
+      <entry key="M2" value="5.943728430617068" />
+      <entry key="M5" value="15.103349265986374" />
+      <entry key="M10" value="22.476070347303605" />
+      <entry key="M15" value="25.94416787909006" />
+      <entry key="M30" value="30.262614056145175" />
+      <entry key="H1" value="32.89679166948301" />
+      <entry key="H2" value="34.37959197744294" />
+      <entry key="H4" value="35.17105967237245" />
+      <entry key="D1" value="35.85909603627172" />
+      <entry key="W1" value="35.9798015842518" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -161,6 +158,10 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Made a InputSelector Class, that moves the file selection from Main to its own class, less hard coded" />
+    <option name="LAST_COMMIT_MESSAGE" value="Made a InputSelector Class, that moves the file selection from Main to its own class, less hard coded" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

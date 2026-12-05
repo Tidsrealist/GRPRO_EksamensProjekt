@@ -1,0 +1,7 @@
+12
+grass 10
+rabbit 4-8
+wolf 3
+wolf 2
+bear 1
+berry 7-12

@@ -183,7 +183,15 @@ public class Wolf extends Animal {
         Location here = world.getLocation(this);
 
         if (pack.getPackBurrow() != null) {
-            world.move(this, world.getLocation(pack.getPackBurrow()));
+            Location burrowLoc = world.getLocation(pack.getPackBurrow());
+
+            if (!burrowLoc.equals(here)) {
+                if (world.getTile(burrowLoc) != null) {
+                    // Someone is standing on the burrow, try again next tick
+                    return;
+                }
+                world.move(this, burrowLoc);
+            }
         } else {
             deleteNonBlocking(world, here);
             pack.assignPackBurrow(new WolfBurrow(pack));
