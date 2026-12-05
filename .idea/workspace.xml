@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="dbc814c5-40c4-4bb4-a4d6-58f3cafd8672" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/world/IO/InputSelector.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/GRPRO_EksamensProjekt.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/lib.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/Main.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Tidsrealist&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Tidsrealist/GRPRO_EksamensProjekt.git&quot;,
+    &quot;accountId&quot;: &quot;889cb600-8475-4c8f-b213-040fb12f1ec5&quot;
+  }
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/grpro_project-2/out/production/grpro_project-2/Main.class" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.1000089002223546E-118" />
+      <entry key="MS500" value="2.5602315186480276E-24" />
+      <entry key="S2" value="1.2649396617790958E-6" />
+      <entry key="S5" value="0.004373487846305626" />
+      <entry key="S10" value="0.0661323509812378" />
+      <entry key="S30" value="0.40439395406074613" />
+      <entry key="S60" value="0.6359197701445883" />
+      <entry key="M2" value="0.7974457788116934" />
+      <entry key="M5" value="0.9134409248877439" />
+      <entry key="M10" value="0.9557410344270794" />
+      <entry key="M15" value="0.9702719770469831" />
+      <entry key="M30" value="0.9850238459280989" />
+      <entry key="H1" value="0.9924836753962752" />
+      <entry key="H2" value="0.9962347491411224" />
+      <entry key="H4" value="0.9981155990871611" />
+      <entry key="D1" value="0.9996856863019239" />
+      <entry key="W1" value="0.9999550919933976" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0" />
+      <entry key="H2" value="1.0" />
+      <entry key="H4" value="1.0" />
+      <entry key="D1" value="1.0" />
+      <entry key="W1" value="1.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="2.93135677583315E-6" />
+      <entry key="MS500" value="0.07823727866587465" />
+      <entry key="S2" value="0.5288765304848931" />
+      <entry key="S5" value="0.7791282772730116" />
+      <entry key="S10" value="0.9440794101081104" />
+      <entry key="S30" value="1.3577928579351652" />
+      <entry key="S60" value="1.6109481768183966" />
+      <entry key="M2" value="1.7843971533124703" />
+      <entry key="M5" value="1.9080621821642663" />
+      <entry key="M10" value="1.9530228064810662" />
+      <entry key="M15" value="1.9684532300755933" />
+      <entry key="M30" value="1.9841111281666386" />
+      <entry key="H1" value="1.992026471565437" />
+      <entry key="H2" value="1.9960059348681802" />
+      <entry key="H4" value="1.9980011387206897" />
+      <entry key="D1" value="1.9996666021691587" />
+      <entry key="W1" value="1.9999523655072133" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3M6RcPdcTP5irSwHKnmG3MEe2Pc" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "C:/Users/mathi/IdeaProjects/GRPRO_EksamensProjekt/src/Main.java",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "project.propCompiler"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="Main" type="Application" factoryName="Application">
+      <option name="MAIN_CLASS_NAME" value="Main" />
+      <module name="GRPRO_EksamensProjekt" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/grpro_project-2" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.200" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="dbc814c5-40c4-4bb4-a4d6-58f3cafd8672" name="Changes" comment="" />
+      <created>1794669109563</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794669109563</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/Main.java</url>
+          <line>10</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/GRPRO_EksamensProjekt$Main.exec" NAME="Main Coverage Results" MODIFIED="1796483422130" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="jacoco" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+  </component>
+</project>

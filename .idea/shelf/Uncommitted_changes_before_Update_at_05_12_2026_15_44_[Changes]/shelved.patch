@@ -1,0 +1,147 @@
+Index: .idea/vcs.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+deleted file mode 100644
+--- a/.idea/vcs.xml	(revision 91518c2d1c980fc13b402f9ef8687221ffb7fd0e)
++++ /dev/null	(revision 91518c2d1c980fc13b402f9ef8687221ffb7fd0e)
+@@ -1,6 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="VcsDirectoryMappings">
+-    <mapping directory="" vcs="Git" />
+-  </component>
+-</project>
+\ No newline at end of file
+Index: .idea/GRPRO_EksamensProjekt.iml
+===================================================================
+diff --git a/.idea/GRPRO_EksamensProjekt.iml b/.idea/GRPRO_EksamensProjekt.iml
+deleted file mode 100644
+--- a/.idea/GRPRO_EksamensProjekt.iml	(revision 91518c2d1c980fc13b402f9ef8687221ffb7fd0e)
++++ /dev/null	(revision 91518c2d1c980fc13b402f9ef8687221ffb7fd0e)
+@@ -1,9 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<module type="JAVA_MODULE" version="4">
+-  <component name="NewModuleRootManager" inherit-compiler-output="true">
+-    <exclude-output />
+-    <content url="file://$MODULE_DIR$" />
+-    <orderEntry type="inheritedJdk" />
+-    <orderEntry type="sourceFolder" forTests="false" />
+-  </component>
+-</module>
+\ No newline at end of file
+Index: .idea/misc.xml
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+deleted file mode 100644
+--- a/.idea/misc.xml	(revision 91518c2d1c980fc13b402f9ef8687221ffb7fd0e)
++++ /dev/null	(revision 91518c2d1c980fc13b402f9ef8687221ffb7fd0e)
+@@ -1,46 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="KubernetesApiProvider">{}</component>
+-  <component name="NullableNotNullManager">
+-    <option name="myDefaultNullable" value="org.jetbrains.annotations.Nullable" />
+-    <option name="myDefaultNotNull" value="org.jetbrains.annotations.NotNull" />
+-    <option name="myOrdered" value="false" />
+-    <option name="myNullables">
+-      <value>
+-        <list size="11">
+-          <item index="0" class="java.lang.String" itemvalue="org.jspecify.annotations.Nullable" />
+-          <item index="1" class="java.lang.String" itemvalue="org.jetbrains.annotations.Nullable" />
+-          <item index="2" class="java.lang.String" itemvalue="org.checkerframework.checker.nullness.qual.Nullable" />
+-          <item index="3" class="java.lang.String" itemvalue="org.checkerframework.checker.nullness.compatqual.NullableDecl" />
+-          <item index="4" class="java.lang.String" itemvalue="org.checkerframework.checker.nullness.compatqual.NullableType" />
+-          <item index="5" class="java.lang.String" itemvalue="org.eclipse.jdt.annotation.Nullable" />
+-          <item index="6" class="java.lang.String" itemvalue="edu.umd.cs.findbugs.annotations.Nullable" />
+-          <item index="7" class="java.lang.String" itemvalue="jakarta.annotation.Nullable" />
+-          <item index="8" class="java.lang.String" itemvalue="javax.annotation.Nullable" />
+-          <item index="9" class="java.lang.String" itemvalue="javax.annotation.CheckForNull" />
+-          <item index="10" class="java.lang.String" itemvalue="org.springframework.lang.Nullable" />
+-        </list>
+-      </value>
+-    </option>
+-    <option name="myNotNulls">
+-      <value>
+-        <list size="11">
+-          <item index="0" class="java.lang.String" itemvalue="org.jspecify.annotations.NonNull" />
+-          <item index="1" class="java.lang.String" itemvalue="org.jetbrains.annotations.NotNull" />
+-          <item index="2" class="java.lang.String" itemvalue="org.checkerframework.checker.nullness.qual.NonNull" />
+-          <item index="3" class="java.lang.String" itemvalue="org.checkerframework.checker.nullness.compatqual.NonNullDecl" />
+-          <item index="4" class="java.lang.String" itemvalue="org.checkerframework.checker.nullness.compatqual.NonNullType" />
+-          <item index="5" class="java.lang.String" itemvalue="org.eclipse.jdt.annotation.NonNull" />
+-          <item index="6" class="java.lang.String" itemvalue="edu.umd.cs.findbugs.annotations.NonNull" />
+-          <item index="7" class="java.lang.String" itemvalue="jakarta.annotation.Nonnull" />
+-          <item index="8" class="java.lang.String" itemvalue="javax.annotation.Nonnull" />
+-          <item index="9" class="java.lang.String" itemvalue="lombok.NonNull" />
+-          <item index="10" class="java.lang.String" itemvalue="org.springframework.lang.NonNull" />
+-        </list>
+-      </value>
+-    </option>
+-  </component>
+-  <component name="ProjectRootManager" version="2" project-jdk-name="openjdk-27" project-jdk-type="JavaSDK">
+-    <output url="file://$PROJECT_DIR$/out" />
+-  </component>
+-</project>
+\ No newline at end of file
+Index: .idea/.gitignore
+===================================================================
+diff --git a/.idea/.gitignore b/.idea/.gitignore
+deleted file mode 100644
+--- a/.idea/.gitignore	(revision 91518c2d1c980fc13b402f9ef8687221ffb7fd0e)
++++ /dev/null	(revision 91518c2d1c980fc13b402f9ef8687221ffb7fd0e)
+@@ -1,12 +0,0 @@
+-# Default ignored files
+-/shelf/
+-/workspace.xml
+-# Markdown personal settings
+-/markdown.xml
+-# Editor-based HTTP Client requests
+-/httpRequests/
+-# Ignored default folder with query files
+-/queries/
+-# Datasource local storage ignored files
+-/dataSources/
+-/dataSources.local.xml
+Index: .idea/modules.xml
+===================================================================
+diff --git a/.idea/modules.xml b/.idea/modules.xml
+deleted file mode 100644
+--- a/.idea/modules.xml	(revision 91518c2d1c980fc13b402f9ef8687221ffb7fd0e)
++++ /dev/null	(revision 91518c2d1c980fc13b402f9ef8687221ffb7fd0e)
+@@ -1,8 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="ProjectModuleManager">
+-    <modules>
+-      <module fileurl="file://$PROJECT_DIR$/.idea/GRPRO_EksamensProjekt.iml" filepath="$PROJECT_DIR$/.idea/GRPRO_EksamensProjekt.iml" />
+-    </modules>
+-  </component>
+-</project>
+\ No newline at end of file
+Index: .idea/libraries/lib.xml
+===================================================================
+diff --git a/.idea/libraries/lib.xml b/.idea/libraries/lib.xml
+deleted file mode 100644
+--- a/.idea/libraries/lib.xml	(revision 91518c2d1c980fc13b402f9ef8687221ffb7fd0e)
++++ /dev/null	(revision 91518c2d1c980fc13b402f9ef8687221ffb7fd0e)
+@@ -1,16 +0,0 @@
+-<component name="libraryTable">
+-  <library name="lib">
+-    <CLASSES>
+-      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/junit-platform-engine-1.8.1.jar!/" />
+-      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/apiguardian-api-1.1.2.jar!/" />
+-      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/opentest4j-1.2.0.jar!/" />
+-      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/junit-jupiter-5.8.1.jar!/" />
+-      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/junit-jupiter-api-5.8.1.jar!/" />
+-      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/junit-jupiter-params-5.8.1.jar!/" />
+-      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/junit-platform-commons-1.8.1.jar!/" />
+-      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/junit-jupiter-engine-5.8.1.jar!/" />
+-    </CLASSES>
+-    <JAVADOC />
+-    <SOURCES />
+-  </library>
+-</component>
+\ No newline at end of file
