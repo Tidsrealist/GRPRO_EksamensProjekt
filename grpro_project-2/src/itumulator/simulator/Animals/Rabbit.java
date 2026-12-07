@@ -1,12 +1,10 @@
 package itumulator.simulator.Animals;
 
-import itumulator.simulator.Actor;
 import itumulator.simulator.burrows.Burrow;
 import itumulator.simulator.forages.Grass;
 import itumulator.world.Location;
 import itumulator.world.World;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -119,6 +117,7 @@ public class Rabbit extends Animal{
 
         world.setTile(target, this);
         this.inBurrow = false;
+        preferredBurrow.removeInhabitant(this);   // awake rabbits are no longer burrow inhabitants
         return true;
     }
 
@@ -140,7 +139,9 @@ public class Rabbit extends Animal{
                 preferredBurrow.addInhabitant(this);
                 Location burrowLoc = preferredBurrow.getLocation(world);
                 List<Location> emptyBesidesBurrow = new ArrayList<>(world.getEmptySurroundingTiles(burrowLoc));
-                world.move(this, emptyBesidesBurrow.get(random.nextInt(emptyBesidesBurrow.size())));
+                if (!emptyBesidesBurrow.isEmpty()) {   // FIX: avoid "bound must be positive"
+                    world.move(this, emptyBesidesBurrow.get(random.nextInt(emptyBesidesBurrow.size())));
+                }
                 world.remove(this);
                 this.inBurrow = true;
             } else {
@@ -171,6 +172,11 @@ public class Rabbit extends Animal{
         this.inBurrow = b;
     }
 
+    // lets the fox check that the rabbit is actually asleep
+    public boolean isInBurrow() {
+        return inBurrow;
+    }
+
     public void assignBurrow(Burrow burrow) {
         if (burrow == null) {
             return;
@@ -179,15 +185,10 @@ public class Rabbit extends Animal{
         burrow.addInhabitant(this);
     }
 
-    public int getEnergy() {
-        return energy;
-    }
-
-    public void setEnergy(int energy) {
-        this.energy = energy;
-    }
-
     public void die(World world) {
+        if (preferredBurrow != null) {
+            preferredBurrow.removeInhabitant(this);   // FIX: dead rabbits must not stay listed
+        }
         super.die(world);
     }
 }

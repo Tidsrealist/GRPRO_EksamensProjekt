@@ -116,6 +116,8 @@ public abstract class Animal implements Actor {
     }
 
     protected void dieWithoutCarcass(World world){
-        world.delete(this);
+        if (world.contains(this)) {   // guard: never delete the same object twice
+            world.delete(this);
+        }
     }
 }

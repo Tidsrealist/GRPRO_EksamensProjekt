@@ -23,8 +23,6 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
     private static final int carryTicks = 5;   // how many ticks the fox shows the rabbit sprite
     private int currentCarryTicks = 0;
 
-
-
     public Fox() {
         super(150);
         this.maxAge = 150;
@@ -114,18 +112,25 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         return raidRabbitBurrow(world);
     }
 
-    private boolean raidRabbitBurrow(World world) {
-        for (Object o : world.getEntities().keySet()) {
-            if (o instanceof Burrow b) System.out.println("Hul: " + b.getInhabitantAmount() + " indbyggere");
+    // Only rabbits that are actually asleep (off the map) can be taken from a burrow.
+    private List<Rabbit> sleepingRabbits(Burrow b) {
+        List<Rabbit> result = new ArrayList<>();
+        for (Rabbit r : b.getInhabitants()) {
+            if (r.isInBurrow()) result.add(r);
         }
+        return result;
+    }
 
+    private boolean raidRabbitBurrow(World world) {
         if (getEnergy() >= maxEnergy) return false;
 
         Location here = world.getLocation(this);
         Burrow target = null;
         int bestDist = Integer.MAX_VALUE;
         for (Object o : world.getEntities().keySet()) {
-            if (o instanceof Burrow b && b.getInhabitantAmount() > 0) {
+            if (o instanceof Burrow b && !(o instanceof WolfBurrow)
+                    && world.isOnTile(b)                    // skip anything not on the map
+                    && !sleepingRabbits(b).isEmpty()) {     // only burrows with sleeping rabbits
                 int d = distance(here, world.getLocation(b));
                 if (d < bestDist) { bestDist = d; target = b; }
             }
@@ -138,7 +143,7 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
             return true;
         }
 
-        List<Rabbit> rabbits = new ArrayList<>(target.getInhabitants());
+        List<Rabbit> rabbits = sleepingRabbits(target);
         if (rabbits.isEmpty()) return false;
 
         Rabbit prey = rabbits.get(random.nextInt(rabbits.size()));
@@ -146,7 +151,6 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         prey.dieWithoutCarcass(world);
         setEnergy(getEnergy() + maxEnergy / 4);
         currentCarryTicks = carryTicks;                  // switches the sprite
-        System.out.println("Jeg æder!!!");
         return true;
     }
 
@@ -183,7 +187,6 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         world.setTile(exit, this);
         inBurrow = false;
     }
-
 
     @Override
     protected int energyCostPerStep() {
