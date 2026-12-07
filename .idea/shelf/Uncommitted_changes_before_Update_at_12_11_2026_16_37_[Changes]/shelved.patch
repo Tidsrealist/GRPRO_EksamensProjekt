@@ -1,0 +1,144 @@
+Index: grpro_project-2/src/Dog.java
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>import itumulator.simulator.Actor;\r\nimport itumulator.world.World;\r\n\r\npublic class Dog implements Actor {\r\n    boolean hasPerson = false;\r\n    Dog(){\r\n\r\n    }\r\n    @Override\r\n    public void act(World w) {\r\n    }\r\n}\r\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/grpro_project-2/src/Dog.java b/grpro_project-2/src/Dog.java
+--- a/grpro_project-2/src/Dog.java	(revision 844506004b846e68000547ba7ee42be4925cb369)
++++ b/grpro_project-2/src/Dog.java	(date 1794497002183)
+@@ -2,10 +2,6 @@
+ import itumulator.world.World;
+ 
+ public class Dog implements Actor {
+-    boolean hasPerson = false;
+-    Dog(){
+-
+-    }
+     @Override
+     public void act(World w) {
+     }
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+new file mode 100644
+--- /dev/null	(date 1794496769925)
++++ b/.idea/misc.xml	(date 1794496769925)
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="KubernetesApiProvider">{}</component>
++  <component name="ProjectRootManager" version="2" project-jdk-name="openjdk-27" project-jdk-type="JavaSDK">
++    <output url="file://$PROJECT_DIR$/out" />
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/.gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/.gitignore b/.idea/.gitignore
+new file mode 100644
+--- /dev/null	(date 1794496763710)
++++ b/.idea/.gitignore	(date 1794496763710)
+@@ -0,0 +1,12 @@
++# Default ignored files
++/shelf/
++/workspace.xml
++# Markdown personal settings
++/markdown.xml
++# Editor-based HTTP Client requests
++/httpRequests/
++# Ignored default folder with query files
++/queries/
++# Datasource local storage ignored files
++/dataSources/
++/dataSources.local.xml
+Index: .idea/vcs.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+new file mode 100644
+--- /dev/null	(date 1794496769930)
++++ b/.idea/vcs.xml	(date 1794496769930)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="VcsDirectoryMappings">
++    <mapping directory="" vcs="Git" />
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/libraries/lib.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/libraries/lib.xml b/.idea/libraries/lib.xml
+new file mode 100644
+--- /dev/null	(date 1794496769919)
++++ b/.idea/libraries/lib.xml	(date 1794496769919)
+@@ -0,0 +1,16 @@
++<component name="libraryTable">
++  <library name="lib">
++    <CLASSES>
++      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/junit-platform-engine-1.8.1.jar!/" />
++      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/apiguardian-api-1.1.2.jar!/" />
++      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/opentest4j-1.2.0.jar!/" />
++      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/junit-jupiter-5.8.1.jar!/" />
++      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/junit-jupiter-api-5.8.1.jar!/" />
++      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/junit-jupiter-params-5.8.1.jar!/" />
++      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/junit-platform-commons-1.8.1.jar!/" />
++      <root url="jar://$PROJECT_DIR$/grpro_project-2/lib/junit-jupiter-engine-5.8.1.jar!/" />
++    </CLASSES>
++    <JAVADOC />
++    <SOURCES />
++  </library>
++</component>
+\ No newline at end of file
+Index: .idea/GRPRO_EksamensProjekt.iml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/GRPRO_EksamensProjekt.iml b/.idea/GRPRO_EksamensProjekt.iml
+new file mode 100644
+--- /dev/null	(date 1794496758532)
++++ b/.idea/GRPRO_EksamensProjekt.iml	(date 1794496758532)
+@@ -0,0 +1,9 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<module type="JAVA_MODULE" version="4">
++  <component name="NewModuleRootManager" inherit-compiler-output="true">
++    <exclude-output />
++    <content url="file://$MODULE_DIR$" />
++    <orderEntry type="inheritedJdk" />
++    <orderEntry type="sourceFolder" forTests="false" />
++  </component>
++</module>
+\ No newline at end of file
+Index: .idea/modules.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/modules.xml b/.idea/modules.xml
+new file mode 100644
+--- /dev/null	(date 1794496758550)
++++ b/.idea/modules.xml	(date 1794496758550)
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="ProjectModuleManager">
++    <modules>
++      <module fileurl="file://$PROJECT_DIR$/.idea/GRPRO_EksamensProjekt.iml" filepath="$PROJECT_DIR$/.idea/GRPRO_EksamensProjekt.iml" />
++    </modules>
++  </component>
++</project>
+\ No newline at end of file
