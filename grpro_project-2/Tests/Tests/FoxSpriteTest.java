@@ -30,7 +30,7 @@ class FoxSpriteTest {
 
         // Sulten ræv lige ved siden af hullet
         fox = new Fox();
-        fox.setEnergy(10);                      // under hungerThreshold (37)
+        fox.setEnergy(10);
         world.setTile(new Location(2, 3), fox);
     }
 

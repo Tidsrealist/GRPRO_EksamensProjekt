@@ -139,7 +139,7 @@ public class Rabbit extends Animal{
                 preferredBurrow.addInhabitant(this);
                 Location burrowLoc = preferredBurrow.getLocation(world);
                 List<Location> emptyBesidesBurrow = new ArrayList<>(world.getEmptySurroundingTiles(burrowLoc));
-                if (!emptyBesidesBurrow.isEmpty()) {   // FIX: avoid "bound must be positive"
+                if (!emptyBesidesBurrow.isEmpty()) {
                     world.move(this, emptyBesidesBurrow.get(random.nextInt(emptyBesidesBurrow.size())));
                 }
                 world.remove(this);

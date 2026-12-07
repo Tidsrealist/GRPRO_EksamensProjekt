@@ -54,7 +54,5 @@ ArrayList<Rabbit> inhabitants = new ArrayList<>();
                 }
             }
             inhabitants.removeAll(toRemove);
-        System.out.println(inhabitants);
-        System.out.println(toRemove);
     }
 }
