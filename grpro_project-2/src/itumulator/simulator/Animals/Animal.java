@@ -7,10 +7,12 @@ import itumulator.world.World;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 public abstract class Animal implements Actor {
     protected int energy;
     protected int age;
+    public Random random = new Random();
 
     protected Animal(int startEnergy){
         this.energy = startEnergy;
@@ -27,6 +29,26 @@ public abstract class Animal implements Actor {
     protected abstract void doAct(World world);
     protected abstract int energyCostPerStep();
 
+    public int distance(Location a, Location b) {
+        return Math.max(Math.abs(a.getX() - b.getX()), Math.abs(a.getY() - b.getY()));
+    }
+
+    public void stepToward(World world, Location target) {
+        Location here = world.getLocation(this);
+        world.setCurrentLocation(here);
+        Set<Location> free = world.getEmptySurroundingTiles();
+        if (free.isEmpty()) return;
+
+        Location best = null;
+        int bestDist = distance(here, target);
+        for (Location l : free) {
+            int d = distance(l, target);
+            if (d < bestDist) { bestDist = d; best = l; }
+        }
+        if (best == null) best = new ArrayList<>(free).get(random.nextInt(free.size()));
+        world.move(this, best);
+    }
+
     public int getAge(){
         return this.age;
     }
@@ -37,10 +59,6 @@ public abstract class Animal implements Actor {
 
     protected void setAge(int ageAmount){
         this.age = ageAmount;
-    }
-
-    protected void moveToward(World world, Location target) {
-        world.move(this,target);
     }
 
     protected Location findNearestCarcass(World world){
@@ -73,7 +91,7 @@ public abstract class Animal implements Actor {
         }
     }
 
-    protected int getEnergy(){
+    public int getEnergy(){
         return energy;
     }
 
@@ -81,7 +99,7 @@ public abstract class Animal implements Actor {
         this.energy = getEnergy()+energy;
     }
 
-    protected void setEnergy(int energy){
+    public void setEnergy(int energy){
         this.energy = energy;
     }
 

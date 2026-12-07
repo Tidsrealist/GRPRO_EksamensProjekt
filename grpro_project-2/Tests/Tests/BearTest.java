@@ -33,15 +33,15 @@ public class BearTest {
         w.setTile(new Location(1,0), w1);
         w.setTile(new Location(0,1), r);
 
-        b.setHunger(40);
+        b.setEnergy(40);
         b.act(w);
-        b.setHunger(40);
+        b.setEnergy(40);
         b.act(w);
 
         Map<Object, Location> entities = w.getEntities();
         Assertions.assertFalse(entities.keySet().contains(w1));
         Assertions.assertFalse(entities.keySet().contains(r));
-        Assertions.assertTrue(b.getHunger() > 40);
+        Assertions.assertTrue(b.getEnergy() > 40);
     }
 
     @Test

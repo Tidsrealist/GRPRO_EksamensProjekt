@@ -6,6 +6,7 @@ import itumulator.simulator.forages.Grass;
 import itumulator.world.Location;
 import itumulator.world.World;
 
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -26,7 +27,7 @@ public class Rabbit extends Animal{
     public void act(World world) {
         if (inBurrow){
             doAct(world);
-            super.age();
+            age();
             return;
         }
         super.act(world);
@@ -135,8 +136,11 @@ public class Rabbit extends Animal{
                     }
                 }
             }
-            if (preferredBurrow != null) {
-                world.move(this, preferredBurrow.getLocation(world));
+            if (preferredBurrow != null && !preferredBurrow.getInhabitants().contains(this)) {
+                preferredBurrow.addInhabitant(this);
+                Location burrowLoc = preferredBurrow.getLocation(world);
+                List<Location> emptyBesidesBurrow = new ArrayList<>(world.getEmptySurroundingTiles(burrowLoc));
+                world.move(this, emptyBesidesBurrow.get(random.nextInt(emptyBesidesBurrow.size())));
                 world.remove(this);
                 this.inBurrow = true;
             } else {
@@ -144,6 +148,7 @@ public class Rabbit extends Animal{
                     world.delete(world.getNonBlocking(world.getLocation(this)));
                 }
                 this.preferredBurrow = new Burrow();
+                this.preferredBurrow.addInhabitant(this);
                 world.setTile(l, this.preferredBurrow);
                 world.remove(this);
                 this.inBurrow = true;

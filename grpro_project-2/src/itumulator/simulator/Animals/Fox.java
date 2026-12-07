@@ -6,30 +6,37 @@ import itumulator.simulator.forages.BerryBush;
 import itumulator.world.Location;
 import itumulator.world.World;
 
+import itumulator.executable.DisplayInformation;
+import itumulator.executable.DynamicDisplayInformationProvider;
+import java.awt.Color;
 import java.util.*;
 
-public class Fox extends Animal{
+public class Fox extends Animal implements DynamicDisplayInformationProvider{
     boolean inBurrow;
     private final Random random = new Random();
-    Location sleepingBurrow;
+    Location restSpot;
     WolfBurrow wolfBurrow;
 
     int maxAge;
     int maxEnergy;
     int hungerThreshold;
+    private static final int carryTicks = 5;   // how many ticks the fox shows the rabbit sprite
+    private int currentCarryTicks = 0;
+
 
 
     public Fox() {
         super(150);
         this.maxAge = 150;
         this.maxEnergy = 150;
-        this.hungerThreshold = maxEnergy/4;
+        this.hungerThreshold = maxEnergy;// /2 Divider med 2 efter du har testet
 
+        setEnergy(100);   // kun til test: starter under tærsklen
     }
-
 
     @Override
     public void act(World world) {
+        if (currentCarryTicks > 0) currentCarryTicks--;
         // as the wolf: sleeping in a burrow doesnt cost energy, but the fox still ages.
         if (inBurrow) {
             doAct(world);
@@ -43,12 +50,13 @@ public class Fox extends Animal{
     protected void doAct(World world) {
         boolean activeTime = world.isNight() || world.getCurrentTime() >= 9;
 
-        if (inBurrow) {//Leaves burrow before wolfs comes back
-            if(activeTime){
-                leaveBurrow(world);
-            }
+        // Asleep = not on the map, so don't touch getLocation(this) here
+        if (inBurrow) {
+            if (activeTime) leaveBurrow(world);   // if it fails, retry next tick
             return;
         }
+
+        world.setCurrentLocation(world.getLocation(this));
 
         if (getEnergy() <= 0 || getAge() > maxAge) {
             die(world);
@@ -60,28 +68,26 @@ public class Fox extends Animal{
             return;
         }
 
-        world.setCurrentLocation(world.getLocation(this));
-
-        if(eatBerry(world)) {return;}
-        if (getEnergy() < hungerThreshold  && findFood(world)) return;
+        if (eatBerry(world)) return;
+        if (getEnergy() < hungerThreshold && findFood(world)) return;
         wander(world);
     }
 
-    private void sleepInWolfBurrow(World world){
-        wolfBurrow = findWolfBurrow(world);
+    private void sleepInWolfBurrow(World world) {
+        WolfBurrow den = findWolfBurrow(world);
+        Location target;
 
-        if (wolfBurrow == null){ return;} //ingen wolf burrow...
-
-        Location burrowLoc = world.getLocation(wolfBurrow);
-
-        List<Location> emptyBesideBurrow = new ArrayList<>(world.getEmptySurroundingTiles(burrowLoc));
-        if (!emptyBesideBurrow.isEmpty()) {
-            Location freeBesidesBurrow = emptyBesideBurrow.get(new Random().nextInt(emptyBesideBurrow.size()));
-            world.move(this, freeBesidesBurrow);
+        if (den != null) {
+            target = world.getLocation(den);
+            if (!world.isTileEmpty(target)) return;   // only a blocking object (an animal) stops it
+            world.move(this, target);
+        } else {
+            target = world.getLocation(this);
         }
-        sleepingBurrow = burrowLoc;
+
+        restSpot = target;
+        world.remove(this);                              // off the map while asleep
         inBurrow = true;
-        world.remove(this);
     }
 
     private WolfBurrow findWolfBurrow(World world) {
@@ -91,8 +97,10 @@ public class Fox extends Animal{
         for (Object o : world.getEntities().keySet()) {
             if (o instanceof WolfBurrow wb) {
                 Location l = world.getLocation(wb);
-                int d = Math.max(Math.abs(here.getX() - l.getX()), Math.abs(here.getY() - l.getY()));
-                if (d < bestDist) { bestDist = d; best = wb; }
+                int d = distance(here,l);
+                if (d < bestDist) {
+                    bestDist = d; best = wb;
+                }
             }
         }
         return best; // null if no wolves have dug a burrow yet
@@ -106,25 +114,39 @@ public class Fox extends Animal{
         return raidRabbitBurrow(world);
     }
 
-    private boolean raidRabbitBurrow(World world){
+    private boolean raidRabbitBurrow(World world) {
+        for (Object o : world.getEntities().keySet()) {
+            if (o instanceof Burrow b) System.out.println("Hul: " + b.getInhabitantAmount() + " indbyggere");
+        }
+
         if (getEnergy() >= maxEnergy) return false;
+
+        Location here = world.getLocation(this);
         Burrow target = null;
+        int bestDist = Integer.MAX_VALUE;
         for (Object o : world.getEntities().keySet()) {
             if (o instanceof Burrow b && b.getInhabitantAmount() > 0) {
-                    target = b;
+                int d = distance(here, world.getLocation(b));
+                if (d < bestDist) { bestDist = d; target = b; }
             }
         }
-        if (target == null){return false;}
+        if (target == null) return false;
 
-        Location burrowLoc = target.getLocation(world);
-        moveToward(world,burrowLoc);
+        Location burrowLoc = world.getLocation(target);
+        if (distance(here, burrowLoc) > 1) {
+            stepToward(world, burrowLoc);          // walk there,
+            return true;
+        }
+
         List<Rabbit> rabbits = new ArrayList<>(target.getInhabitants());
+        if (rabbits.isEmpty()) return false;
 
-        if(rabbits.isEmpty()) return false;
         Rabbit prey = rabbits.get(random.nextInt(rabbits.size()));
         target.removeInhabitant(prey);
         prey.dieWithoutCarcass(world);
-        increaseEnergy(maxEnergy/4);
+        setEnergy(getEnergy() + maxEnergy / 4);
+        currentCarryTicks = carryTicks;                  // switches the sprite
+        System.out.println("Jeg æder!!!");
         return true;
     }
 
@@ -149,25 +171,27 @@ public class Fox extends Animal{
     }
 
     private void leaveBurrow(World world) {
-        Location burrowLocation = world.getLocation(sleepingBurrow);
-        world.setCurrentLocation(burrowLocation);
-        Set<Location> free;
-
-        free = world.getEmptySurroundingTiles();
-        if (free.isEmpty()) {
-            return; //If there isn't any empty places, try again next tick
+        Set<Location> free = world.getEmptySurroundingTiles(restSpot);
+        Location exit;
+        if (!free.isEmpty()) {
+            exit = new ArrayList<>(free).get(random.nextInt(free.size()));
+        } else if (world.isTileEmpty(restSpot)) {
+            exit = restSpot;
+        } else {
+            return;
         }
-        Location exit = new ArrayList<>(free).get(random.nextInt(free.size()));
         world.setTile(exit, this);
-        setInBurrow(false);
+        inBurrow = false;
     }
 
-    private void setInBurrow(boolean b) {
-        this.inBurrow = b;
-    }
 
     @Override
     protected int energyCostPerStep() {
         return (int) (getAge()*0.1*random.nextInt(2,6));
+    }
+
+    @Override
+    public DisplayInformation getInformation() {
+        return new DisplayInformation(Color.orange, currentCarryTicks > 0 ? "fox-with-rabbit" : "fox");
     }
 }

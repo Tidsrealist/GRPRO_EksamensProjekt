@@ -30,11 +30,11 @@ public class WolfTest {
         w.setTile(l1, wolf);
         w.setTile(l2,r);
 
-        wolf.setHunger(30);
+        wolf.setEnergy(30);
         wolf.act(w);
 
         Map<Object, Location> entities = w.getEntities();
-        Assertions.assertTrue(wolf.getHunger() > 30);
+        Assertions.assertTrue(wolf.getEnergy() > 30);
         Assertions.assertFalse(entities.keySet().contains(r));
     }
 
@@ -51,8 +51,8 @@ public class WolfTest {
 
 
         for(int i = 0; i < 20; i++) {
-            w1.setHunger(100);
-            w2.setHunger(100);
+            w1.setEnergy(100);
+            w2.setEnergy(100);
             w.setDay();
 
             w1.act(w);
