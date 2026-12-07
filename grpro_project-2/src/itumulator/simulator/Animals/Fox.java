@@ -28,8 +28,7 @@ public class Fox extends Animal{
 
     @Override
     public void act(World world) {
-        // Som ulven: når ræven sover i hullet koster det ikke energi,
-        // men den bliver stadig ældre.
+        // as the wolf: sleeping in a burrow doesnt cost energy, but the fox still ages.
         if (inBurrow) {
             doAct(world);
             age();
@@ -40,13 +39,19 @@ public class Fox extends Animal{
 
     @Override
     protected void doAct(World world) {
-        if (world.isNight() && inBurrow) {
+        if (world.getCurrentTime()==9 && inBurrow) { //Leaves burrow before wolfs comes back
             leaveBurrow(world);
         }
 
-        if(world.isDay() && !inBurrow){
-
+        try {
+            if(world.isDay() && !inBurrow){
+                sleepInWolfBurrow(world);
+            }
+        } catch (NullPointerException e) {
+            System.out.println("Kan ikke finde wolfburrow");
+            return;
         }
+
 
         if (getEnergy() <= 0 || getAge() > maxAge) {
             die(world);
@@ -59,6 +64,21 @@ public class Fox extends Animal{
         if (getEnergy() < hungerThreshold  && findFood(world)) return;
 
         wander(world);
+    }
+
+    private void sleepInWolfBurrow(World world){
+        Location target = wolfBurrow.getLocation(world);
+
+        if (target == null){ //ingen wolf burrow...
+            return;
+        }
+        List<Location> emptyBesideBurrow = new ArrayList<>(world.getEmptySurroundingTiles(target));
+        if (!emptyBesideBurrow.isEmpty()) {
+            Location freeBesidesBurrow = emptyBesideBurrow.get(new Random().nextInt(emptyBesideBurrow.size()));
+            world.move(this, freeBesidesBurrow);
+        }
+        sleepingBurrow = target;
+        inBurrow = true;
     }
 
     private boolean findFood(World world) {

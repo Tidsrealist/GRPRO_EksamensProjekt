@@ -20,7 +20,7 @@ Pack pack;
 
     @Override
     public Location getLocation(World world) {
-        return null;
+        return world.getLocation(this);
     }
 
     public Pack getPack() {
