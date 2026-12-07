@@ -31,21 +31,18 @@ public class Rabbit extends Animal implements Actor {
 
     @Override
     protected void doAct(World world) {
-        if (world.isDay()) {
-            if (inBurrow) {
-                world.setTile(preferredBurrow.getLocation(world), this);
-                this.inBurrow = false;
+        if (world.isDay() && inBurrow) {
+            if (!leaveBurrow(world)) {
+                return; // no free tile right now, try again next tick
             }
         }
+
         if (world.isNight()) {
             if (!inBurrow) {
                 this.findBurrow(world);
-            } else {
-                if (preferredBurrow.getInhabitantAmount() > 1) {
-                    if (world.getCurrentTime() == 11) {
-                        preferredBurrow.procreate(world);
-                    }
-                }
+            } else if (preferredBurrow.getInhabitantAmount() > 1
+                    && world.getCurrentTime() == 11) {
+                preferredBurrow.procreate(world);
             }
         } else {
             world.setCurrentLocation(world.getLocation(this));
@@ -96,6 +93,29 @@ public class Rabbit extends Animal implements Actor {
             world.delete(world.getNonBlocking(world.getLocation(this)));
             super.increaseEnergy(20);
         }
+    }
+
+    // Places the rabbit back in the world. Returns false if there was no room.
+    private boolean leaveBurrow(World world) {
+        Location burrowLoc = preferredBurrow.getLocation(world);
+
+        Location target = null;
+        if (world.isTileEmpty(burrowLoc)) {
+            target = burrowLoc;
+        } else {
+            Set<Location> free = world.getEmptySurroundingTiles(burrowLoc);
+            if (!free.isEmpty()) {
+                target = free.iterator().next();
+            }
+        }
+
+        if (target == null) {
+            return false;
+        }
+
+        world.setTile(target, this);
+        this.inBurrow = false;
+        return true;
     }
 
     public void findBurrow(World world) {

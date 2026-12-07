@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="dbc814c5-40c4-4bb4-a4d6-58f3cafd8672" name="Changes" comment="Made a InputSelector Class, that moves the file selection from Main to its own class, less hard coded">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/Rabbit.class" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/Rabbit.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/Wolf.class" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/Wolf.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Rabbit.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Rabbit.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Wolf.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Wolf.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;Tidsrealist&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/Tidsrealist/GRPRO_EksamensProjekt.git&quot;,
+    &quot;accountId&quot;: &quot;889cb600-8475-4c8f-b213-040fb12f1ec5&quot;
+  }
+}</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/grpro_project-2/out/production/grpro_project-2/Main.class" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0308638372374488" />
+      <entry key="MS500" value="1.6331456412740093" />
+      <entry key="S2" value="2.445940151956602" />
+      <entry key="S5" value="2.7510166209253306" />
+      <entry key="S10" value="2.8703698885394413" />
+      <entry key="S30" value="2.958143843354566" />
+      <entry key="S60" value="3.2525632733945664" />
+      <entry key="M2" value="5.855449391437235" />
+      <entry key="M5" value="14.721283742919047" />
+      <entry key="M10" value="21.803911797086148" />
+      <entry key="M15" value="25.073094998904775" />
+      <entry key="M30" value="29.027945071636328" />
+      <entry key="H1" value="31.354791682377456" />
+      <entry key="H2" value="32.63201795448279" />
+      <entry key="H4" value="33.30382968805758" />
+      <entry key="D1" value="33.882201571823565" />
+      <entry key="W1" value="33.983127225612854" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="3.1120816491082895E-252" />
+      <entry key="S2" value="1.328197766744498E-63" />
+      <entry key="S5" value="7.068139270806012E-26" />
+      <entry key="S10" value="2.658597237417885E-13" />
+      <entry key="S30" value="6.430096880636906E-5" />
+      <entry key="S60" value="0.008018788487793074" />
+      <entry key="M2" value="0.08954827892806792" />
+      <entry key="M5" value="0.38413433120206086" />
+      <entry key="M10" value="0.6739666273802867" />
+      <entry key="M15" value="0.8726351637198676" />
+      <entry key="M30" value="1.2357788984262361" />
+      <entry key="H1" value="1.5426946539057107" />
+      <entry key="H2" value="1.7479682025507985" />
+      <entry key="H4" value="1.8674407244281084" />
+      <entry key="D1" value="1.9769316744091114" />
+      <entry key="W1" value="1.996679728133153" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.0092319232660574" />
+      <entry key="MS500" value="1.6240674618676405" />
+      <entry key="S2" value="2.4417692523941605" />
+      <entry key="S5" value="2.749047536494748" />
+      <entry key="S10" value="2.869325842725254" />
+      <entry key="S30" value="2.957842604287956" />
+      <entry key="S60" value="3.2601901516238456" />
+      <entry key="M2" value="5.943728430617068" />
+      <entry key="M5" value="15.103349265986374" />
+      <entry key="M10" value="22.476070347303605" />
+      <entry key="M15" value="25.94416787909006" />
+      <entry key="M30" value="30.262614056145175" />
+      <entry key="H1" value="32.89679166948301" />
+      <entry key="H2" value="34.37959197744294" />
+      <entry key="H4" value="35.17105967237245" />
+      <entry key="D1" value="35.85909603627172" />
+      <entry key="W1" value="35.9798015842518" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3M6RcPdcTP5irSwHKnmG3MEe2Pc" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "C:/Users/mathi/IdeaProjects/GRPRO_EksamensProjekt/src/Main.java",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "project.propCompiler"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="Main" type="Application" factoryName="Application">
+      <option name="MAIN_CLASS_NAME" value="Main" />
+      <module name="GRPRO_EksamensProjekt" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/grpro_project-2" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.200" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="dbc814c5-40c4-4bb4-a4d6-58f3cafd8672" name="Changes" comment="" />
+      <created>1794669109563</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794669109563</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Made a InputSelector Class, that moves the file selection from Main to its own class, less hard coded" />
+    <option name="LAST_COMMIT_MESSAGE" value="Made a InputSelector Class, that moves the file selection from Main to its own class, less hard coded" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/Main.java</url>
+          <line>10</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/GRPRO_EksamensProjekt$Main.exec" NAME="Main Coverage Results" MODIFIED="1796483422130" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="jacoco" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+  </component>
+</project>
