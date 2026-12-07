@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-// Ligger i samme package som Fox, så vi kan bruge protected setEnergy().
 class FoxSpriteTest {
 
     private World world;
