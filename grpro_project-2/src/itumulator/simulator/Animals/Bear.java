@@ -17,7 +17,7 @@ public class Bear extends Animal {
     public Bear(Location location){
         super(200);
         this.territory = location;
-        eatingTurn = false;
+        this.eatingTurn = false;
     }
 
     @Override
@@ -57,7 +57,7 @@ public class Bear extends Animal {
             territory = world.getLocation(this);
         }
 
-        if (super.getEnergy()<=0) {
+        if (getEnergy()<=0) {
             die(world);
             return;
         }

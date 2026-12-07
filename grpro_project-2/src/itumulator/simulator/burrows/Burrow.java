@@ -23,8 +23,16 @@ ArrayList<Rabbit> inhabitants = new ArrayList<>();
         inhabitants.add(rabbit);
     }
 
+    public void removeInhabitant(Rabbit rabbit){
+        inhabitants.remove(rabbit);
+    }
+
     public int getInhabitantAmount() {
         return inhabitants.size();
+    }
+
+    public List<Rabbit> getInhabitants(){
+        return inhabitants;
     }
 
     public void procreate(World world) {

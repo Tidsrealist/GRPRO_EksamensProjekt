@@ -11,12 +11,15 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-public class Rabbit extends Animal implements Actor {
+public class Rabbit extends Animal{
     Burrow preferredBurrow;
     boolean inBurrow;
 
+    int maxAge;
+
     public Rabbit() {
         super(100);
+        this.maxAge = 100;
     }
 
     @Override
@@ -52,7 +55,7 @@ public class Rabbit extends Animal implements Actor {
             }
             this.eat(world);
 
-            if (super.getAge() > 100) {
+            if (super.getAge() > maxAge) {
                 die(world);
                 return;
             }

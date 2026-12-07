@@ -96,4 +96,8 @@ public abstract class Animal implements Actor {
             world.setTile(l,new Carcass(false));
         }
     }
+
+    protected void dieWithoutCarcass(World world){
+        world.delete(this);
+    }
 }

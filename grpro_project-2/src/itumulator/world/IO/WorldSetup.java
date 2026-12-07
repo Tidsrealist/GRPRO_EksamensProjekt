@@ -35,6 +35,7 @@ public class WorldSetup {
         program.setDisplayInformation(Carcass.class, new DisplayInformation(Color.gray, "carcass"));
         program.setDisplayInformation(Fungi.class, new DisplayInformation(Color.gray, "fungi-small"));
         program.setDisplayInformation(SleepingBear.class, new DisplayInformation(Color.blue,"bear-sleeping"));
+        program.setDisplayInformation(Fox.class, new DisplayInformation(Color.orange, "fox"));
         return program;
     }
 
@@ -54,6 +55,7 @@ public class WorldSetup {
                     case "grass"   -> new Grass();
                     case "berry"   -> new BerryBush();
                     case "carcass" -> new Carcass(withFungi);
+                    case "fox"     -> new Fox();
                     default        -> null;
                 };
                 if (obj != null) place(world, obj, req.getLocation());
