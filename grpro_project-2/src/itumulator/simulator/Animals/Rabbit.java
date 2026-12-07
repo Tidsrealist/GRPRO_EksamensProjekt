@@ -85,7 +85,7 @@ public class Rabbit extends Animal{
 
     @Override
     protected int energyCostPerStep() {
-        return 2;
+        return (int) (getAge()*0.1*2);
     }
 
     public void eat(World world) {

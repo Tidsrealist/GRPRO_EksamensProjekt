@@ -13,6 +13,7 @@ public class Bear extends Animal {
     Location territory;
     boolean isAsleep;
     boolean eatingTurn;
+    Random random = new Random();
 
     public Bear(Location location){
         super(200);
@@ -144,8 +145,7 @@ public class Bear extends Animal {
 
     @Override
     protected int energyCostPerStep() {
-        Random random = new Random();
-        return random.nextInt(2, 6);
+        return (int) (getAge()*0.01*random.nextInt(2, 6));
     }
 
     @Override

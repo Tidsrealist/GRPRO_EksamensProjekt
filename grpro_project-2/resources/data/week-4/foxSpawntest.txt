@@ -1,0 +1,6 @@
+12
+rabbit 5
+grass 10
+berry 6
+wolf 2
+fox 3

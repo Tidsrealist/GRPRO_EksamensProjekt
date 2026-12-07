@@ -75,7 +75,7 @@ public class Wolf extends Animal {
 
     @Override
     protected int energyCostPerStep() {
-        return random.nextInt(4, 8);
+        return (int) (getAge()*0.1*random.nextInt(4, 8));
     }
 
     // Moves the wolf to an empty tile as long its withing packRadius
@@ -184,13 +184,10 @@ public class Wolf extends Animal {
 
         if (pack.getPackBurrow() != null) {
             Location burrowLoc = world.getLocation(pack.getPackBurrow());
-
-            if (!burrowLoc.equals(here)) {
-                if (world.getTile(burrowLoc) != null) {
-                    // Someone is standing on the burrow, try again next tick
-                    return;
-                }
-                world.move(this, burrowLoc);
+            List<Location> emptyBesideBurrow = new ArrayList<>(world.getEmptySurroundingTiles(burrowLoc));
+            if (!burrowLoc.equals(here) && !emptyBesideBurrow.isEmpty()) {
+                Location freeBesidesBurrow = emptyBesideBurrow.get(new Random().nextInt(emptyBesideBurrow.size()));
+                world.move(this, freeBesidesBurrow);
             }
         } else {
             deleteNonBlocking(world, here);

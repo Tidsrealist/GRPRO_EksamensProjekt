@@ -10,17 +10,19 @@ import java.util.*;
 
 public class Fox extends Animal{
     boolean inBurrow;
-    Random random;
+    private final Random random = new Random();
     Location sleepingBurrow;
     WolfBurrow wolfBurrow;
 
     int maxAge;
     int maxEnergy;
+    int hungerThreshold;
 
     public Fox() {
         super(150);
         this.maxAge = 150;
         this.maxEnergy = 150;
+        this.hungerThreshold = maxEnergy/4;
     }
 
 
@@ -42,6 +44,10 @@ public class Fox extends Animal{
             leaveBurrow(world);
         }
 
+        if(world.isDay() && !inBurrow){
+
+        }
+
         if (getEnergy() <= 0 || getAge() > maxAge) {
             die(world);
             return;
@@ -49,8 +55,17 @@ public class Fox extends Animal{
 
         world.setCurrentLocation(world.getLocation(this));
 
-        if(eatBerry(world)) {
-            return;}
+        if(eatBerry(world)) {return;}
+        if (getEnergy() < hungerThreshold  && findFood(world)) return;
+
+        wander(world);
+    }
+
+    private boolean findFood(World world) {
+        if(!(findNearestCarcass(world) ==null)){
+            super.eat(world);
+        }
+        return raidRabbitBurrow(world);
     }
 
     private boolean raidRabbitBurrow(World world){
@@ -115,6 +130,6 @@ public class Fox extends Animal{
 
     @Override
     protected int energyCostPerStep() {
-        return random.nextInt(2, 6);
+        return (int) (getAge()*0.1*random.nextInt(2,6));
     }
 }
