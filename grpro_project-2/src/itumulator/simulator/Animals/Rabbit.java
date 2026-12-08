@@ -10,20 +10,32 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-public class Rabbit extends Animal{
+/**
+ * Provides a rabbit within the world.
+ */
+public class Rabbit extends Animal {
     Burrow preferredBurrow;
     boolean inBurrow;
 
     int maxAge;
 
+    /**
+     * Initializes the rabbit, as well as its starting energy level and its maximum age.
+     */
     public Rabbit() {
         super(100);
         this.maxAge = 100;
     }
 
+    /**
+     * Calls {@link Animal#act(World)}, unless the rabbit is sleeping, then it will call {@link doAct(World)} directly,
+     * without draining energy from the rabbit.
+     *
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     @Override
     public void act(World world) {
-        if (inBurrow){
+        if (inBurrow) {
             doAct(world);
             age();
             return;
@@ -31,6 +43,19 @@ public class Rabbit extends Animal{
         super.act(world);
     }
 
+    /**
+     * The primary method that puts that decides and calls the actions the rabbit will take for a step.
+     * If it is daytime, and the rabbit is still asleep in its {@link Burrow}, it will wake up and leave, and stop.
+     * If it is nighttime, and the rabbit is not yet asleep, it will find or dig a {@link Burrow} and go to sleep.
+     * For the first tick of the night, while it sleeps, it will {@link Burrow#procreate(World)},
+     * if 2 or more rabbits are in the {@link Burrow}
+     * If its energy is 0 or below, it will {@link die(World)}
+     * It will attempt to {@link eat(World)}, only successful if standing on {@link Grass}
+     * If it has aged past the maxAge, it will {@link die(World)}
+     * If none of the above has called return, it will move to an empty, neighboring tile.
+     *
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     @Override
     protected void doAct(World world) {
         if (world.isDay() && inBurrow) {
@@ -63,6 +88,12 @@ public class Rabbit extends Animal{
         }
     }
 
+    /**
+     * Let's the Rabbit move to an empty, neighboring tile. If any of the neighboring tiles
+     * have {@link Grass}, it will be prioritized
+     *
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     public void move(World world) {
         Set<Location> neighbours = world.getEmptySurroundingTiles();
         if (neighbours.isEmpty()) {
@@ -82,11 +113,22 @@ public class Rabbit extends Animal{
         world.move(this, l);
     }
 
+    /**
+     * Provides the energy decreased for each step.
+     *
+     * @return the energy cost per step.
+     */
     @Override
     protected int energyCostPerStep() {
-        return (int) (getAge()*0.1*2);
+        return (int) (getAge() * 0.1 * 2);
     }
 
+    /**
+     * Checks the rabbit's location for {@link Grass}. If there is grass, it will be removed,
+     * and the Rabbit will regain energy
+     *
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     public void eat(World world) {
         world.setCurrentLocation(world.getLocation(this));
         Location l = world.getLocation(this);
@@ -121,15 +163,23 @@ public class Rabbit extends Animal{
         return true;
     }
 
+    /**
+     * Finds a burrow for the rabbit to sleep in.
+     * If the rabbit has a preferredBurrow, it will sleep there.
+     * If it does not, and there are other burrows, it will find an existing burrow, with less than 2 inhabitants
+       to sleep in.
+     * If there are no other available burrows, it will bury its own, at its location.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     public void findBurrow(World world) {
         if (world.isNight()) {
             Location l = world.getLocation(this);
-            if(preferredBurrow == null) {
+            if (preferredBurrow == null) {
                 Set<Location> holeSearch = world.getSurroundingTiles(l, 3);
-                for(Location location : holeSearch) {
+                for (Location location : holeSearch) {
                     Object hole = world.getNonBlocking(location);
                     if (hole instanceof Burrow) {
-                        if(((Burrow) hole).getInhabitantAmount() < 2) {
+                        if (((Burrow) hole).getInhabitantAmount() < 2) {
                             preferredBurrow = (Burrow) world.getNonBlocking(location);
                         }
                     }
@@ -157,6 +207,10 @@ public class Rabbit extends Animal{
         }
     }
 
+    /**
+     * Will find a pre-existing burrow for the rabbit to sleep in, that has less than 2 current inhabitants.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     public void assignFirstBurrow(World world) {
         if (world.getEntities().keySet().stream() //Checks if any burrows have been spawned.
                 .anyMatch(Burrow.class::isInstance)) {
@@ -168,6 +222,10 @@ public class Rabbit extends Animal{
         }
     }
 
+    /**
+     * sets the value of the inBurrow boolean, describing if a rabbit is in a burrow/sleeping, or not.
+     * @param b the boolean value it will be set to.
+     */
     public void setInBurrow(boolean b) {
         this.inBurrow = b;
     }
@@ -177,6 +235,10 @@ public class Rabbit extends Animal{
         return inBurrow;
     }
 
+    /**
+     * assigns a {@link Burrow} to be a rabbit's preferredBurrow.
+     * @param burrow that will be assigned.
+     */
     public void assignBurrow(Burrow burrow) {
         if (burrow == null) {
             return;
@@ -185,6 +247,11 @@ public class Rabbit extends Animal{
         burrow.addInhabitant(this);
     }
 
+    /**
+     * the rabbit "dies". It is removed from the map, and deleted from the entities list.
+     * A carcass is left behind. It is removed from the inhabitant list of it's preferred {@link Burrow}
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     public void die(World world) {
         if (preferredBurrow != null) {
             preferredBurrow.removeInhabitant(this);   // FIX: dead rabbits must not stay listed

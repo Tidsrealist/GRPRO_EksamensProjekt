@@ -9,16 +9,34 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
+/**
+ * The Animal class works as a superclass for all animals. It is not an object on its own, and only used for
+ * shared functions between the animals that are spawned into the world.
+ */
+
+
 public abstract class Animal implements Actor {
     protected int energy;
     protected int age;
     public Random random = new Random();
+
+    /**
+     * Initializes the most basic traits of the animal, it's energy level and it's age.
+     * @param startEnergy the energy level that it starts on. The higher the level, the longer before it needs to eat.
+     *                    ie. A bear has a higher startEnergy than a rabbit.
+     */
 
     protected Animal(int startEnergy){
         this.energy = startEnergy;
         this.age = 0;
     }
 
+    /**
+     * calls {@link age()} to increase the age of the animal by one.
+     * decreases the energy of the animal by the value returned by {@link energyCostPerStep()}
+     * calls {@link doAct(World)} in the subclass animal, executing its actions for the step.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     @Override
     public void act(World world) {
         age();
@@ -29,10 +47,21 @@ public abstract class Animal implements Actor {
     protected abstract void doAct(World world);
     protected abstract int energyCostPerStep();
 
+    /**
+     * Calculates the distance between 2 locations.
+     * @param a is one of the locations you wish to find the distance between.
+     * @param b is one of the locations you wish to find the distance between.
+     * @return the distance between a and b.
+     */
     public int distance(Location a, Location b) {
         return Math.max(Math.abs(a.getX() - b.getX()), Math.abs(a.getY() - b.getY()));
     }
 
+    /**
+     * Moves 1 step closer to the target object, instead of flying across the world.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @param target the target location that the Animal should move toward.
+     */
     public void stepToward(World world, Location target) {
         Location here = world.getLocation(this);
         world.setCurrentLocation(here);
@@ -49,18 +78,34 @@ public abstract class Animal implements Actor {
         world.move(this, best);
     }
 
+    /**
+     * Provides the age of the Animal.
+     * @return age of the Animal.
+     */
     public int getAge(){
         return this.age;
     }
 
+    /**
+     * increases the age of the Animal by 1.
+     */
     protected void age(){
         this.age = getAge()+1;
     }
 
+    /**
+     * sets the age of the Animal to a given value. Primarily used for testing.
+     * @param ageAmount the age that the Animal's age will be set to.
+     */
     protected void setAge(int ageAmount){
         this.age = ageAmount;
     }
 
+    /**
+     * provides the location of the {@link Carcass} closest to the animal.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @return Location of the {@link Carcass} or null if no Carcass is within a 3 tile radius.
+     */
     protected Location findNearestCarcass(World world){
         world.setCurrentLocation(world.getLocation(this));
         for (int i = 1; i <= 3; i++) {
@@ -74,6 +119,10 @@ public abstract class Animal implements Actor {
         return null;
     }
 
+    /**
+     * Eats an adjacent {@link Carcass}, if present. Increases energy by a set amount.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     protected void eat(World world){
         Location nearestCarcass = findNearestCarcass(world);
         if (nearestCarcass==null) return; //No carcasses nearby
@@ -91,21 +140,39 @@ public abstract class Animal implements Actor {
         }
     }
 
+    /**
+     * Provides the energy level of the Animal.
+     * @return energy level of the Animal.
+     */
     public int getEnergy(){
         return energy;
     }
 
+    /**
+     * Increases the energy level of an Animal by the given amount
+     * @param energy that the energy level will increase with.
+     */
     protected void increaseEnergy(int energy){
         this.energy = getEnergy()+energy;
     }
 
+    /**
+     * Sets the energy level to a given value. Primarily for testing purposes.
+     * @param energy level that will be set for the Animal.
+     */
     public void setEnergy(int energy){
         this.energy = energy;
     }
 
+    /**
+     * The Animal "Dies". It is removed from the world and deleted from the entities list.
+     * Places a {@link Carcass} in place of the Animal.
+     * If the Animal is a {@link Rabbit}, a {@link CarcassSmall} will be placed.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     protected void die(World world){
         Location l = world.getLocation(this);
-        world.delete(this);
+        world.delete(this); 
 
         //if this is an intance of a rabbit, make new small carcass, else make normal carcass.
         if(this instanceof Rabbit){
@@ -115,6 +182,11 @@ public abstract class Animal implements Actor {
         }
     }
 
+    /**
+     * The animal "Dies". It is removed from the world and deleted from the entities list.
+     * This method does not leave a carcass.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     protected void dieWithoutCarcass(World world){
         if (world.contains(this)) {   // guard: never delete the same object twice
             world.delete(this);

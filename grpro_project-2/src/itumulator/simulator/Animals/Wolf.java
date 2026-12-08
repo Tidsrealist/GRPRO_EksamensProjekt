@@ -7,6 +7,9 @@ import itumulator.world.World;
 import java.util.Collections;
 import java.util.*;
 
+/**
+ * Provides a wolf in the world.
+ */
 public class Wolf extends Animal {
     private static final int packRadius = 3;
     private static final int hungerThreshold = 50;
@@ -15,6 +18,10 @@ public class Wolf extends Animal {
     boolean inBurrow;
     private final Random random = new Random();
 
+    /**
+     * Initializes the wolf, as well as its startEnergy, the {@link Pack} it belongs to, and the inBurrow boolean.
+     * @param pack that the wolf will belong to.
+     */
     public Wolf(Pack pack) {
         super(100);
         this.pack = pack;
@@ -22,6 +29,10 @@ public class Wolf extends Animal {
         setInBurrow(false);
     }
 
+    /**
+     * Calls either {@link Animal#act(World)} or doAct(), depending on if the wolf is sleeping or not.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     @Override
     public void act(World world){
         //If the wolf is inside a burrow then we just go to the doAct method, where it keeps on looping until its day
@@ -34,6 +45,18 @@ public class Wolf extends Animal {
         super.act(world);
     }
 
+    /**
+     * The primary method that puts that decides and calls the actions the wolf will take for a step.
+     * If the wolf is in its burrow, and it's the first step of the night, the wolf will call {@link Pack#procreate(World)}
+     * If the wolf is in its burrow, and it's daytime, it will leave.
+     * If it's nighttime, the wolf will find the pack's burrow and sleep.
+     * If a rival (wolf from another pack) is nearby, it will fight and kill the rival wolf, and stop.
+     * If the wolf's energy is below the hunger_threshhold, and a hunt is successful, it will {@link eat(World)}.
+     * If the wolf's energy is 0 or below, it will {@link die(World)}.
+     * If the method has not yet called return, the wolf will move to a neighboring, empty tile, within 3 tiles of
+       the nearest pack member.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     @Override
     protected void doAct(World world) {
         // A wolf inside a burrow isn't in the world so to say,
@@ -73,6 +96,10 @@ public class Wolf extends Animal {
         moveTowardPack(world);
     }
 
+    /**
+     * Provides the energy decreased for each step, a random number between 4 and 8.
+     * @return the energy cost per step.
+     */
     @Override
     protected int energyCostPerStep() {
         return (int) (getAge()*0.1*random.nextInt(4, 8));
@@ -129,6 +156,11 @@ public class Wolf extends Animal {
         return null;
     }
 
+    /**
+     * Kills the rival wolf.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @param rival a wolf from another pack, that will be killed in the fight.
+     */
     private void fight(World world, Wolf rival) {
         Location myLocation = world.getLocation(this);
         Location rivalLocation = world.getLocation(rival);
@@ -139,6 +171,12 @@ public class Wolf extends Animal {
         rival.die(world);
     }
 
+    /**
+     * Initiates a hunt. Starts by searching for rabbits. If no rabbits are within range, it will search for a {@link Carcass}
+     * If there is a rabbit, it will move to it and eat it.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @return a boolean value, depending on if its a carcass or a rabbit. Affects {@link doAct(World)}
+     */
     private boolean hunt(World world) {
         world.setCurrentLocation(world.getLocation(this));
         Location l = findNearestPrey(world);
@@ -167,6 +205,11 @@ public class Wolf extends Animal {
         return true;
     }
 
+    /**
+     * Searches for prey {@link Rabbit} within the packRadius(3 tiles).
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @return the location of the prey. if none is found, return null.
+     */
     private Location findNearestPrey(World world) {
         world.setCurrentLocation(world.getLocation(this));
         for (int i = 1; i <= packRadius; i++) {
@@ -179,6 +222,10 @@ public class Wolf extends Animal {
         return null;
     }
 
+    /**
+     * Checks if any {@link WolfBurrow} is assigned to the pack. If not, it will dig one for the pack.
+     * @param world
+     */
     public void findBurrow(World world) {
         Location here = world.getLocation(this);
 
@@ -221,6 +268,11 @@ public class Wolf extends Animal {
         setInBurrow(false);
     }
 
+    /**
+     * deletes a nonblocking object from the location given.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @param l Location where a nonblocking object will be deleted.
+     */
     private void deleteNonBlocking(World world, Location l) {
         Object nonBlocking = world.getNonBlocking(l);
         if (nonBlocking != null) {
@@ -228,12 +280,20 @@ public class Wolf extends Animal {
         }
     }
 
+    /**
+     * The wolf "dies" and is removed from the pack. It is removed from the world and deleted from the entity list.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     @Override
     public void die(World world) {
         pack.remove(this);
         super.die(world);
     }
 
+    /**
+     * sets the boolean value of inBurrow.
+     * @param b the boolean value inBurrow will be set to.
+     */
     public void setInBurrow(boolean b) {
         this.inBurrow = b;
     }
