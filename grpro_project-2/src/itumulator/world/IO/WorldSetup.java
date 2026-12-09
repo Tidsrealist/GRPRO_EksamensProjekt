@@ -2,6 +2,7 @@ package itumulator.world.IO;
 
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
+import itumulator.simulator.Actor;
 import itumulator.simulator.Animals.*;
 import itumulator.simulator.burrows.Burrow;
 import itumulator.simulator.burrows.WolfBurrow;
@@ -18,9 +19,19 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * The WorldSetup takes the data gathered by the {@link InputParser} and turns it into the world described by the input file.
+ */
 public class WorldSetup {
   private final Random rand = new Random();
 
+    /**
+     *
+     * @param size of the world. It is a square, and the size is the length of one side.
+     * @param displaySize the size of the window displayed.
+     * @param delay between each step, in ms.
+     * @return the {@link Program} ready to be simulated.
+     */
     public Program programInit(int size, int displaySize, int delay){ //Program initializer
         Program program = new Program(size, displaySize,delay);
         program.setDisplayInformation(Grass.class, new DisplayInformation(Color.red, "grass"));
@@ -39,6 +50,11 @@ public class WorldSetup {
         return program;
     }
 
+    /**
+     * Goes through the list of {@link SpawnRequest} created by the {@link InputParser} and gets everything spawned into the world.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @param info the {@link WorldInfo} created by the {@link InputParser}
+     */
     public void worldBuilder(World world, WorldInfo info) {
         for (SpawnRequest req : info.getSpawns()) {
             Pack pack = req.getType().equals("wolf") ? new Pack() : null; // one pack per input line
@@ -63,7 +79,14 @@ public class WorldSetup {
         }
     }
 
-
+    /**
+     * Makes sure that a Blocking object {@link Actor} isn't placed on top of another.
+     * Makes sure that a {@link NonBlocking} object ins't placed on top of another.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @param obj The object being placed.
+     * @param loc The {@link Location} that will be checked for availability.
+     * @return a boolean value, describing if the object can be placed or not.
+     */
     private boolean canPlace(World world, Object obj, Location loc) {
         if (obj instanceof NonBlocking) {
             return !world.containsNonBlocking(loc);   // only one non-blocking per tile
@@ -71,6 +94,12 @@ public class WorldSetup {
         return world.isTileEmpty(loc);                // animals etc.
     }
 
+    /**
+     * Creates a list of all free {@link Location} in the world.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @param obj Object that will be placed.
+     * @return a list of all free {@link Location}
+     */
     private List<Location> findFreeLocations(World world, Object obj) {
         List<Location> free = new ArrayList<>();
         int size = world.getSize();
@@ -83,7 +112,13 @@ public class WorldSetup {
         return free;
     }
 
-
+    /**
+     * Places an object in the world, with a preferred {@link Location}.
+     * If the {@link Location} is unavailable, an alternative free one will be found.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @param obj the Object that will be placed.
+     * @param preferred {@link Location} to place the Object.
+     */
     private void place(World world, Object obj, Location preferred) {
         Location loc;
         if (preferred != null && canPlace(world, obj, preferred)) {

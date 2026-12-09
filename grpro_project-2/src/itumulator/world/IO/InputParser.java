@@ -1,6 +1,7 @@
 package itumulator.world.IO;
 
 import itumulator.simulator.*;
+import itumulator.simulator.Animals.Animal;
 import itumulator.world.Location;
 
 import java.io.File;
@@ -8,9 +9,19 @@ import java.io.FileNotFoundException;
 import java.util.Random;
 import java.util.*;
 
+/**
+ * InputParser reads the input files, and sends the spawn requests for different objects to the {@link WorldSetup}
+ */
 public class InputParser {
     private static final Random rand = new Random();
 
+    /**
+     * Starts by parsing the first integer, which defines the world size.
+     * Goes through line-by-line, and calls a {@link SpawnRequest} for each {@link Animal} that needs spawning.
+     * @param filePath to the input file.
+     * @return a complete {@link WorldInfo}, with int worldSize and spawns.
+     * @throws FileNotFoundException if the path doesn't lead to a valid file.
+     */
     public static WorldInfo fileHandler(String filePath) throws FileNotFoundException {
         List<SpawnRequest> spawns = new ArrayList<>(); // local, so every call starts fresh
 

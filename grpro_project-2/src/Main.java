@@ -10,6 +10,10 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Scanner;
 
+
+/**
+ * !! Please run this file to get the program started !!
+ */
 public class Main {
 
     public static void main(String[] args) throws IOException {

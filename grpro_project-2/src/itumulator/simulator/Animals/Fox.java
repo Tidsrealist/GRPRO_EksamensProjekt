@@ -11,6 +11,9 @@ import itumulator.executable.DynamicDisplayInformationProvider;
 import java.awt.Color;
 import java.util.*;
 
+/**
+ * Provides a fox. A nocturnal animal, that raids for {@link Rabbit} during the night, and sleeps in {@link WolfBurrow} in the day.
+ */
 public class Fox extends Animal implements DynamicDisplayInformationProvider{
     boolean inBurrow;
     private final Random random = new Random();
@@ -20,10 +23,17 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
     private static final int carryTicks = 5;   // how many ticks the fox shows the rabbit sprite
     private int currentCarryTicks = 0;
 
+    /**
+     * Creates a fox. Initializes it's startEnergy, maxAge, maxEnergy and hungerThreshold.
+     */
     public Fox() {
         super(150,150);
     }
 
+    /**
+     * Calls {@link doAct(World)}. If the fox is sleeping, it won't spend energy.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     @Override
     public void act(World world) {
         if (currentCarryTicks > 0) currentCarryTicks--;
@@ -36,6 +46,16 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         super.act(world);
     }
 
+    /**
+     * The primary method that decides and calls the actions the fox will take for a step.
+     * First checks, if it's active time. If yes, and in burrow, it will leave its Burrow and stop.
+     * If energy is below 0 or age over max, it will {@link die(World)}.
+     * If it is not time to be active, it will find a {@link WolfBurrow} and sleep for through the day.
+     * If there is a {@link BerryBush} near it, it will eat it and stop.
+     * If it is hungry, it will find food by raiding a {@link Burrow}, then stop.
+     * If not stopped earlier, it will wander to a neighboring, empty tile.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     @Override
     protected void doAct(World world) {
         boolean activeTime = world.isNight() || world.getCurrentTime() >= 9;
@@ -63,6 +83,10 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         wander(world);
     }
 
+    /**
+     * The Fox move to a {@link WolfBurrow}, enters for the day and sleeps.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     private void sleepInWolfBurrow(World world) {
         WolfBurrow den = findWolfBurrow(world);
         Location target;
@@ -80,6 +104,11 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         inBurrow = true;
     }
 
+    /**
+     * The Fox locates the nearest {@link WolfBurrow} it can sleep in through the day.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @return the nearest {@link WolfBurrow}. Null if no WolfBurrows are available.
+     */
     private WolfBurrow findWolfBurrow(World world) {
         Location here = world.getLocation(this);
         WolfBurrow best = null;
@@ -96,6 +125,12 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         return best; // null if no wolves have dug a burrow yet
     }
 
+    /**
+     * First, checks for nearby {@link Carcass} to eat.
+     * if none exist, it will raid a {@link Burrow}
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @return true if eating a carcass, or the value of {@link raidRabbitBurrow(World)}
+     */
     private boolean findFood(World world) {
         if(findNearestCarcass(world) !=null){
             super.eat(world);
@@ -113,6 +148,11 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         return result;
     }
 
+    /**
+     * Finds a nearby {@link Burrow} and snatches a {@link Rabbit} from it, carrying it in its mouth.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @return a boolean value, based on the success of the raid.
+     */
     private boolean raidRabbitBurrow(World world) {
         if (getEnergy() >= getMaxEnergy()) return false;
 
@@ -146,6 +186,11 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         return true;
     }
 
+    /**
+     * If next to a {@link BerryBush}, it will eat the berries.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @return a boolean value, describing the success of eating the berries.
+     */
     private boolean eatBerry(World world) {
         if (getEnergy() >= getMaxEnergy()) return false;
         world.setCurrentLocation(world.getLocation(this));
@@ -160,6 +205,10 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
     }
 
 
+    /**
+     * The fox leaves the {@link WolfBurrow} at night. If no free tiles are available, it will try again next step.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     private void leaveBurrow(World world) {
         Set<Location> free = world.getEmptySurroundingTiles(restSpot);
         Location exit;
@@ -174,11 +223,20 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         inBurrow = false;
     }
 
+    /**
+     * Provides the amount of energy decreased every step.
+     * @return an integer describing the energy cost per step, between 2 and 6.
+     */
     @Override
     protected int energyCostPerStep() {
         return (int) (getAge()*0.1*random.nextInt(2,6));
     }
 
+    /**
+     * After a {@link raidRabbitBurrow(World)}, the Fox will carry a {@link Rabbit} in its mouth for 5 steps.
+     * This changes the sprite accordingly.
+     * @return
+     */
     @Override
     public DisplayInformation getInformation() {
         return new DisplayInformation(Color.orange, currentCarryTicks > 0 ? "fox-with-rabbit" : "fox");
