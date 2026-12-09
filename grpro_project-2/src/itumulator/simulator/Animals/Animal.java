@@ -37,17 +37,32 @@ public abstract class Animal implements Actor {
         this.age = 0;
     }
 
+
+    // get methods
+
+    /**
+     * Provides the maxAge of the animal
+     */
     public int getMaxAge() {
         return maxAge;
     }
 
+    /**
+     * Provides the age of the Animal.
+     * @return age of the Animal.
+     */
+    public int getAge(){
+        return this.age;
+    }
+
+    /**
+     * Provides the maxEnergy the animal can have.
+     */
     public int  getMaxEnergy() {
         return maxEnergy;
     }
 
-    public int getHungerThreshold() {
-        return hungerThreshold;
-    }
+
 
     /**
      * Provides the energy level of the Animal.
@@ -55,6 +70,23 @@ public abstract class Animal implements Actor {
      */
     public int getEnergy(){
         return energy;
+    }
+
+    /**
+     * Returns the hungerThreshold of the animal
+     */
+    public int getHungerThreshold() {
+        return hungerThreshold;
+    }
+
+    // set methods
+
+    /**
+     * Manually set the hunger threshold, used in testing
+     * @param hungerThreshold the amount the hungerThreshold gets set to
+     */
+    public void setHungerThreshold(int hungerThreshold) {
+        this.hungerThreshold = hungerThreshold;
     }
 
     /**
@@ -74,12 +106,13 @@ public abstract class Animal implements Actor {
     }
 
     /**
-     * Provides the age of the Animal.
-     * @return age of the Animal.
+     * sets the age of the Animal to a given value. Primarily used for testing.
+     * @param ageAmount the age that the Animal's age will be set to.
      */
-    public int getAge(){
-        return this.age;
+    protected void setAge(int ageAmount){
+        this.age = ageAmount;
     }
+
 
     /**
      * increases the age of the Animal by 1.
@@ -88,13 +121,6 @@ public abstract class Animal implements Actor {
         this.age = getAge()+1;
     }
 
-    /**
-     * sets the age of the Animal to a given value. Primarily used for testing.
-     * @param ageAmount the age that the Animal's age will be set to.
-     */
-    protected void setAge(int ageAmount){
-        this.age = ageAmount;
-    }
 
 
     /**
