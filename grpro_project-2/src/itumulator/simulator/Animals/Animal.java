@@ -50,6 +50,54 @@ public abstract class Animal implements Actor {
     }
 
     /**
+     * Provides the energy level of the Animal.
+     * @return energy level of the Animal.
+     */
+    public int getEnergy(){
+        return energy;
+    }
+
+    /**
+     * Increases the energy level of an Animal by the given amount
+     * @param energy that the energy level will increase with.
+     */
+    protected void increaseEnergy(int energy){
+        this.energy = getEnergy()+energy;
+    }
+
+    /**
+     * Sets the energy level to a given value. Primarily for testing purposes.
+     * @param energy level that will be set for the Animal.
+     */
+    public void setEnergy(int energy){
+        this.energy = energy;
+    }
+
+    /**
+     * Provides the age of the Animal.
+     * @return age of the Animal.
+     */
+    public int getAge(){
+        return this.age;
+    }
+
+    /**
+     * increases the age of the Animal by 1.
+     */
+    protected void age(){
+        this.age = getAge()+1;
+    }
+
+    /**
+     * sets the age of the Animal to a given value. Primarily used for testing.
+     * @param ageAmount the age that the Animal's age will be set to.
+     */
+    protected void setAge(int ageAmount){
+        this.age = ageAmount;
+    }
+
+
+    /**
      * calls {@link age()} to increase the age of the animal by one.
      * decreases the energy of the animal by the value returned by {@link energyCostPerStep()}
      * calls {@link doAct(World)} in the subclass animal, executing its actions for the step.
@@ -109,29 +157,6 @@ public abstract class Animal implements Actor {
     }
 
     /**
-     * Provides the age of the Animal.
-     * @return age of the Animal.
-     */
-    public int getAge(){
-        return this.age;
-    }
-
-    /**
-     * increases the age of the Animal by 1.
-     */
-    protected void age(){
-        this.age = getAge()+1;
-    }
-
-    /**
-     * sets the age of the Animal to a given value. Primarily used for testing.
-     * @param ageAmount the age that the Animal's age will be set to.
-     */
-    protected void setAge(int ageAmount){
-        this.age = ageAmount;
-    }
-
-    /**
      * provides the location of the {@link Carcass} closest to the animal.
      * @param world providing details of the position on which the actor is currently located and much more.
      * @return Location of the {@link Carcass} or null if no Carcass is within a 3 tile radius.
@@ -170,29 +195,7 @@ public abstract class Animal implements Actor {
         }
     }
 
-    /**
-     * Provides the energy level of the Animal.
-     * @return energy level of the Animal.
-     */
-    public int getEnergy(){
-        return energy;
-    }
 
-    /**
-     * Increases the energy level of an Animal by the given amount
-     * @param energy that the energy level will increase with.
-     */
-    protected void increaseEnergy(int energy){
-        this.energy = getEnergy()+energy;
-    }
-
-    /**
-     * Sets the energy level to a given value. Primarily for testing purposes.
-     * @param energy level that will be set for the Animal.
-     */
-    public void setEnergy(int energy){
-        this.energy = energy;
-    }
 
     /**
      * The Animal "Dies". It is removed from the world and deleted from the entities list.
