@@ -95,7 +95,6 @@ public class Bear extends Animal {
         }
 
         if(deathCheck(world)){return;}
-        if (!world.isOnTile(this)) return;   // died this tick, nothing more to do
 
         if (getEnergy() < getHungerThreshold() && hunt(world)) {
             eat(world);

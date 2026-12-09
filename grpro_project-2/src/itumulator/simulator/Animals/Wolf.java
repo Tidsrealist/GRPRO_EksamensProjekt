@@ -88,7 +88,6 @@ public class Wolf extends Animal {
         }
 
         if(deathCheck(world)){return;}
-        if (!world.isOnTile(this)) return;   // died this tick, nothing more to do
 
         moveTowardPack(world);
     }
