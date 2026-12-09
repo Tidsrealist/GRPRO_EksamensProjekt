@@ -110,5 +110,4 @@ public class CarcassTest {
         wolf.die(world);
         assertInstanceOf(Carcass.class, world.getTile(loc));
     }
-
 }
