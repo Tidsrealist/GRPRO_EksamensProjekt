@@ -9,6 +9,7 @@ import itumulator.world.World;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import java.awt.Color;
+import java.sql.Array;
 import java.util.*;
 
 /**
@@ -22,6 +23,12 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
     private static final int carryTicks = 5;   // how many ticks the fox shows the rabbit sprite
     private int currentCarryTicks = 0;
 
+    private int currentBreedCooldownTicks = 0;
+
+    private static final double breedChance = 0.25; // chance per ticks when two foxes are next to eachother
+    private static final int breedCooldownTicks = 20; // ticks before a fox can breed again
+    private static final int breedEnergyCost = 30; // amount of energy a fox spends
+    private static final int minBreedAge = 10; // foxes that are too young cant breed
     /**
      * Creates a fox. Initializes it's startEnergy, maxAge, maxEnergy and hungerThreshold.
      */
@@ -36,6 +43,7 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
     @Override
     public void act(World world) {
         if (currentCarryTicks > 0) currentCarryTicks--;
+        if (currentBreedCooldownTicks > 0) currentBreedCooldownTicks--;
         // as the wolf: sleeping in a burrow doesnt cost energy, but the fox still ages.
         if (inBurrow) {
             doAct(world);
@@ -65,6 +73,8 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
             return;
         }
 
+
+
         world.setCurrentLocation(world.getLocation(this));
 
         if(deathCheck(world)){return;}
@@ -76,7 +86,54 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
 
         if (eatBerry(world)) return;
         if (getEnergy() < getHungerThreshold() && findFood(world)) return;
+        if (tryBreed(world)) return;
         wander(world);
+    }
+
+    /**
+     * If another fox is standing next to this one, there is a chance they breed.
+     * A cub is placed on a free tile next to this fox. Both parents spend energy
+     * and must wait before breeding again.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @return true if a cub was born.
+     */
+    private boolean tryBreed(World world) {
+        if (!canBreed()) {return false;}
+
+        Location here = world.getLocation(this);
+        world.setCurrentLocation(here);
+
+        Fox partner = null;
+        for (Location l : world.getSurroundingTiles()){ //Checks surroundingTiles for a fox that can breed.
+            if (world.getTile(l) instanceof Fox other && other != this && other.canBreed()){
+                partner = other;
+                break;
+            }
+        }
+
+        if (partner == null){return false;} //if there isn't another fox around the fox then it cant breed and we return false
+        if (random.nextDouble() >= breedChance) {return false;}
+
+        //checks if there is an empty tile that the new fox can spawn on, if not return false.
+        Set<Location> freeTiles = world.getSurroundingTiles(here);
+        if(freeTiles.isEmpty()){return false;}
+        Location spawn = new ArrayList<>(freeTiles).get(random.nextInt(freeTiles.size()));
+        world.setTile(spawn, new Fox());
+
+        //Sets the energy and breeding cooldown for this fox and the partner fox
+        setEnergy(getEnergy() - breedEnergyCost);
+        partner.setEnergy(getEnergy()-breedEnergyCost);
+        currentBreedCooldownTicks = breedCooldownTicks;
+        partner.currentBreedCooldownTicks = breedCooldownTicks;
+        return true;
+    }
+
+    /**
+     * Check if a fox can breed, it can breed if the cooldown is 0, its above or at the minimum breeding age and it has enough energy.
+     * @return true if all conditions are met
+     */
+    private boolean canBreed(){
+        return currentBreedCooldownTicks == 0 && getAge() >= minBreedAge && getEnergy()>getHungerThreshold()-breedEnergyCost;
     }
 
     /**
