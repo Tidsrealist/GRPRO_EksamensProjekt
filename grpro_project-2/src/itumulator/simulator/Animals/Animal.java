@@ -25,8 +25,8 @@ public abstract class Animal implements Actor {
 
     /**
      * Initializes the most basic traits of the animal, it's energy level and it's age.
-     * @param startEnergy the energy level that it starts on. The higher the level, the longer before it needs to eat.
-     *                    ie. A bear has a higher startEnergy than a rabbit.
+     * @param startEnergy the energy level that it starts on. The higher the level, the longer before it needs to eat. ie. A bear has a higher startEnergy than a rabbit.
+     * @param maxAge the max age that the animal can live to.
      */
 
     protected Animal(int startEnergy, int maxAge) {
@@ -37,17 +37,94 @@ public abstract class Animal implements Actor {
         this.age = 0;
     }
 
+
+    // get methods
+
+    /**
+     * Provides the maxAge of the animal
+     */
     public int getMaxAge() {
         return maxAge;
     }
 
+    /**
+     * Provides the age of the Animal.
+     * @return age of the Animal.
+     */
+    public int getAge(){
+        return this.age;
+    }
+
+    /**
+     * Provides the maxEnergy the animal can have.
+     */
     public int  getMaxEnergy() {
         return maxEnergy;
     }
 
+
+
+    /**
+     * Provides the energy level of the Animal.
+     * @return energy level of the Animal.
+     */
+    public int getEnergy(){
+        return energy;
+    }
+
+    /**
+     * Returns the hungerThreshold of the animal
+     */
     public int getHungerThreshold() {
         return hungerThreshold;
     }
+
+    // set methods
+
+    /**
+     * Manually set the hunger threshold, used in testing
+     * @param hungerThreshold the amount the hungerThreshold gets set to
+     */
+    public void setHungerThreshold(int hungerThreshold) {
+        this.hungerThreshold = hungerThreshold;
+    }
+
+
+
+    /**
+     * Sets the energy level to a given value. Primarily for testing purposes.
+     * @param energy level that will be set for the Animal.
+     */
+    public void setEnergy(int energy){
+        this.energy = energy;
+    }
+
+    /**
+     * sets the age of the Animal to a given value. Primarily used for testing.
+     * @param ageAmount the age that the Animal's age will be set to.
+     */
+    protected void setAge(int ageAmount){
+        this.age = ageAmount;
+    }
+
+
+    // Increase methods
+
+    /**
+     * increases the age of the Animal by 1.
+     */
+    protected void age(){
+        this.age = getAge()+1;
+    }
+
+    /**
+     * Increases the energy level of an Animal by the given amount
+     * @param energy that the energy level will increase with.
+     */
+    protected void increaseEnergy(int energy){
+        this.energy = getEnergy()+energy;
+    }
+
 
     /**
      * calls {@link age()} to increase the age of the animal by one.
@@ -109,29 +186,6 @@ public abstract class Animal implements Actor {
     }
 
     /**
-     * Provides the age of the Animal.
-     * @return age of the Animal.
-     */
-    public int getAge(){
-        return this.age;
-    }
-
-    /**
-     * increases the age of the Animal by 1.
-     */
-    protected void age(){
-        this.age = getAge()+1;
-    }
-
-    /**
-     * sets the age of the Animal to a given value. Primarily used for testing.
-     * @param ageAmount the age that the Animal's age will be set to.
-     */
-    protected void setAge(int ageAmount){
-        this.age = ageAmount;
-    }
-
-    /**
      * provides the location of the {@link Carcass} closest to the animal.
      * @param world providing details of the position on which the actor is currently located and much more.
      * @return Location of the {@link Carcass} or null if no Carcass is within a 3 tile radius.
@@ -170,29 +224,7 @@ public abstract class Animal implements Actor {
         }
     }
 
-    /**
-     * Provides the energy level of the Animal.
-     * @return energy level of the Animal.
-     */
-    public int getEnergy(){
-        return energy;
-    }
 
-    /**
-     * Increases the energy level of an Animal by the given amount
-     * @param energy that the energy level will increase with.
-     */
-    protected void increaseEnergy(int energy){
-        this.energy = getEnergy()+energy;
-    }
-
-    /**
-     * Sets the energy level to a given value. Primarily for testing purposes.
-     * @param energy level that will be set for the Animal.
-     */
-    public void setEnergy(int energy){
-        this.energy = energy;
-    }
 
     /**
      * The Animal "Dies". It is removed from the world and deleted from the entities list.
