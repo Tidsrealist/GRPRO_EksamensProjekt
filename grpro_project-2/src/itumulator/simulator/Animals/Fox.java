@@ -17,19 +17,11 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
     Location restSpot;
     WolfBurrow wolfBurrow;
 
-    int maxAge;
-    int maxEnergy;
-    int hungerThreshold;
     private static final int carryTicks = 5;   // how many ticks the fox shows the rabbit sprite
     private int currentCarryTicks = 0;
 
     public Fox() {
-        super(150);
-        this.maxAge = 150;
-        this.maxEnergy = 150;
-        this.hungerThreshold = maxEnergy;// /2 Divider med 2 efter du har testet
-
-        setEnergy(100);   // kun til test: starter under tærsklen
+        super(150,150);
     }
 
     @Override
@@ -56,7 +48,7 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
 
         world.setCurrentLocation(world.getLocation(this));
 
-        if (getEnergy() <= 0 || getAge() > maxAge) {
+        if (getEnergy() <= 0 || getAge() > getMaxAge()) {
             die(world);
             return;
         }
@@ -67,7 +59,7 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         }
 
         if (eatBerry(world)) return;
-        if (getEnergy() < hungerThreshold && findFood(world)) return;
+        if (getEnergy() < getHungerThreshold() && findFood(world)) return;
         wander(world);
     }
 
@@ -122,7 +114,7 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
     }
 
     private boolean raidRabbitBurrow(World world) {
-        if (getEnergy() >= maxEnergy) return false;
+        if (getEnergy() >= getMaxEnergy()) return false;
 
         Location here = world.getLocation(this);
         Burrow target = null;
@@ -149,13 +141,13 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         Rabbit prey = rabbits.get(random.nextInt(rabbits.size()));
         target.removeInhabitant(prey);
         prey.dieWithoutCarcass(world);
-        setEnergy(getEnergy() + maxEnergy / 4);
+        setEnergy(getEnergy() + getMaxEnergy() / 4);
         currentCarryTicks = carryTicks;                  // switches the sprite
         return true;
     }
 
     private boolean eatBerry(World world) {
-        if (getEnergy() >= maxEnergy) return false;
+        if (getEnergy() >= getMaxEnergy()) return false;
         world.setCurrentLocation(world.getLocation(this));
         for (Location l : world.getSurroundingTiles()) {
             if (world.getTile(l) instanceof BerryBush bush) {
@@ -167,12 +159,6 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         return false;
     }
 
-    private void wander(World world) {
-        world.setCurrentLocation(world.getLocation(this));
-        Set<Location> free = world.getEmptySurroundingTiles();
-        if (free.isEmpty()) return;
-        world.move(this, new ArrayList<>(free).get(random.nextInt(free.size())));
-    }
 
     private void leaveBurrow(World world) {
         Set<Location> free = world.getEmptySurroundingTiles(restSpot);

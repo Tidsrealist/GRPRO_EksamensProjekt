@@ -12,7 +12,6 @@ import java.util.*;
  */
 public class Wolf extends Animal {
     private static final int packRadius = 3;
-    private static final int hungerThreshold = 50;
 
     final Pack pack;
     boolean inBurrow;
@@ -23,7 +22,7 @@ public class Wolf extends Animal {
      * @param pack that the wolf will belong to.
      */
     public Wolf(Pack pack) {
-        super(100);
+        super(100,150);
         this.pack = pack;
         pack.join(this);
         setInBurrow(false);
@@ -84,11 +83,11 @@ public class Wolf extends Animal {
             return;
         }
 
-        if (super.getEnergy() < hungerThreshold && hunt(world)) {
-            super.eat(world);
+        if (getEnergy() < getHungerThreshold() && hunt(world)) {
+            eat(world);
         }
 
-        if(super.getEnergy()<=0){
+        if(getEnergy()<=0 || getAge() >= getMaxAge()){
             die(world);
             return;
         }
@@ -118,8 +117,7 @@ public class Wolf extends Animal {
 
 
         if (nearestPackMate == null) {
-            List<Location> list = new ArrayList<>(neighbours);
-            world.move(this, list.get(random.nextInt(list.size())));
+            wander(world);
             return;
         }
 
@@ -183,7 +181,7 @@ public class Wolf extends Animal {
         if (l == null) {
             return false; // no rabbits nearby
         }
-        if(super.findNearestCarcass(world)!=null){
+        if(findNearestCarcass(world)!=null){
             return true;
         }
 

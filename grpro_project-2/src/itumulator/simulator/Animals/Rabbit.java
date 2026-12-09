@@ -17,14 +17,11 @@ public class Rabbit extends Animal {
     Burrow preferredBurrow;
     boolean inBurrow;
 
-    int maxAge;
-
     /**
      * Initializes the rabbit, as well as its starting energy level and its maximum age.
      */
     public Rabbit() {
-        super(100);
-        this.maxAge = 100;
+        super(100,100);
     }
 
     /**
@@ -73,16 +70,11 @@ public class Rabbit extends Animal {
             }
         } else {
             world.setCurrentLocation(world.getLocation(this));
-            if (super.getEnergy() == 0) {
+            if (getEnergy() == 0 || getAge() >= getMaxAge()) {
                 die(world);
                 return;
             }
             this.eat(world);
-
-            if (super.getAge() > maxAge) {
-                die(world);
-                return;
-            }
 
             move(world);
         }
@@ -99,7 +91,7 @@ public class Rabbit extends Animal {
         if (neighbours.isEmpty()) {
             return;
         }
-        if (super.getEnergy() < 50) {
+        if (getEnergy() < getHungerThreshold()) {
             for (Location l : neighbours) {
                 if (world.getNonBlocking(l) instanceof Grass) { //If a rabbit's energy falls below 50, it will prioritize nearby grass over empty tiles
                     world.move(this, l);
@@ -107,10 +99,7 @@ public class Rabbit extends Animal {
                 }
             }
         }
-        List<Location> list = new ArrayList<>(neighbours);
-        Random random = new Random();
-        Location l = list.get(random.nextInt(list.size()));
-        world.move(this, l);
+        wander(world);
     }
 
     /**
@@ -135,7 +124,7 @@ public class Rabbit extends Animal {
 
         if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted. and hunger will go up
             world.delete(world.getNonBlocking(world.getLocation(this)));
-            super.increaseEnergy(20);
+            increaseEnergy(20);
         }
     }
 

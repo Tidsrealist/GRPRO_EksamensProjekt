@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="dbc814c5-40c4-4bb4-a4d6-58f3cafd8672" name="Changes" comment="Made a InputSelector Class, that moves the file selection from Main to its own class, less hard coded">
+    <list default="true" id="dbc814c5-40c4-4bb4-a4d6-58f3cafd8672" name="Changes" comment="Added LeaveBurrow for rabbit and wolf.&#10;Places the rabbit back in the world. Returns false if there was no room.&#10;Places the wolf on an empty tile surrounding the burrow, so the burrow doesn't get overwritten.">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/Rabbit.class" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/Rabbit.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/Wolf.class" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/Wolf.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Animal.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Animal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Bear.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Bear.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Fox.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Fox.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Rabbit.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Rabbit.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Wolf.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Wolf.java" afterDir="false" />
     </list>
@@ -45,61 +46,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0308638372374488" />
-      <entry key="MS500" value="1.6331456412740093" />
-      <entry key="S2" value="2.445940151956602" />
-      <entry key="S5" value="2.7510166209253306" />
-      <entry key="S10" value="2.8703698885394413" />
-      <entry key="S30" value="2.958143843354566" />
-      <entry key="S60" value="3.2525632733945664" />
-      <entry key="M2" value="5.855449391437235" />
-      <entry key="M5" value="14.721283742919047" />
-      <entry key="M10" value="21.803911797086148" />
-      <entry key="M15" value="25.073094998904775" />
-      <entry key="M30" value="29.027945071636328" />
-      <entry key="H1" value="31.354791682377456" />
-      <entry key="H2" value="32.63201795448279" />
-      <entry key="H4" value="33.30382968805758" />
-      <entry key="D1" value="33.882201571823565" />
-      <entry key="W1" value="33.983127225612854" />
+      <entry key="MS100" value="3.7402563126527275E-12" />
+      <entry key="MS500" value="0.005182988830457661" />
+      <entry key="S2" value="0.2683150715983633" />
+      <entry key="S5" value="0.5908238622107984" />
+      <entry key="S10" value="0.7686506763223451" />
+      <entry key="S30" value="0.9160299840155085" />
+      <entry key="S60" value="0.9577988673587804" />
+      <entry key="M2" value="1.1154353745478134" />
+      <entry key="M5" value="5.075581564226669" />
+      <entry key="M10" value="15.585262171371548" />
+      <entry key="M15" value="24.832873381691883" />
+      <entry key="M30" value="42.86391088968504" />
+      <entry key="H1" value="58.661193492665205" />
+      <entry key="H2" value="69.46882273189748" />
+      <entry key="H4" value="75.84718084317888" />
+      <entry key="D1" value="81.74952054389624" />
+      <entry key="W1" value="82.81986730847976" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.1120816491082895E-252" />
-      <entry key="S2" value="1.328197766744498E-63" />
-      <entry key="S5" value="7.068139270806012E-26" />
-      <entry key="S10" value="2.658597237417885E-13" />
-      <entry key="S30" value="6.430096880636906E-5" />
-      <entry key="S60" value="0.008018788487793074" />
-      <entry key="M2" value="0.08954827892806792" />
-      <entry key="M5" value="0.38413433120206086" />
-      <entry key="M10" value="0.6739666273802867" />
-      <entry key="M15" value="0.8726351637198676" />
-      <entry key="M30" value="1.2357788984262361" />
-      <entry key="H1" value="1.5426946539057107" />
-      <entry key="H2" value="1.7479682025507985" />
-      <entry key="H4" value="1.8674407244281084" />
-      <entry key="D1" value="1.9769316744091114" />
-      <entry key="W1" value="1.996679728133153" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000012311286264" />
+      <entry key="S5" value="1.0062965575320395" />
+      <entry key="S10" value="1.111407104363106" />
+      <entry key="S30" value="1.7889784524077315" />
+      <entry key="S60" value="2.5109485320137255" />
+      <entry key="M2" value="3.645446950729545" />
+      <entry key="M5" value="7.1498217016526" />
+      <entry key="M10" value="11.81176125576313" />
+      <entry key="M15" value="14.69816907084264" />
+      <entry key="M30" value="18.94369699587323" />
+      <entry key="H1" value="21.940857034623075" />
+      <entry key="H2" value="23.798252614986755" />
+      <entry key="H4" value="24.8492707921151" />
+      <entry key="D1" value="25.80058753420038" />
+      <entry key="W1" value="25.971315686883173" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0092319232660574" />
-      <entry key="MS500" value="1.6240674618676405" />
-      <entry key="S2" value="2.4417692523941605" />
-      <entry key="S5" value="2.749047536494748" />
-      <entry key="S10" value="2.869325842725254" />
-      <entry key="S30" value="2.957842604287956" />
-      <entry key="S60" value="3.2601901516238456" />
-      <entry key="M2" value="5.943728430617068" />
-      <entry key="M5" value="15.103349265986374" />
-      <entry key="M10" value="22.476070347303605" />
-      <entry key="M15" value="25.94416787909006" />
-      <entry key="M30" value="30.262614056145175" />
-      <entry key="H1" value="32.89679166948301" />
-      <entry key="H2" value="34.37959197744294" />
-      <entry key="H4" value="35.17105967237245" />
-      <entry key="D1" value="35.85909603627172" />
-      <entry key="W1" value="35.9798015842518" />
+      <entry key="MS100" value="4.1944168306782775E-10" />
+      <entry key="MS500" value="0.01814657238646393" />
+      <entry key="S2" value="0.6034193274927863" />
+      <entry key="S5" value="1.2412389827761168" />
+      <entry key="S10" value="1.6727900758847518" />
+      <entry key="S30" value="2.6087917769619153" />
+      <entry key="S60" value="3.4072660987045524" />
+      <entry key="M2" value="4.718915309678233" />
+      <entry key="M5" value="12.191434212368732" />
+      <entry key="M10" value="27.367117049623552" />
+      <entry key="M15" value="39.50555609489529" />
+      <entry key="M30" value="61.79071365497605" />
+      <entry key="H1" value="80.59212801005054" />
+      <entry key="H2" value="93.26165690957747" />
+      <entry key="H4" value="100.69361322522893" />
+      <entry key="D1" value="107.54961554412019" />
+      <entry key="W1" value="108.7911121346943" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -111,24 +112,24 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.Main.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "kotlin-language-version-configured": "true",
-    "nodejs_package_manager_path": "npm",
-    "onboarding.tips.debug.path": "C:/Users/mathi/IdeaProjects/GRPRO_EksamensProjekt/src/Main.java",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "project.propCompiler"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/mathi/IdeaProjects/GRPRO_EksamensProjekt/src/Main.java&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;project.propCompiler&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="Main" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="Main" />
@@ -161,7 +162,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Made a InputSelector Class, that moves the file selection from Main to its own class, less hard coded" />
-    <option name="LAST_COMMIT_MESSAGE" value="Made a InputSelector Class, that moves the file selection from Main to its own class, less hard coded" />
+    <MESSAGE value="Added LeaveBurrow for rabbit and wolf.&#10;Places the rabbit back in the world. Returns false if there was no room.&#10;Places the wolf on an empty tile surrounding the burrow, so the burrow doesn't get overwritten." />
+    <option name="LAST_COMMIT_MESSAGE" value="Added LeaveBurrow for rabbit and wolf.&#10;Places the rabbit back in the world. Returns false if there was no room.&#10;Places the wolf on an empty tile surrounding the burrow, so the burrow doesn't get overwritten." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

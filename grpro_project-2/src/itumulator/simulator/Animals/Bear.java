@@ -24,7 +24,7 @@ public class Bear extends Animal {
      * @param location of the center of the bear's territory.
      */
     public Bear(Location location) {
-        super(200);
+        super(200,250);
         this.territory = location;
         this.eatingTurn = false;
     }
@@ -94,15 +94,15 @@ public class Bear extends Animal {
             territory = world.getLocation(this);
         }
 
-        if (getEnergy() <= 0) {
+        if (getEnergy() <= 0 || getAge()>=getMaxAge()) { //If energy is below or at zero, then the bear dies, or if its age is bigger or at its maxAge
             die(world);
             return;
         }
-        if (super.getEnergy() < 100 && hunt(world)) {
-            super.eat(world);
+        if (getEnergy() < getHungerThreshold() && hunt(world)) {
+            eat(world);
             return;
         }
-        ;
+
         if (moveToBerry(world)) return;
         move(world);
     }
@@ -148,7 +148,7 @@ public class Bear extends Animal {
         world.setCurrentLocation(world.getLocation(this));
         Location preyLoc = findNearestPrey(world);
         if (preyLoc == null) return false;
-        if (super.findNearestCarcass(world) != null) {
+        if (findNearestCarcass(world) != null) {
             return true;
         }
 
@@ -196,7 +196,7 @@ public class Bear extends Animal {
         for (Location l : world.getSurroundingTiles()) {
             if (world.getTile(l) instanceof BerryBush bush) {
                 bush.eaten(world);
-                super.increaseEnergy(20);
+                increaseEnergy(20);
                 return true;
             }
         }

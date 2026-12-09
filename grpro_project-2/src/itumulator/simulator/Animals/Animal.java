@@ -18,6 +18,9 @@ import java.util.Set;
 public abstract class Animal implements Actor {
     protected int energy;
     protected int age;
+    protected int maxAge;
+    protected int maxEnergy;
+    protected int hungerThreshold;
     public Random random = new Random();
 
     /**
@@ -26,9 +29,24 @@ public abstract class Animal implements Actor {
      *                    ie. A bear has a higher startEnergy than a rabbit.
      */
 
-    protected Animal(int startEnergy){
+    protected Animal(int startEnergy, int maxAge) {
         this.energy = startEnergy;
+        this.maxAge = maxAge;
+        this.maxEnergy = startEnergy;
+        this.hungerThreshold = startEnergy/2;
         this.age = 0;
+    }
+
+    public int getMaxAge() {
+        return maxAge;
+    }
+
+    public int  getMaxEnergy() {
+        return maxEnergy;
+    }
+
+    public int getHungerThreshold() {
+        return hungerThreshold;
     }
 
     /**
@@ -76,6 +94,18 @@ public abstract class Animal implements Actor {
         }
         if (best == null) best = new ArrayList<>(free).get(random.nextInt(free.size()));
         world.move(this, best);
+    }
+
+    /**
+     * Animal gets the empty surrounding tiles og its object, and picks a random tile to move to.
+     * If there isn't a random
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
+    public void wander(World world) {
+        world.setCurrentLocation(world.getLocation(this));
+        Set<Location> free = world.getEmptySurroundingTiles();
+        if (free.isEmpty()) return;
+        world.move(this, new ArrayList<>(free).get(random.nextInt(free.size())));
     }
 
     /**
