@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class FoxSpriteTest {
+public class FoxTest {
 
     private World world;
     private Fox fox;
