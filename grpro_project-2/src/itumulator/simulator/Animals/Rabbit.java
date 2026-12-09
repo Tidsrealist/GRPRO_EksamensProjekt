@@ -70,10 +70,7 @@ public class Rabbit extends Animal {
             }
         } else {
             world.setCurrentLocation(world.getLocation(this));
-            if (getEnergy() == 0 || getAge() >= getMaxAge()) {
-                die(world);
-                return;
-            }
+            deathCheck(world);
             this.eat(world);
 
             move(world);

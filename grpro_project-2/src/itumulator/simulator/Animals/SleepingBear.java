@@ -15,7 +15,7 @@ public class SleepingBear extends Animal {
      * @param original bear that will return once it becomes daytime.
      */
     public SleepingBear(Bear original) {
-        super(100);
+        super(100,250);
         this.original = original;
     }
 

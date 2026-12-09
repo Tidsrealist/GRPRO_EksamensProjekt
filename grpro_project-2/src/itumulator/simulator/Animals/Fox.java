@@ -15,7 +15,6 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
     boolean inBurrow;
     private final Random random = new Random();
     Location restSpot;
-    WolfBurrow wolfBurrow;
 
     private static final int carryTicks = 5;   // how many ticks the fox shows the rabbit sprite
     private int currentCarryTicks = 0;
@@ -48,10 +47,7 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
 
         world.setCurrentLocation(world.getLocation(this));
 
-        if (getEnergy() <= 0 || getAge() > getMaxAge()) {
-            die(world);
-            return;
-        }
+        deathCheck(world);
 
         if (!activeTime) {
             sleepInWolfBurrow(world);
@@ -85,15 +81,16 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         WolfBurrow best = null;
         int bestDist = Integer.MAX_VALUE;
         for (Object o : world.getEntities().keySet()) {
-            if (o instanceof WolfBurrow wb) {
+            if (o instanceof WolfBurrow wb && world.isOnTile(wb)) {   // skip burrows not on the map
                 Location l = world.getLocation(wb);
-                int d = distance(here,l);
+                int d = distance(here, l);
                 if (d < bestDist) {
-                    bestDist = d; best = wb;
+                    bestDist = d;
+                    best = wb;
                 }
             }
         }
-        return best; // null if no wolves have dug a burrow yet
+        return best;
     }
 
     private boolean findFood(World world) {

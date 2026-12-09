@@ -91,6 +91,7 @@ public abstract class Animal implements Actor {
 
 
 
+
     /**
      * Sets the energy level to a given value. Primarily for testing purposes.
      * @param energy level that will be set for the Animal.
@@ -125,6 +126,16 @@ public abstract class Animal implements Actor {
         this.energy = getEnergy()+energy;
     }
 
+
+    /**
+     * checks if the animal has run out of stamina or is at its maxAge, if so then the animal dies.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
+    public void deathCheck(World world) {
+        if(getEnergy() <= 0 || getAge()>=getMaxAge()){
+            this.die(world);
+        }
+    }
 
     /**
      * calls {@link age()} to increase the age of the animal by one.

@@ -94,10 +94,8 @@ public class Bear extends Animal {
             territory = world.getLocation(this);
         }
 
-        if (getEnergy() <= 0 || getAge()>=getMaxAge()) { //If energy is below or at zero, then the bear dies, or if its age is bigger or at its maxAge
-            die(world);
-            return;
-        }
+        deathCheck(world);
+
         if (getEnergy() < getHungerThreshold() && hunt(world)) {
             eat(world);
             return;

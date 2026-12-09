@@ -87,10 +87,7 @@ public class Wolf extends Animal {
             eat(world);
         }
 
-        if(getEnergy()<=0 || getAge() >= getMaxAge()){
-            die(world);
-            return;
-        }
+        deathCheck(world);
 
         moveTowardPack(world);
     }
