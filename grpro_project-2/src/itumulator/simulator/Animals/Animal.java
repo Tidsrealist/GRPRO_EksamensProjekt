@@ -131,10 +131,12 @@ public abstract class Animal implements Actor {
      * checks if the animal has run out of stamina or is at its maxAge, if so then the animal dies.
      * @param world providing details of the position on which the actor is currently located and much more.
      */
-    public void deathCheck(World world) {
+    public boolean deathCheck(World world) {
         if(getEnergy() <= 0 || getAge()>=getMaxAge()){
             this.die(world);
+            return true;
         }
+        return false;
     }
 
     /**

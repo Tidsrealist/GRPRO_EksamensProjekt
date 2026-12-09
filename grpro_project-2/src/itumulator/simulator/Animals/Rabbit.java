@@ -70,7 +70,8 @@ public class Rabbit extends Animal {
             }
         } else {
             world.setCurrentLocation(world.getLocation(this));
-            deathCheck(world);
+            if(deathCheck(world)){return;}
+            if (!world.isOnTile(this)) return;   // died this tick, nothing more to do
             this.eat(world);
 
             move(world);

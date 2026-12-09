@@ -67,7 +67,8 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
 
         world.setCurrentLocation(world.getLocation(this));
 
-        deathCheck(world);
+        if(deathCheck(world)){return;}
+        if (!world.isOnTile(this)) return;   // died this tick, nothing more to do
 
         if (!activeTime) {
             sleepInWolfBurrow(world);
