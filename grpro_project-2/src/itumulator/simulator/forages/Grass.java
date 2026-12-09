@@ -1,5 +1,6 @@
 package itumulator.simulator.forages;
 
+import itumulator.simulator.Animals.Rabbit;
 import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
@@ -9,7 +10,16 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
+/**
+ * Provides a patch of grass, edible by {@link Rabbit} and slowly spreading across the world.
+ */
 public class Grass implements NonBlocking {
+
+    /**
+     * Checks to see, if any surrounding tiles are without a {@link NonBlocking} object.
+     * If any are available, the Grass might spread.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     */
     public void spread(World world){
         world.setCurrentLocation(world.getLocation(this)); // Find græssets nuværende position
 
@@ -36,6 +46,11 @@ public class Grass implements NonBlocking {
         world.setTile(l, new Grass());
     }
 
+    /**
+     * Provides the {@link Location} of the Grass.
+     * @param world providing details of the position on which the actor is currently located and much more.
+     * @return a {@link Location} describing the placement of the Grass.
+     */
     @Override
     public Location getLocation(World world){
         return world.getLocation(this);

@@ -1,7 +1,11 @@
 package itumulator.world.IO;
 
+import itumulator.simulator.Animals.Animal;
 import itumulator.world.Location;
 
+/**
+ * The spawn request is made by the InputParser, and contains data about the {@link Animal} type, amount, and {@link Location}.
+ */
 public class SpawnRequest{
     String type, subType;
     int amount;

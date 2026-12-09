@@ -9,6 +9,9 @@ import java.util.Scanner;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
+/**
+ * The InputSelector lets the user pick between individual input files through the terminal.
+ */
 public class InputSelector {
     private static final Path DATA_DIR = Paths.get("resources/data");
 
