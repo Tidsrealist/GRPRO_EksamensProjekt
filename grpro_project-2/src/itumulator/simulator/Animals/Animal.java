@@ -89,13 +89,7 @@ public abstract class Animal implements Actor {
         this.hungerThreshold = hungerThreshold;
     }
 
-    /**
-     * Increases the energy level of an Animal by the given amount
-     * @param energy that the energy level will increase with.
-     */
-    protected void increaseEnergy(int energy){
-        this.energy = getEnergy()+energy;
-    }
+
 
     /**
      * Sets the energy level to a given value. Primarily for testing purposes.
@@ -114,6 +108,8 @@ public abstract class Animal implements Actor {
     }
 
 
+    // Increase methods
+
     /**
      * increases the age of the Animal by 1.
      */
@@ -121,6 +117,13 @@ public abstract class Animal implements Actor {
         this.age = getAge()+1;
     }
 
+    /**
+     * Increases the energy level of an Animal by the given amount
+     * @param energy that the energy level will increase with.
+     */
+    protected void increaseEnergy(int energy){
+        this.energy = getEnergy()+energy;
+    }
 
 
     /**

@@ -1,14 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="dbc814c5-40c4-4bb4-a4d6-58f3cafd8672" name="Changes" comment="Added LeaveBurrow for rabbit and wolf.&#10;Places the rabbit back in the world. Returns false if there was no room.&#10;Places the wolf on an empty tile surrounding the burrow, so the burrow doesn't get overwritten.">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Animal.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Animal.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Bear.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Bear.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Fox.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Fox.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Rabbit.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Rabbit.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Wolf.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/Wolf.java" afterDir="false" />
-    </list>
+    <list default="true" id="dbc814c5-40c4-4bb4-a4d6-58f3cafd8672" name="Changes" comment="rykkede rundt i animal" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -46,61 +39,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="3.7402563126527275E-12" />
-      <entry key="MS500" value="0.005182988830457661" />
-      <entry key="S2" value="0.2683150715983633" />
-      <entry key="S5" value="0.5908238622107984" />
-      <entry key="S10" value="0.7686506763223451" />
-      <entry key="S30" value="0.9160299840155085" />
-      <entry key="S60" value="0.9577988673587804" />
-      <entry key="M2" value="1.1154353745478134" />
-      <entry key="M5" value="5.075581564226669" />
-      <entry key="M10" value="15.585262171371548" />
-      <entry key="M15" value="24.832873381691883" />
-      <entry key="M30" value="42.86391088968504" />
-      <entry key="H1" value="58.661193492665205" />
-      <entry key="H2" value="69.46882273189748" />
-      <entry key="H4" value="75.84718084317888" />
-      <entry key="D1" value="81.74952054389624" />
-      <entry key="W1" value="82.81986730847976" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000011088334066" />
+      <entry key="S2" value="1.0460693516961832" />
+      <entry key="S5" value="1.5658422361592308" />
+      <entry key="S10" value="2.757730338014988" />
+      <entry key="S30" value="7.148953392516022" />
+      <entry key="S60" value="10.611612354605883" />
+      <entry key="M2" value="13.30711939849328" />
+      <entry key="M5" value="15.719625450522557" />
+      <entry key="M10" value="20.200372111389544" />
+      <entry key="M15" value="26.526975352951805" />
+      <entry key="M30" value="44.03875761596016" />
+      <entry key="H1" value="63.692200936806316" />
+      <entry key="H2" value="79.0010493971963" />
+      <entry key="H4" value="88.66011581281354" />
+      <entry key="D1" value="97.98023383390901" />
+      <entry key="W1" value="99.70809674795474" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000012311286264" />
-      <entry key="S5" value="1.0062965575320395" />
-      <entry key="S10" value="1.111407104363106" />
-      <entry key="S30" value="1.7889784524077315" />
-      <entry key="S60" value="2.5109485320137255" />
-      <entry key="M2" value="3.645446950729545" />
-      <entry key="M5" value="7.1498217016526" />
-      <entry key="M10" value="11.81176125576313" />
-      <entry key="M15" value="14.69816907084264" />
-      <entry key="M30" value="18.94369699587323" />
-      <entry key="H1" value="21.940857034623075" />
-      <entry key="H2" value="23.798252614986755" />
-      <entry key="H4" value="24.8492707921151" />
-      <entry key="D1" value="25.80058753420038" />
-      <entry key="W1" value="25.971315686883173" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.0054535798579053E-176" />
+      <entry key="S5" value="4.0148616380823866E-71" />
+      <entry key="S10" value="7.020135043827324E-36" />
+      <entry key="S30" value="3.306962034370695E-12" />
+      <entry key="S60" value="3.413892649749332E-6" />
+      <entry key="M2" value="0.004250664299843563" />
+      <entry key="M5" value="0.47970872956553656" />
+      <entry key="M10" value="3.059538096005122" />
+      <entry key="M15" value="5.972516735331752" />
+      <entry key="M30" value="12.075685866614393" />
+      <entry key="H1" value="17.51770150126796" />
+      <entry key="H2" value="21.264581368465798" />
+      <entry key="H4" value="23.489270667682387" />
+      <entry key="D1" value="25.5596896636218" />
+      <entry key="W1" value="25.936534553907233" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="4.1944168306782775E-10" />
-      <entry key="MS500" value="0.01814657238646393" />
-      <entry key="S2" value="0.6034193274927863" />
-      <entry key="S5" value="1.2412389827761168" />
-      <entry key="S10" value="1.6727900758847518" />
-      <entry key="S30" value="2.6087917769619153" />
-      <entry key="S60" value="3.4072660987045524" />
-      <entry key="M2" value="4.718915309678233" />
-      <entry key="M5" value="12.191434212368732" />
-      <entry key="M10" value="27.367117049623552" />
-      <entry key="M15" value="39.50555609489529" />
-      <entry key="M30" value="61.79071365497605" />
-      <entry key="H1" value="80.59212801005054" />
-      <entry key="H2" value="93.26165690957747" />
-      <entry key="H4" value="100.69361322522893" />
-      <entry key="D1" value="107.54961554412019" />
-      <entry key="W1" value="108.7911121346943" />
+      <entry key="MS100" value="0.5864174746159394" />
+      <entry key="MS500" value="0.8987561358790211" />
+      <entry key="S2" value="1.0174443583901036" />
+      <entry key="S5" value="1.5382614449064662" />
+      <entry key="S10" value="2.721656981753046" />
+      <entry key="S30" value="7.115910011805879" />
+      <entry key="S60" value="10.589131164574223" />
+      <entry key="M2" value="13.29808706453658" />
+      <entry key="M5" value="16.19119965454459" />
+      <entry key="M10" value="23.249134363302375" />
+      <entry key="M15" value="32.487093060526036" />
+      <entry key="M30" value="56.102641060720664" />
+      <entry key="H1" value="81.20146068514705" />
+      <entry key="H2" value="100.26052867230847" />
+      <entry key="H4" value="112.14657296528945" />
+      <entry key="D1" value="123.53941379435514" />
+      <entry key="W1" value="125.64455742574532" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -163,7 +156,9 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Made a InputSelector Class, that moves the file selection from Main to its own class, less hard coded" />
     <MESSAGE value="Added LeaveBurrow for rabbit and wolf.&#10;Places the rabbit back in the world. Returns false if there was no room.&#10;Places the wolf on an empty tile surrounding the burrow, so the burrow doesn't get overwritten." />
-    <option name="LAST_COMMIT_MESSAGE" value="Added LeaveBurrow for rabbit and wolf.&#10;Places the rabbit back in the world. Returns false if there was no room.&#10;Places the wolf on an empty tile surrounding the burrow, so the burrow doesn't get overwritten." />
+    <MESSAGE value="Fælles værdier som er flyttet:&#10;int maxAge, maxEnergy, hungerThreshold.&#10;&#10;(- = minus)&#10;Rabbit: -int maxAge&#10;Wolf: -private static final int hungerThreshold &#10;&#10;Metoder som er lavet i superklassen:&#10;&#10;public int getMaxAge() {return maxAge}&#10;public int getMaxEnergy() {return maxEnergy}&#10;public int getHungerThreshold() {return hungerThreshold}&#10;&#10;public void wander(World world) rykket fra Fox til Animal" />
+    <MESSAGE value="rykkede rundt i animal" />
+    <option name="LAST_COMMIT_MESSAGE" value="rykkede rundt i animal" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
