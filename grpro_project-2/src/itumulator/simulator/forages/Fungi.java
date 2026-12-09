@@ -15,7 +15,7 @@ import java.util.Set;
 public class Fungi implements Actor {
     Location spawnLoc;
     World world;
-    int deathCountdown;
+    public int deathCountdown;
     Carcass carcass;
     Set<Location> spreadable = new HashSet<>();
 

@@ -16,9 +16,9 @@ import java.util.*;
  * Provides a fox. A nocturnal animal, that raids for {@link Rabbit} during the night, and sleeps in {@link WolfBurrow} in the day.
  */
 public class Fox extends Animal implements DynamicDisplayInformationProvider{
-    boolean inBurrow;
+    public boolean inBurrow;
     private final Random random = new Random();
-    Location restSpot;
+    public Location restSpot;
 
     private static final int carryTicks = 5;   // how many ticks the fox shows the rabbit sprite
     private int currentCarryTicks = 0;
@@ -72,8 +72,6 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
             if (activeTime) leaveBurrow(world);   // if it fails, retry next tick
             return;
         }
-
-
 
         world.setCurrentLocation(world.getLocation(this));
 

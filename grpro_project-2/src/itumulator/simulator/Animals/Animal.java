@@ -89,9 +89,6 @@ public abstract class Animal implements Actor {
         this.hungerThreshold = hungerThreshold;
     }
 
-
-
-
     /**
      * Sets the energy level to a given value. Primarily for testing purposes.
      * @param energy level that will be set for the Animal.
@@ -104,7 +101,7 @@ public abstract class Animal implements Actor {
      * sets the age of the Animal to a given value. Primarily used for testing.
      * @param ageAmount the age that the Animal's age will be set to.
      */
-    protected void setAge(int ageAmount){
+    public void setAge(int ageAmount){
         this.age = ageAmount;
     }
 
