@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="dbc814c5-40c4-4bb4-a4d6-58f3cafd8672" name="Changes" comment="FungiTest">
+    <list default="true" id="dbc814c5-40c4-4bb4-a4d6-58f3cafd8672" name="Changes" comment="Fixed bug in CarcassSmall where it didnt set the energy of the super class to the correct amount">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/grpro_project-2/Tests/Tests/CarcassTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/Tests/Tests/CarcassTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/CarcassSmall.class" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/itumulator/simulator/Animals/CarcassSmall.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/CarcassSmall.java" beforeDir="false" afterPath="$PROJECT_DIR$/grpro_project-2/src/itumulator/simulator/Animals/CarcassSmall.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,61 +42,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000000048497" />
-      <entry key="S10" value="1.000003091122733" />
-      <entry key="S30" value="1.0302514471727369" />
-      <entry key="S60" value="1.5117273224287753" />
-      <entry key="M2" value="4.437949805467644" />
-      <entry key="M5" value="18.46588096575831" />
-      <entry key="M10" value="40.574737364093416" />
-      <entry key="M15" value="59.64071484873263" />
-      <entry key="M30" value="110.41782429162544" />
-      <entry key="H1" value="192.04663215362407" />
-      <entry key="H2" value="289.472810563119" />
-      <entry key="H4" value="372.9346519496737" />
-      <entry key="D1" value="474.03780654638024" />
-      <entry key="W1" value="495.3204257318651" />
+      <entry key="MS100" value="1.0003911474011669" />
+      <entry key="MS500" value="1.2081939427201371" />
+      <entry key="S2" value="1.6754870422678187" />
+      <entry key="S5" value="1.8547651538124144" />
+      <entry key="S10" value="1.9245351014495957" />
+      <entry key="S30" value="1.9741907089315158" />
+      <entry key="S60" value="1.998173414538111" />
+      <entry key="M2" value="2.6428835064565335" />
+      <entry key="M5" value="12.461279321105668" />
+      <entry key="M10" value="35.99753015076491" />
+      <entry key="M15" value="58.166880379241846" />
+      <entry key="M30" value="115.33312387033486" />
+      <entry key="H1" value="204.1025211374144" />
+      <entry key="H2" value="310.70398764873767" />
+      <entry key="H4" value="403.47078274697606" />
+      <entry key="D1" value="517.5657725172498" />
+      <entry key="W1" value="541.8024277970003" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.9549107497154272E-110" />
-      <entry key="S2" value="5.3846966344521065E-28" />
-      <entry key="S5" value="1.941950318332801E-11" />
-      <entry key="S10" value="7.0567747988839214E-6" />
-      <entry key="S30" value="0.03992449441953012" />
-      <entry key="S60" value="0.4042743137962732" />
-      <entry key="M2" value="1.7444946275576154" />
-      <entry key="M5" value="6.693240744447277" />
-      <entry key="M10" value="13.97238492033998" />
-      <entry key="M15" value="20.163500422553547" />
-      <entry key="M30" value="36.54246122040538" />
-      <entry key="H1" value="62.37384333139836" />
-      <entry key="H2" value="92.27317620817928" />
-      <entry key="H4" value="117.21907356209634" />
-      <entry key="D1" value="146.7908728870145" />
-      <entry key="W1" value="152.9394216808362" />
+      <entry key="MS100" value="7.996013727390701E-10" />
+      <entry key="MS500" value="0.015155654849089605" />
+      <entry key="S2" value="0.35086793150976886" />
+      <entry key="S5" value="0.6577448716296078" />
+      <entry key="S10" value="0.8110147172706595" />
+      <entry key="S30" value="0.9325600302010081" />
+      <entry key="S60" value="0.9676427990467785" />
+      <entry key="M2" value="1.0858134977396001" />
+      <entry key="M5" value="2.9228896688053885" />
+      <entry key="M10" value="8.469820555044446" />
+      <entry key="M15" value="14.417696398910659" />
+      <entry key="M30" value="31.206221964242708" />
+      <entry key="H1" value="58.38142024072114" />
+      <entry key="H2" value="90.74425388722622" />
+      <entry key="H4" value="118.38617975337269" />
+      <entry key="D1" value="151.77234739469895" />
+      <entry key="W1" value="158.7875567802936" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.014782150730087436" />
-      <entry key="MS500" value="0.430474594169452" />
-      <entry key="S2" value="0.8100034736320458" />
-      <entry key="S5" value="0.9191676955712741" />
-      <entry key="S10" value="0.958741438274066" />
-      <entry key="S30" value="1.0538019537255783" />
-      <entry key="S60" value="1.8956967321722207" />
-      <entry key="M2" value="6.146524520593428" />
-      <entry key="M5" value="25.10006873528741" />
-      <entry key="M10" value="54.48285289900443" />
-      <entry key="M15" value="79.7412194507108" />
-      <entry key="M30" value="146.9018387589032" />
-      <entry key="H1" value="254.37109580675022" />
-      <entry key="H2" value="381.7104832189106" />
-      <entry key="H4" value="490.13169574857005" />
-      <entry key="D1" value="620.8241935466921" />
-      <entry key="W1" value="648.2591828574449" />
+      <entry key="MS100" value="0.33686900777205225" />
+      <entry key="MS500" value="0.9477972277945841" />
+      <entry key="S2" value="1.5887060455905195" />
+      <entry key="S5" value="2.035302451867403" />
+      <entry key="S10" value="2.3797014468594337" />
+      <entry key="S30" value="2.749173254481653" />
+      <entry key="S60" value="2.88088646824845" />
+      <entry key="M2" value="3.68117138815469" />
+      <entry key="M5" value="15.344987433583409" />
+      <entry key="M10" value="44.4201968887056" />
+      <entry key="M15" value="72.5336689927368" />
+      <entry key="M30" value="146.4863225683375" />
+      <entry key="H1" value="262.43602982393384" />
+      <entry key="H2" value="401.4123907910092" />
+      <entry key="H4" value="521.8342119752306" />
+      <entry key="D1" value="669.333392458807" />
+      <entry key="W1" value="700.5892816933439" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -114,6 +112,7 @@
   "keyToString": {
     "Application.Main.executor": "Run",
     "Downloaded.Files.Path.Enabled": "false",
+    "JUnit.CarcassTest.carcassDecays.executor": "Run",
     "JUnit.CarcassTest.normalCarcassSpawn.executor": "Run",
     "JUnit.CarcassTest.normalCarcassSpawnSmall.executor": "Run",
     "JUnit.CarcassTest.smallCarcassIsSmallerThanNormalCarcass.executor": "Run",
@@ -161,7 +160,7 @@
     "settings.editor.selected.configurable": "project.propCompiler"
   }
 }]]></component>
-  <component name="RunManager" selected="JUnit.CarcassTest.smallCarcassIsSmallerThanNormalCarcass">
+  <component name="RunManager" selected="JUnit.CarcassTest.deadWolfLeavesNormalCarcass">
     <configuration name="Main" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="Main" />
       <module name="GRPRO_EksamensProjekt" />
@@ -170,7 +169,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="CarcassTest.normalCarcassSpawn" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="CarcassTest.carcassDecays" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="GRPRO_EksamensProjekt" />
       <extension name="coverage">
         <pattern>
@@ -180,13 +179,13 @@
       </extension>
       <option name="PACKAGE_NAME" value="Tests" />
       <option name="MAIN_CLASS_NAME" value="Tests.CarcassTest" />
-      <option name="METHOD_NAME" value="normalCarcassSpawn" />
+      <option name="METHOD_NAME" value="carcassDecays" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="CarcassTest.normalCarcassSpawnSmall" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="CarcassTest.carcassWithFungiLeavesFungiWhenDecayed" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="GRPRO_EksamensProjekt" />
       <extension name="coverage">
         <pattern>
@@ -196,13 +195,13 @@
       </extension>
       <option name="PACKAGE_NAME" value="Tests" />
       <option name="MAIN_CLASS_NAME" value="Tests.CarcassTest" />
-      <option name="METHOD_NAME" value="normalCarcassSpawnSmall" />
+      <option name="METHOD_NAME" value="carcassWithFungiLeavesFungiWhenDecayed" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="CarcassTest.smallCarcassIsSmallerThanNormalCarcass" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="CarcassTest.carcassWithoutFungiLeavesNothingWhenDecayed" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="GRPRO_EksamensProjekt" />
       <extension name="coverage">
         <pattern>
@@ -212,13 +211,13 @@
       </extension>
       <option name="PACKAGE_NAME" value="Tests" />
       <option name="MAIN_CLASS_NAME" value="Tests.CarcassTest" />
-      <option name="METHOD_NAME" value="smallCarcassIsSmallerThanNormalCarcass" />
+      <option name="METHOD_NAME" value="carcassWithoutFungiLeavesNothingWhenDecayed" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="FungiTest.fungiDiesAfterEnoughTicks" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="CarcassTest.deadRabbitLeavesSmallCarcass" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="GRPRO_EksamensProjekt" />
       <extension name="coverage">
         <pattern>
@@ -227,14 +226,14 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="Tests" />
-      <option name="MAIN_CLASS_NAME" value="Tests.FungiTest" />
-      <option name="METHOD_NAME" value="fungiDiesAfterEnoughTicks" />
+      <option name="MAIN_CLASS_NAME" value="Tests.CarcassTest" />
+      <option name="METHOD_NAME" value="deadRabbitLeavesSmallCarcass" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="FungiTest.fungiLeavesGrassWhenDead" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="CarcassTest.deadWolfLeavesNormalCarcass" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="GRPRO_EksamensProjekt" />
       <extension name="coverage">
         <pattern>
@@ -243,8 +242,8 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="Tests" />
-      <option name="MAIN_CLASS_NAME" value="Tests.FungiTest" />
-      <option name="METHOD_NAME" value="fungiLeavesGrassWhenDead" />
+      <option name="MAIN_CLASS_NAME" value="Tests.CarcassTest" />
+      <option name="METHOD_NAME" value="deadWolfLeavesNormalCarcass" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -252,11 +251,11 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.CarcassTest.smallCarcassIsSmallerThanNormalCarcass" />
-        <item itemvalue="JUnit.CarcassTest.normalCarcassSpawnSmall" />
-        <item itemvalue="JUnit.CarcassTest.normalCarcassSpawn" />
-        <item itemvalue="JUnit.FungiTest.fungiDiesAfterEnoughTicks" />
-        <item itemvalue="JUnit.FungiTest.fungiLeavesGrassWhenDead" />
+        <item itemvalue="JUnit.CarcassTest.deadWolfLeavesNormalCarcass" />
+        <item itemvalue="JUnit.CarcassTest.deadRabbitLeavesSmallCarcass" />
+        <item itemvalue="JUnit.CarcassTest.carcassWithoutFungiLeavesNothingWhenDecayed" />
+        <item itemvalue="JUnit.CarcassTest.carcassWithFungiLeavesFungiWhenDecayed" />
+        <item itemvalue="JUnit.CarcassTest.carcassDecays" />
       </list>
     </recent_temporary>
   </component>
@@ -289,7 +288,8 @@
     <MESSAGE value="Ræve kan bolle!!!" />
     <MESSAGE value="FoxTest" />
     <MESSAGE value="FungiTest" />
-    <option name="LAST_COMMIT_MESSAGE" value="FungiTest" />
+    <MESSAGE value="Fixed bug in CarcassSmall where it didnt set the energy of the super class to the correct amount" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed bug in CarcassSmall where it didnt set the energy of the super class to the correct amount" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
