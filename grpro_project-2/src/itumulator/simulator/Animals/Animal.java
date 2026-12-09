@@ -25,8 +25,8 @@ public abstract class Animal implements Actor {
 
     /**
      * Initializes the most basic traits of the animal, it's energy level and it's age.
-     * @param startEnergy the energy level that it starts on. The higher the level, the longer before it needs to eat.
-     *                    ie. A bear has a higher startEnergy than a rabbit.
+     * @param startEnergy the energy level that it starts on. The higher the level, the longer before it needs to eat. ie. A bear has a higher startEnergy than a rabbit.
+     * @param maxAge the max age that the animal can live to.
      */
 
     protected Animal(int startEnergy, int maxAge) {
