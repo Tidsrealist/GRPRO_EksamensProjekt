@@ -128,8 +128,11 @@ public class Bear extends Animal {
         if (!list.isEmpty()) {
             Location newTile = list.get(random.nextInt(list.size()));
             world.move(this, newTile);
-        } else {
+        } else try {
             world.move(this, getTerritoryCenter());
+        } catch (IllegalArgumentException e){
+            Object blockingObject = world.getTile(getTerritoryCenter());
+            world.delete(blockingObject);
         }
     }
 
