@@ -68,7 +68,7 @@ ArrayList<Rabbit> inhabitants = new ArrayList<>();
      */
     public void procreate(World world) {
         Random random = new Random();
-        for (int i = 0; i < random.nextInt(1, 8); i++) {
+        for (int i = 0; i < random.nextInt(1, 2); i++) {
             new Rabbit().assignBurrow(this);
         }
 

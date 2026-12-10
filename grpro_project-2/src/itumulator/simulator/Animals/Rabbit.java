@@ -190,6 +190,9 @@ public class Rabbit extends Animal {
                 if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted.
                     world.delete(world.getNonBlocking(world.getLocation(this)));
                 }
+                if (world.getNonBlocking(l) instanceof Burrow){
+                   return;
+                }
                 this.preferredBurrow = new Burrow();
                 this.preferredBurrow.addInhabitant(this);
                 world.setTile(l, this.preferredBurrow);
