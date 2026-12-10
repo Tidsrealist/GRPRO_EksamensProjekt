@@ -155,51 +155,48 @@ public class Rabbit extends Animal {
         return true;
     }
 
+
     /**
      * Finds a burrow for the rabbit to sleep in.
      * If the rabbit has a preferredBurrow, it will sleep there.
      * If it does not, and there are other burrows, it will find an existing burrow, with less than 2 inhabitants
-       to sleep in.
+     to sleep in.
      * If there are no other available burrows, it will bury its own, at its location.
      * @param world providing details of the position on which the actor is currently located and much more.
      */
-    public void findBurrow(World world) {
-        if (world.isNight()) {
-            Location l = world.getLocation(this);
-            if (preferredBurrow == null) {
-                Set<Location> holeSearch = world.getSurroundingTiles(l, 3);
-                for (Location location : holeSearch) {
-                    Object hole = world.getNonBlocking(location);
-                    if (hole instanceof Burrow) {
-                        if (((Burrow) hole).getInhabitantAmount() < 2) {
-                            preferredBurrow = (Burrow) world.getNonBlocking(location);
-                        }
-                    }
+
+    public void findBurrow(World world){
+        if (!world.isNight()){ return;}
+        Location l = world.getLocation(this);
+
+        if (preferredBurrow == null) { //checks
+            for (Location location : world.getSurroundingTiles(l, 3)) {
+                if (world.getNonBlocking(location) instanceof Burrow burrow
+                        && burrow.getInhabitantAmount() < 2) {
+                    preferredBurrow = burrow;
+                    break;
                 }
-            }
-            if (preferredBurrow != null && !preferredBurrow.getInhabitants().contains(this)) {
-                preferredBurrow.addInhabitant(this);
-                Location burrowLoc = preferredBurrow.getLocation(world);
-                List<Location> emptyBesidesBurrow = new ArrayList<>(world.getEmptySurroundingTiles(burrowLoc));
-                if (!emptyBesidesBurrow.isEmpty()) {
-                    world.move(this, emptyBesidesBurrow.get(random.nextInt(emptyBesidesBurrow.size())));
-                }
-                world.remove(this);
-                this.inBurrow = true;
-            } else {
-                if (world.getNonBlocking(l) instanceof Grass) { //If rabbit's current location has grass, it will be deleted.
-                    world.delete(world.getNonBlocking(world.getLocation(this)));
-                }
-                if (world.getNonBlocking(l) instanceof Burrow){
-                   return;
-                }
-                this.preferredBurrow = new Burrow();
-                this.preferredBurrow.addInhabitant(this);
-                world.setTile(l, this.preferredBurrow);
-                world.remove(this);
-                this.inBurrow = true;
             }
         }
+
+        if (preferredBurrow == null) {
+            Object ground = world.getNonBlocking(l);
+            if (ground instanceof Grass){
+                world.delete(ground);
+            } else if(ground != null){
+                world.setCurrentLocation(l);
+                wander(world);
+                return;
+            }
+            preferredBurrow = new Burrow();
+            world.setTile(l,preferredBurrow);
+        }
+
+        if (!preferredBurrow.getInhabitants().contains(this)) {
+            preferredBurrow.addInhabitant(this);
+        }
+        world.remove(this);
+        inBurrow = true;
     }
 
     /**
