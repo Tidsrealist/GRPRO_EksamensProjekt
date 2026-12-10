@@ -64,7 +64,7 @@ public class Rabbit extends Animal {
 
         if (world.isNight()) {
             if (!inBurrow) {
-                this.findBurrow(world);
+                findBurrow(world);
             } else if (world.getCurrentTime() == 11) {
                 if(preferredBurrow.getInhabitantAmount() > 1) {
                     preferredBurrow.procreate(world);
