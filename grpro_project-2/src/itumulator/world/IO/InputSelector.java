@@ -13,7 +13,7 @@ import java.util.stream.Stream;
  * The InputSelector lets the user pick between individual input files through the terminal.
  */
 public class InputSelector {
-    private static final Path DATA_DIR = Paths.get("GRPRO_EksamensProjekt-main/grpro_project-2/resources/data");
+    private static final Path DATA_DIR = Paths.get("resources/data");
 
     private final Scanner sc;
 
