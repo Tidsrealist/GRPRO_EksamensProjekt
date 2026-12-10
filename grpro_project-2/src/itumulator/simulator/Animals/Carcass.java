@@ -10,8 +10,8 @@ import itumulator.world.World;
  */
 public class Carcass implements Actor {
     private boolean withFungi;
-    int energy;
-    int decay;
+    protected int energy;
+    protected int decay;
 
     /**
      * Initializes the Carcass, as well as if it has {@link Fungi}, it's energy level, and it's decay level.
