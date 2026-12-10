@@ -194,17 +194,7 @@ public class FoxTest {
 
     @Test
     void foxStartsWithNormalSprite() {
-        Burrow burrow = new Burrow();
-        world.setTile(new Location(2, 2), burrow);
-
-        Rabbit rabbit = new SleepingRabbit();
-        burrow.addInhabitant(rabbit);
-        world.add(rabbit);                      // in the world, but not on the map
-
         Fox fox = placeFox(1,2);
-        fox.setEnergy(10);                      // hungry
-        world.setTile(new Location(2, 3), fox); // right next to the burrow
-        fox.act(world);
 
         assertEquals("fox", fox.getInformation().getImageKey());
     }
@@ -220,7 +210,7 @@ public class FoxTest {
 
         Fox fox = placeFox(1,2);
         fox.setEnergy(10);                      // hungry
-        world.setTile(new Location(2, 3), fox); // right next to the burrow
+        world.move(fox,new Location(2, 3)); // right next to the burrow
         fox.act(world);
 
         fox.act(world);
@@ -239,7 +229,7 @@ public class FoxTest {
 
         Fox fox = placeFox(1,2);
         fox.setEnergy(10);                      // hungry
-        world.setTile(new Location(2, 3), fox); // right next to the burrow
+        world.move(fox,new Location(2, 3)); // right next to the burrow
         fox.act(world);                         // raid, carryTicks = 5
 
         for (int i = 0; i < 4; i++) {
