@@ -244,4 +244,12 @@ public class Rabbit extends Animal {
         }
         super.die(world);
     }
+
+    public void removePreferredBurrow() {
+        this.preferredBurrow = null;
+    }
+
+    public Burrow getPreferredBurrow() {
+        return preferredBurrow;
+    }
 }

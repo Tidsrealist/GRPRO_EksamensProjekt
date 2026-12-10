@@ -84,6 +84,10 @@ ArrayList<Rabbit> inhabitants = new ArrayList<>();
                     toRemove.add(rabbit);
                 }
             }
-            inhabitants.removeAll(toRemove);
+            for(Rabbit rabbit : toRemove) {
+                if(rabbit.getPreferredBurrow() == this) {
+                    rabbit.removePreferredBurrow();
+                }
+            }
     }
 }
