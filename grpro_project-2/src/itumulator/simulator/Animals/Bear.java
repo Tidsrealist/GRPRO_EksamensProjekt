@@ -119,7 +119,6 @@ public class Bear extends Animal {
         if (neighbours.isEmpty()) {
             return;
         }
-        Random random = new Random();
         ArrayList<Location> list = new ArrayList<>();
         for (Location l : neighbours) {
             if (territory.contains(l)) {

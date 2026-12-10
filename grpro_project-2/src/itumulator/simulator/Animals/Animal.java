@@ -63,7 +63,6 @@ public abstract class Animal implements Actor {
     }
 
 
-
     /**
      * Provides the energy level of the Animal.
      * @return energy level of the Animal.

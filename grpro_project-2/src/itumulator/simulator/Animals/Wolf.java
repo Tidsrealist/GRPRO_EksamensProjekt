@@ -98,7 +98,7 @@ public class Wolf extends Animal {
      */
     @Override
     protected int energyCostPerStep() {
-        return (int) (getAge()*0.1*random.nextInt(4, 8));
+        return (int) (getAge()*0.025*random.nextInt(4, 8));
     }
 
     // Moves the wolf to an empty tile as long its withing packRadius
