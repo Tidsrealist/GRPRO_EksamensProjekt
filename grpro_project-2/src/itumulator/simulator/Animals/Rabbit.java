@@ -161,7 +161,8 @@ public class Rabbit extends Animal {
      * If the rabbit has a preferredBurrow, it will sleep there.
      * If it does not, and there are other burrows, it will find an existing burrow, with less than 2 inhabitants
      to sleep in.
-     * If there are no other available burrows, it will bury its own, at its location.
+     * If there are no other available burrows, it will bury its own, at its location. If that location is a non-blocking
+     * - object, then it wanders, until it finds an empty tile to dig its burrow/finds an empty burrow.
      * @param world providing details of the position on which the actor is currently located and much more.
      */
 
