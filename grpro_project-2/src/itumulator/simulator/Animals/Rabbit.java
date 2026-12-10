@@ -165,12 +165,12 @@ public class Rabbit extends Animal {
      * - object, then it wanders, until it finds an empty tile to dig its burrow/finds an empty burrow.
      * @param world providing details of the position on which the actor is currently located and much more.
      */
-
     public void findBurrow(World world){
         if (!world.isNight()){ return;}
+
         Location l = world.getLocation(this);
 
-        if (preferredBurrow == null) { //checks
+        if (preferredBurrow == null) { // Checks surrounding tiles for a suitable burrow.
             for (Location location : world.getSurroundingTiles(l, 3)) {
                 if (world.getNonBlocking(location) instanceof Burrow burrow
                         && burrow.getInhabitantAmount() < 2) {
@@ -180,6 +180,10 @@ public class Rabbit extends Animal {
             }
         }
 
+        // If it didn't find a suitable burrow, then it needs to dig its own,
+        // important thing here is checking what the tile beneath itself is.
+        // if the ground is a grass block, then remove it
+        // else the rabbit wanders until it finds either empty ground or a grass block.
         if (preferredBurrow == null) {
             Object ground = world.getNonBlocking(l);
             if (ground instanceof Grass){
