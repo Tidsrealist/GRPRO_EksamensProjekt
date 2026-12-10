@@ -152,7 +152,6 @@ public class Rabbit extends Animal {
 
         world.setTile(target, this);
         this.inBurrow = false;
-        preferredBurrow.removeInhabitant(this);   // awake rabbits are no longer burrow inhabitants
         return true;
     }
 
