@@ -201,7 +201,7 @@ public class Rabbit extends Animal {
         if (world.getEntities().keySet().stream() //Checks if any burrows have been spawned.
                 .anyMatch(Burrow.class::isInstance)) {
 
-            Burrow burrow = (Burrow) world.getEntities().keySet().stream().filter(Burrow.class::isInstance).findFirst().orElse(null);
+            Burrow burrow = (Burrow) world.getEntities().keySet().stream().filter(Burrow.class::isInstance).findAny().orElse(null);
             if (burrow != null && burrow.getInhabitantAmount() < 2) {
                 this.assignBurrow(burrow);
             }
