@@ -79,6 +79,7 @@ ArrayList<Rabbit> inhabitants = new ArrayList<>();
                     if(!entities.containsKey(rabbit)) {
                         world.add(rabbit);
                     }
+                    rabbit.setBirthPlace(this);
                     rabbit.assignFirstBurrow(world);
                     rabbit.setInBurrow(true);
                     toRemove.add(rabbit);

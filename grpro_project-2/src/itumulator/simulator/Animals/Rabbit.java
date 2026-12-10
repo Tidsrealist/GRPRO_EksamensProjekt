@@ -16,6 +16,7 @@ import java.util.Set;
 public class Rabbit extends Animal {
     Burrow preferredBurrow;
     boolean inBurrow;
+    Burrow birthPlace;
 
     /**
      * Initializes the rabbit, as well as its starting energy level and its maximum age.
@@ -128,7 +129,12 @@ public class Rabbit extends Animal {
 
     // Places the rabbit back in the world. Returns false if there was no room.
     private boolean leaveBurrow(World world) {
-        Location burrowLoc = preferredBurrow.getLocation(world);
+        Location burrowLoc;
+        if(preferredBurrow == null) {
+            burrowLoc = birthPlace.getLocation(world);
+        } else {
+            burrowLoc = preferredBurrow.getLocation(world);
+        }
 
         Location target = null;
         if (world.isTileEmpty(burrowLoc)) {
@@ -252,5 +258,9 @@ public class Rabbit extends Animal {
 
     public Burrow getPreferredBurrow() {
         return preferredBurrow;
+    }
+
+    public void setBirthPlace(Burrow burrow) {
+        this.birthPlace = burrow;
     }
 }
