@@ -113,7 +113,8 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         if (random.nextDouble() >= breedChance) {return false;}
 
         //checks if there is an empty tile that the new fox can spawn on, if not return false.
-        Set<Location> freeTiles = world.getSurroundingTiles(here);
+        Set<Location> freeTiles = world.getEmptySurroundingTiles(here);
+
         if(freeTiles.isEmpty()){return false;}
         Location spawn = new ArrayList<>(freeTiles).get(random.nextInt(freeTiles.size()));
         world.setTile(spawn, new Fox());
@@ -233,7 +234,7 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
         Rabbit prey = rabbits.get(random.nextInt(rabbits.size()));
         target.removeInhabitant(prey);
         prey.dieWithoutCarcass(world);
-        setEnergy(getEnergy() + getMaxEnergy() / 4);
+        increaseEnergy(50);
         currentCarryTicks = carryTicks;                  // switches the sprite
         return true;
     }
@@ -281,7 +282,7 @@ public class Fox extends Animal implements DynamicDisplayInformationProvider{
      */
     @Override
     protected int energyCostPerStep() {
-        return (int) (getAge()*0.1*random.nextInt(2,6));
+        return (int) (getAge()*0.025*random.nextInt(2,6));
     }
 
     /**
