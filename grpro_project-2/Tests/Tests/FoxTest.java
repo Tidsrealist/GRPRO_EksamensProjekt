@@ -13,7 +13,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class FoxTest {
 
-    /** A rabbit that always reports being asleep in its burrow. */
     private static class SleepingRabbit extends Rabbit {
         @Override
         public boolean isInBurrow() {
